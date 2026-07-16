@@ -1,0 +1,240 @@
+// prisma/schema.prisma
+// TextIA — Modelo de datos central de la plataforma
+// Preparado para todos los módulos del panel de administración
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// CATEGORÍAS — gestionadas desde /admin/categorias
+// ============================================================
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  description String
+  icon        String   @default("📁")
+  color       String   @default("blue")
+  gradient    String   @default("from-blue-500 to-indigo-600")
+  order       Int      @default(0)
+  visible     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tools Tool[]
+  posts Post[]
+
+  @@map("categories")
+}
+
+// ============================================================
+// HERRAMIENTAS — gestionadas desde /admin/herramientas
+// Renderizadas dinámicamente en /herramientas-ia/[slug]
+// ============================================================
+model Tool {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  description String
+  icon        String   @default("✨")
+  badge       String? // "nuevo" | "popular" | "pro"
+  published   Boolean  @default(false)
+  order       Int      @default(0)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  // ── IA config ──
+  aiModel        String  @default("gemini-2.0-flash")
+  promptTemplate String  // usa {{text}}, {{option}} como placeholders
+  optionsSchema  String? // [{ key, label, options: [{value,label}] }]
+  temperature    Float   @default(0.7)
+  maxOutputTokens Int    @default(2048)
+
+  // ── Límites y monetización ──
+  freeLimit      Int     @default(5)
+  requiresPlan   String? // null = disponible en free; "categoria" | "pro"
+  inputType      String  @default("text") // "text" | "file"
+  maxChars       Int     @default(5000)
+
+  // ── SEO ──
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usageEvents UsageEvent[]
+
+  @@index([categoryId])
+  @@map("tools")
+}
+
+// ============================================================
+// BLOG — CMS dinámico
+// ============================================================
+model Post {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  excerpt         String  
+  content         String   // Markdown
+  coverImage      String?
+  readTime        String   @default("5 min")
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  toolSlug   String? // herramienta relacionada (CTA automático)
+  toolLabel  String?
+
+  published  Boolean  @default(false)
+  featured   Boolean  @default(false)
+  publishAt  DateTime? // publicación programada
+
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  authorId String?
+  author   User?   @relation(fields: [authorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([published, publishAt])
+  @@map("posts")
+}
+
+// ============================================================
+// USUARIOS — base para módulo Usuarios (futuro)
+// ============================================================
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  role          String    @default("user") // "user" | "admin"
+  status        String    @default("active") // "active" | "suspended"
+
+  planId        String?   // referencia al Plan activo
+  stripeCustomerId String? @unique
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+
+  posts         Post[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  usageEvents   UsageEvent[]
+
+  @@map("users")
+}
+
+// ============================================================
+// SUSCRIPCIONES — base para módulo Suscripciones (futuro)
+// ============================================================
+model Plan {
+  id          String   @id @default(cuid())
+  slug        String   @unique // "free" | "categoria" | "pro" | "anual"
+  label       String
+  price       Float
+  period      String? // "mes" | "año"
+  stripePriceId String?
+  features    String  // JSON.stringify(string[])
+  dailyUses   Int? // null = ilimitado
+  categories  String? // string[] de category slugs incluidas, o "all"
+  ads         Boolean @default(true)
+  priority    Boolean @default(false)
+  active      Boolean @default(true)
+  order       Int     @default(0)
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  planId    String
+  plan      Plan     @relation(fields: [planId], references: [id])
+
+  status    String   @default("active") // "active" | "canceled" | "past_due"
+  stripeSubscriptionId String? @unique
+
+  startedAt DateTime @default(now())
+  renewsAt  DateTime?
+  canceledAt DateTime?
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+// ============================================================
+// PAGOS — base para módulo Pagos (futuro)
+// ============================================================
+model Payment {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  amount    Float
+  currency  String   @default("eur")
+  status    String   // "succeeded" | "refunded" | "failed"
+  stripePaymentId String? @unique
+  invoiceUrl String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("payments")
+}
+
+// ============================================================
+// USO DE IA — analíticas de coste/beneficio por herramienta
+// ============================================================
+model UsageEvent {
+  id        String   @id @default(cuid())
+  toolId    String?
+  tool      Tool?    @relation(fields: [toolId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+
+  ip          String?
+  inputChars  Int      @default(0)
+  outputChars Int      @default(0)
+  estimatedCostUsd Float @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([toolId])
+  @@index([createdAt])
+  @@map("usage_events")
+}
+
+// ============================================================
+// LOGS DEL SISTEMA — base para módulo Logs (futuro)
+// ============================================================
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actorEmail String? // admin o "system"
+  action    String   // "tool.created" | "post.published" | "user.suspended" ...
+  entity    String?  // "Tool" | "Post" | "User" ...
+  entityId  String?
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("activity_logs")
+}

@@ -1,0 +1,32 @@
+import { NextRequest, NextResponse } from "next/server";
+import Stripe from "stripe";
+import { PLANS, SITE } from "@/lib/config";
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2024-06-20" });
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const planId = searchParams.get("plan") as string;
+
+  const plan = PLANS.find((p) => p.id === planId);
+  if (!plan || !plan.priceId) {
+    return NextResponse.json({ error: "Plan inválido" }, { status: 400 });
+  }
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      payment_method_types: ["card"],
+      line_items: [{ price: plan.priceId, quantity: 1 }],
+      success_url: `${SITE.url}/pro/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${SITE.url}/precios`,
+      locale: "es",
+      metadata: { planId },
+    });
+
+    return NextResponse.redirect(session.url!);
+  } catch (err) {
+    console.error("Stripe checkout error:", err);
+    return NextResponse.json({ error: "Error al crear sesión de pago" }, { status: 500 });
+  }
+}
