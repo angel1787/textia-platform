@@ -23,7 +23,7 @@ export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [isPro, setIsPro] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<NodeJS.Timeout>();
+  const timerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));

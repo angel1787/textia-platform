@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     });
 
     const pdfBytes = await pdf.save();
-    return new NextResponse(pdfBytes, {
+    return new NextResponse(pdfBytes as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="rotado.pdf"`,

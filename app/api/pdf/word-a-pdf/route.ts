@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
     }
 
     const pdfBytes = await pdfDoc.save();
-    return new NextResponse(pdfBytes, {
+    return new NextResponse(pdfBytes as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": "attachment; filename=documento.pdf",

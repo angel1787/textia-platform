@@ -7,10 +7,11 @@ import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 
 export const revalidate = 60;
 
-interface Props { params: { slug: string } }
+interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   if (!post) return { title: "Artículo no encontrado" };
   return {
     title: post.metaTitle || post.title,
@@ -49,7 +50,8 @@ function colorForCategory(slug: string): string {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   if (!post || !post.published) notFound();
 
   const relatedPosts = post.category

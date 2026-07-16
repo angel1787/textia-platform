@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const compressed = await pdf.save({ useObjectStreams: true });
 
-    return new NextResponse(compressed, {
+    return new NextResponse(compressed as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": "attachment; filename=comprimido.pdf",

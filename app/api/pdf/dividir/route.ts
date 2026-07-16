@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     pages.forEach((p) => outputPdf.addPage(p));
 
     const pdfBytes = await outputPdf.save();
-    return new NextResponse(pdfBytes, {
+    return new NextResponse(pdfBytes as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="paginas-1-${pageCount}.pdf"`,

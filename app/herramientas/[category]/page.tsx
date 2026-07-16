@@ -5,11 +5,12 @@ import { ArrowRight } from "lucide-react";
 import { TOOLS, CATEGORIES } from "@/lib/config";
 
 interface Props {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const cat = CATEGORIES.find((c) => c.id === params.category);
+  const { category } = await params;
+  const cat = CATEGORIES.find((c) => c.id === category);
   if (!cat) return { title: "No encontrado" };
   return {
     title: `${cat.label} — Herramientas IA`,
@@ -21,8 +22,9 @@ export async function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.id }));
 }
 
-export default function CategoryPage({ params }: Props) {
-  const cat = CATEGORIES.find((c) => c.id === params.category);
+export default async function CategoryPage({ params }: Props) {
+  const { category } = await params;
+  const cat = CATEGORIES.find((c) => c.id === category);
   if (!cat) notFound();
 
   const availableTools = TOOLS.filter((t) => t.category === cat.id && t.available);

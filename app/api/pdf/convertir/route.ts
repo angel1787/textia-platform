@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
         `Documento convertido de PDF\n\nArchivo original: ${file.name}\nPáginas: ${pageCount}\n\nNota: Para una conversión completa con formato y tablas, usa una versión Pro con conversión avanzada.`
       );
 
-      return new NextResponse(docxContent, {
+      return new NextResponse(docxContent as BodyInit, {
         headers: {
           "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "Content-Disposition": `attachment; filename="documento.docx"`,
