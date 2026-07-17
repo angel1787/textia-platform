@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { callGemini, PROMPTS } from "@/lib/gemini";
 import { checkRateLimit, getIp } from "@/lib/rateLimit";
+import { validateWordCount } from "@/lib/validation";
 
 export async function POST(req: NextRequest) {
   const ip = getIp(req);
@@ -9,6 +10,8 @@ export async function POST(req: NextRequest) {
 
   const { text } = await req.json();
   if (!text?.trim()) return NextResponse.json({ error: "Texto vacío" }, { status: 400 });
+  const wordError = validateWordCount(text);
+  if (wordError) return NextResponse.json({ error: wordError }, { status: 400 });
 
   const raw = await callGemini(PROMPTS.detectar(text), { temperature: 0.2 });
 

@@ -3,6 +3,75 @@ import { PrismaClient } from "@prisma/client";
 const db = new PrismaClient();
 
 async function main() {
+  console.log("🌱 Sembrando planes...");
+
+  const plans = await Promise.all([
+    db.plan.upsert({
+      where: { slug: "free" },
+      update: {},
+      create: {
+        slug: "free", label: "Gratuito", price: 0, period: "mes",
+        features: JSON.stringify([
+          "Acceso a todas las herramientas", "5 usos diarios por herramienta",
+          "Sin registro necesario", "Resultados en segundos",
+        ]),
+        dailyUses: 5, categories: "all", ads: true, priority: false, order: 0,
+      },
+    }),
+    db.plan.upsert({
+      where: { slug: "categoria" },
+      update: {},
+      create: {
+        slug: "categoria", label: "Categoría Pro", price: 5.99, period: "mes",
+        stripePriceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_CATEGORIA || null,
+        features: JSON.stringify([
+          "Elige 1 categoría completa", "Usos ilimitados en esa categoría",
+          "Subir PDF en herramientas de texto", "Sin anuncios en tu categoría", "Historial completo",
+        ]),
+        dailyUses: null, categories: JSON.stringify(["escritura"]), ads: false, priority: false, order: 1,
+      },
+    }),
+    db.plan.upsert({
+      where: { slug: "pro" },
+      update: {},
+      create: {
+        slug: "pro", label: "Pro Total", price: 9.99, period: "mes",
+        stripePriceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_MONTHLY || null,
+        features: JSON.stringify([
+          "Acceso ilimitado a TODO", "Subir PDF en cualquier herramienta",
+          "Sin anuncios en toda la plataforma", "Velocidad prioritaria",
+          "Historial completo", "Acceso anticipado a novedades",
+        ]),
+        dailyUses: null, categories: "all", ads: false, priority: true, order: 2,
+      },
+    }),
+    db.plan.upsert({
+      where: { slug: "anual" },
+      update: {},
+      create: {
+        slug: "anual", label: "Pro Anual", price: 79.99, period: "año",
+        stripePriceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_ANNUAL || null,
+        features: JSON.stringify([
+          "Todo lo de Pro Total", "Precio equivale a 6,67€/mes",
+          "2 meses gratis respecto al mensual", "Factura anual simplificada", "Precio bloqueado para siempre",
+        ]),
+        dailyUses: null, categories: "all", ads: false, priority: true, order: 3,
+      },
+    }),
+    db.plan.upsert({
+      where: { slug: "empresa" },
+      update: {},
+      create: {
+        slug: "empresa", label: "Empresa", price: 0, period: null,
+        features: JSON.stringify([
+          "Licencias para equipos completos", "Panel de administración corporativo", "Integración API personalizada",
+        ]),
+        dailyUses: null, categories: "all", ads: false, priority: true, active: false, order: 4,
+      },
+    }),
+  ]);
+  console.log(`✅ ${plans.length} planes listos`);
+
   console.log("🌱 Sembrando categorías...");
 
   const cats = await Promise.all([

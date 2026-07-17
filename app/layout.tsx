@@ -4,6 +4,9 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { SITE } from "@/lib/config";
+import AdsenseLoader from "@/components/ads/AdsenseLoader";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -75,18 +78,15 @@ export default function RootLayout({
             `,
           }}
         />
-
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4188117780979840"
-          crossOrigin="anonymous"
-        />
       </head>
 
       <body className="min-h-screen flex flex-col antialiased">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AdsenseLoader />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

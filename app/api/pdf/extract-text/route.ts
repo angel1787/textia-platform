@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProFromRequest } from "@/lib/proSession";
+import { getUserFromRequest } from "@/lib/auth";
 import { PDFDocument } from "pdf-lib";
 
 export async function POST(req: NextRequest) {
   // Verify Pro session
-  const pro = await getProFromRequest(req);
-  if (!pro) {
+  const user = await getUserFromRequest(req);
+  if (!user?.isPro) {
     return NextResponse.json({ error: "Esta función requiere un plan de pago" }, { status: 403 });
   }
 

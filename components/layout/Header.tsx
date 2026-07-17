@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { TOOLS, CATEGORIES, SITE } from "@/lib/config";
 import {
   Zap, Moon, Sun, Menu, X, ChevronDown, Crown,
-  Sparkles, FileText, Briefcase, Scale
+  Sparkles, FileText, Briefcase, Scale, User
 } from "lucide-react";
 
 const categoryIcons = {
@@ -168,12 +168,15 @@ export default function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            {/* Pro badge */}
+            {/* Pro badge / Mi cuenta */}
             {isPro && (
-              <div className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 text-xs font-semibold">
+              <Link
+                href="/cuenta"
+                className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 text-xs font-semibold hover:bg-amber-200 dark:hover:bg-amber-900/60 transition-colors"
+              >
                 <Crown size={12} />
                 Pro
-              </div>
+              </Link>
             )}
 
             {/* Upgrade CTA */}
@@ -183,6 +186,16 @@ export default function Header() {
                 Hazte Pro
               </Link>
             )}
+
+            {/* Mi cuenta */}
+            <Link
+              href="/cuenta"
+              className="btn-ghost p-2"
+              aria-label="Mi cuenta"
+              title="Mi cuenta"
+            >
+              <User size={18} />
+            </Link>
 
             {/* Dark mode toggle */}
             <button
@@ -241,6 +254,13 @@ export default function Header() {
                   {href.replace("/", "")}
                 </Link>
               ))}
+              <Link
+                href="/cuenta"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                <User size={15} /> Mi cuenta
+              </Link>
             </div>
             <Link
               href="/precios"

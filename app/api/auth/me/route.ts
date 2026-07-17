@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProFromRequest } from "@/lib/proSession";
+import { getUserFromRequest } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
-  const pro = await getProFromRequest(req);
-  if (!pro) return NextResponse.json({ isPro: false });
-  return NextResponse.json({ isPro: true, email: pro.email, planId: pro.planId });
+  const user = await getUserFromRequest(req);
+  if (!user) return NextResponse.json({ isPro: false });
+
+  return NextResponse.json({
+    isPro: user.isPro,
+    email: user.email,
+    name: user.name,
+    planId: user.planId,
+    hasPassword: user.hasPassword,
+  });
 }

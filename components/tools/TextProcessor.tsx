@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { Copy, Check, Trash2, ChevronDown, AlertCircle, Loader2, Upload, FileText, X, Crown } from "lucide-react";
 import LimitModal from "@/components/ui/LimitModal";
 import Link from "next/link";
+import { countWords, validateWordCount, MIN_WORDS, MAX_WORDS } from "@/lib/validation";
 
 type OptionDef = { key: string; label: string; options: { value: string; label: string }[] };
 
@@ -69,6 +70,8 @@ export default function TextProcessor({
 
   const handleProcess = useCallback(async () => {
     if (!input.trim()) return;
+    const wordError = validateWordCount(input);
+    if (wordError) { setError(wordError); return; }
     setLoading(true); setError(null); setOutput(""); setAiScore(null);
     try {
       const res = await fetch(apiEndpoint, {
@@ -96,6 +99,11 @@ export default function TextProcessor({
 
   const charCount = input.length;
   const charColor = charCount > maxChars * 0.9 ? "text-red-500" : charCount > maxChars * 0.7 ? "text-amber-500" : "text-surface-400";
+  const wordCount = countWords(input);
+  const wordsBelowMin = wordCount > 0 && wordCount < MIN_WORDS;
+  const wordsAboveMax = wordCount > MAX_WORDS;
+  const wordsInvalid = wordsBelowMin || wordsAboveMax;
+  const wordColor = wordsInvalid ? "text-red-500" : "text-emerald-600 dark:text-emerald-400";
 
   return (
     <>
@@ -221,12 +229,27 @@ export default function TextProcessor({
             className="textarea-base flex-1 min-h-[280px] sm:min-h-[340px]"
           />
 
-          <div className="flex items-center justify-between">
-            <span className={`text-xs font-mono ${charColor}`}>{charCount.toLocaleString()} / {maxChars.toLocaleString()}</span>
-            <button onClick={handleProcess} disabled={loading || !input.trim()} className="btn-primary">
+          <div className="flex flex-wrap items-center justify-between gap-y-2">
+            <div className="flex items-center gap-3">
+              <span className={`text-xs font-mono ${charColor}`}>{charCount.toLocaleString()} / {maxChars.toLocaleString()}</span>
+              {wordCount > 0 && (
+                <span className={`text-xs font-medium ${wordColor}`}>
+                  {wordCount} palabra{wordCount !== 1 ? "s" : ""}
+                  {wordsBelowMin && ` (mín. ${MIN_WORDS})`}
+                  {wordsAboveMax && ` (máx. ${MAX_WORDS})`}
+                  {!wordsInvalid && " ✓"}
+                </span>
+              )}
+            </div>
+            <button onClick={handleProcess} disabled={loading || !input.trim() || wordsInvalid} className="btn-primary">
               {loading ? <><Loader2 size={15} className="animate-spin" /> Procesando…</> : <><span>{icon}</span>{buttonLabel}</>}
             </button>
           </div>
+          {wordsBelowMin && (
+            <p className="text-xs text-amber-600 dark:text-amber-400 -mt-1">
+              Escribe al menos {MIN_WORDS} palabras para poder procesar el texto (te faltan {MIN_WORDS - wordCount}).
+            </p>
+          )}
         </div>
 
         {/* Output panel */}
