@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "Araçlar",
+    "pricing": "Fiyatlandırma",
+    "blog": "Blog",
+    "aboutUs": "Hakkımızda",
+    "contact": "İletişim",
+    "login": "Giriş yap",
+    "signup": "Kayıt ol",
+    "account": "Hesabım",
+    "partners": "Partnerler"
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır.",
+    "legal": "Yasal uyarı",
+    "privacy": "Gizlilik",
+    "terms": "Şartlar",
+    "cookies": "Çerezler",
+    "contact": "İletişim",
+    "tagline": "Yapay Zeka Araç Paketi"
+  },
+  "home": {
+    "heroBadge": "Yapay zeka destekli",
+    "heroTitle": "En kapsamlı yapay zeka araç paketi",
+    "heroSubtitle": "Metni insancıllaştırın, PDF dönüştürün, özgeçmiş oluşturun ve hukuki belgeleri saniyeler içinde analiz edin.",
+    "ctaPrimary": "Ücretsiz başla",
+    "ctaSecondary": "Araçları gör"
+  },
+  "pricing": {
+    "title": "Şeffaf fiyatlandırma",
+    "subtitle": "Ücretsiz başlayın. İhtiyaç duyduğunuzda planınızı yükseltin. Gizli maliyet yok.",
+    "noCommitment": "Taahhüt yok — İstediğiniz zaman iptal edin"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "seeMore": "Daha fazla gör",
+    "seeAll": "Tümünü gör",
+    "search": "Ara",
+    "back": "Geri"
+  },
+  "languageSwitcher": {
+    "label": "Dil"
+  }
+}

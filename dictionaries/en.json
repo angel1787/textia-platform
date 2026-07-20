@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "Tools",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "aboutUs": "About us",
+    "contact": "Contact",
+    "login": "Log in",
+    "signup": "Sign up",
+    "account": "My account",
+    "partners": "Partners"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "contact": "Contact",
+    "tagline": "AI Tools Suite"
+  },
+  "home": {
+    "heroBadge": "Powered by AI",
+    "heroTitle": "The most complete AI tools suite",
+    "heroSubtitle": "Humanize text, convert PDFs, build resumes, and analyze legal documents in seconds.",
+    "ctaPrimary": "Start for free",
+    "ctaSecondary": "See tools"
+  },
+  "pricing": {
+    "title": "Transparent pricing",
+    "subtitle": "Start free. Upgrade whenever you need to. No hidden costs.",
+    "noCommitment": "No commitment — Cancel anytime"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "seeMore": "See more",
+    "seeAll": "See all",
+    "search": "Search",
+    "back": "Back"
+  },
+  "languageSwitcher": {
+    "label": "Language"
+  }
+}

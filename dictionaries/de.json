@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "Werkzeuge",
+    "pricing": "Preise",
+    "blog": "Blog",
+    "aboutUs": "Über uns",
+    "contact": "Kontakt",
+    "login": "Anmelden",
+    "signup": "Registrieren",
+    "account": "Mein Konto",
+    "partners": "Partner"
+  },
+  "footer": {
+    "rights": "Alle Rechte vorbehalten.",
+    "legal": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "cookies": "Cookies",
+    "contact": "Kontakt",
+    "tagline": "KI-Tools-Suite"
+  },
+  "home": {
+    "heroBadge": "Unterstützt durch KI",
+    "heroTitle": "Die umfassendste KI-Tools-Suite",
+    "heroSubtitle": "Humanisieren Sie Texte, konvertieren Sie PDFs, erstellen Sie Lebensläufe und analysieren Sie Rechtsdokumente in Sekunden.",
+    "ctaPrimary": "Kostenlos starten",
+    "ctaSecondary": "Werkzeuge ansehen"
+  },
+  "pricing": {
+    "title": "Transparente Preise",
+    "subtitle": "Kostenlos starten. Jederzeit upgraden. Keine versteckten Kosten.",
+    "noCommitment": "Keine Mindestlaufzeit — Jederzeit kündbar"
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "seeMore": "Mehr anzeigen",
+    "seeAll": "Alle anzeigen",
+    "search": "Suchen",
+    "back": "Zurück"
+  },
+  "languageSwitcher": {
+    "label": "Sprache"
+  }
+}

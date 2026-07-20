@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "도구",
+    "pricing": "요금제",
+    "blog": "블로그",
+    "aboutUs": "회사 소개",
+    "contact": "문의하기",
+    "login": "로그인",
+    "signup": "회원가입",
+    "account": "내 계정",
+    "partners": "파트너"
+  },
+  "footer": {
+    "rights": "모든 권리 보유.",
+    "legal": "법적 고지",
+    "privacy": "개인정보처리방침",
+    "terms": "이용약관",
+    "cookies": "쿠키",
+    "contact": "문의하기",
+    "tagline": "AI 도구 모음"
+  },
+  "home": {
+    "heroBadge": "AI 기반",
+    "heroTitle": "가장 완벽한 AI 도구 모음",
+    "heroSubtitle": "몇 초 만에 텍스트를 자연스럽게, PDF를 변환하고, 이력서를 작성하고, 법률 문서를 분석하세요.",
+    "ctaPrimary": "무료로 시작하기",
+    "ctaSecondary": "도구 보기"
+  },
+  "pricing": {
+    "title": "투명한 가격 정책",
+    "subtitle": "무료로 시작하세요. 필요할 때 업그레이드하세요. 숨겨진 비용은 없습니다.",
+    "noCommitment": "약정 없음 — 언제든지 취소 가능"
+  },
+  "common": {
+    "loading": "로딩 중…",
+    "save": "저장",
+    "cancel": "취소",
+    "seeMore": "더 보기",
+    "seeAll": "전체 보기",
+    "search": "검색",
+    "back": "뒤로"
+  },
+  "languageSwitcher": {
+    "label": "언어"
+  }
+}

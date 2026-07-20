@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "Strumenti",
+    "pricing": "Prezzi",
+    "blog": "Blog",
+    "aboutUs": "Chi siamo",
+    "contact": "Contatto",
+    "login": "Accedi",
+    "signup": "Registrati",
+    "account": "Il mio account",
+    "partners": "Partner"
+  },
+  "footer": {
+    "rights": "Tutti i diritti riservati.",
+    "legal": "Note legali",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "cookies": "Cookie",
+    "contact": "Contatto",
+    "tagline": "Suite di strumenti IA"
+  },
+  "home": {
+    "heroBadge": "Basato sull'IA",
+    "heroTitle": "La suite di strumenti IA più completa",
+    "heroSubtitle": "Umanizza testi, converti PDF, crea CV e analizza documenti legali in pochi secondi.",
+    "ctaPrimary": "Inizia gratis",
+    "ctaSecondary": "Vedi gli strumenti"
+  },
+  "pricing": {
+    "title": "Prezzi trasparenti",
+    "subtitle": "Inizia gratis. Passa a un piano superiore quando vuoi. Nessun costo nascosto.",
+    "noCommitment": "Nessun vincolo — Disdici quando vuoi"
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "seeMore": "Vedi di più",
+    "seeAll": "Vedi tutti",
+    "search": "Cerca",
+    "back": "Indietro"
+  },
+  "languageSwitcher": {
+    "label": "Lingua"
+  }
+}

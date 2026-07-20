@@ -1,0 +1,597 @@
+// prisma/schema.prisma
+// TextIA — Modelo de datos central de la plataforma
+// Preparado para todos los módulos del panel de administración
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// CATEGORÍAS — gestionadas desde /admin/categorias
+// ============================================================
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  description String
+  icon        String   @default("📁")
+  color       String   @default("blue")
+  gradient    String   @default("from-blue-500 to-indigo-600")
+  order       Int      @default(0)
+  visible     Boolean  @default(true)
+
+  // ── i18n ── mismo patrón que Tool.translations
+  translations String? @default("{}")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tools Tool[]
+  posts Post[]
+
+  @@map("categories")
+}
+
+// ============================================================
+// HERRAMIENTAS — gestionadas desde /admin/herramientas
+// Renderizadas dinámicamente en /herramientas-ia/[slug]
+// ============================================================
+model Tool {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  description String
+  icon        String   @default("✨")
+  badge       String? // "nuevo" | "popular" | "pro"
+  published   Boolean  @default(false)
+  order       Int      @default(0)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  // ── IA config ──
+  aiModel        String  @default("gemini-2.0-flash")
+  promptTemplate String  // usa {{text}}, {{option}} como placeholders
+  optionsSchema  String? // [{ key, label, options: [{value,label}] }]
+  temperature    Float   @default(0.7)
+  maxOutputTokens Int    @default(2048)
+
+  // ── Límites y monetización ──
+  freeLimit      Int     @default(5)
+  requiresPlan   String? // null = disponible en free; "categoria" | "pro"
+  inputType      String  @default("text") // "text" | "file"
+  maxChars       Int     @default(5000)
+
+  // ── SEO ──
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  // ── i18n ──
+  // JSON.stringify({ en: { label, description, metaTitle, metaDescription }, fr: {...}, ... })
+  // Los campos de arriba (label, description, metaTitle...) siguen siendo la
+  // fuente de verdad en español (locale por defecto); este campo solo guarda
+  // los overrides de los demás idiomas. Si un idioma no tiene entrada, se hace
+  // fallback automático al español.
+  translations String? @default("{}")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usageEvents UsageEvent[]
+
+  @@index([categoryId])
+  @@map("tools")
+}
+
+// ============================================================
+// BLOG — CMS dinámico
+// ============================================================
+model Post {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  excerpt         String  
+  content         String   // Markdown
+  coverImage      String?
+  readTime        String   @default("5 min")
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  toolSlug   String? // herramienta relacionada (CTA automático)
+  toolLabel  String?
+
+  published  Boolean  @default(false)
+  featured   Boolean  @default(false)
+  publishAt  DateTime? // publicación programada
+
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  authorId String?
+  author   User?   @relation(fields: [authorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  translations PostTranslation[]
+
+  @@index([categoryId])
+  @@index([published, publishAt])
+  @@map("posts")
+}
+
+// ============================================================
+// USUARIOS — base para módulo Usuarios (futuro)
+// ============================================================
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  role          String    @default("user") // "user" | "admin"
+  status        String    @default("active") // "active" | "suspended"
+
+  planId        String?   // referencia al Plan activo
+  stripeCustomerId String? @unique
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+
+  posts         Post[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  usageEvents   UsageEvent[]
+
+  // Growth & Partnerships — un usuario de producto puede ser también partner,
+  // y/o haber sido referido por un partner (referral en la conversión a signup)
+  partnerProfile   Partner?
+  referredBy       PartnerReferral?
+
+  // i18n
+  localePreference UserLocalePreference?
+
+  @@map("users")
+}
+
+// ============================================================
+// SUSCRIPCIONES — base para módulo Suscripciones (futuro)
+// ============================================================
+model Plan {
+  id          String   @id @default(cuid())
+  slug        String   @unique // "free" | "categoria" | "pro" | "anual"
+  label       String
+  price       Float
+  period      String? // "mes" | "año"
+  stripePriceId String?
+  features    String  // JSON.stringify(string[])
+  dailyUses   Int? // null = ilimitado
+  categories  String? // string[] de category slugs incluidas, o "all"
+  ads         Boolean @default(true)
+  priority    Boolean @default(false)
+  active      Boolean @default(true)
+  order       Int     @default(0)
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  planId    String
+  plan      Plan     @relation(fields: [planId], references: [id])
+
+  status    String   @default("active") // "active" | "canceled" | "past_due"
+  stripeSubscriptionId String? @unique
+
+  startedAt DateTime @default(now())
+  renewsAt  DateTime?
+  canceledAt DateTime?
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+// ============================================================
+// PAGOS — base para módulo Pagos (futuro)
+// ============================================================
+model Payment {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  amount    Float
+  currency  String   @default("eur")
+  status    String   // "succeeded" | "refunded" | "failed"
+  stripePaymentId String? @unique
+  invoiceUrl String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("payments")
+}
+
+// ============================================================
+// USO DE IA — analíticas de coste/beneficio por herramienta
+// ============================================================
+model UsageEvent {
+  id        String   @id @default(cuid())
+  toolId    String?
+  tool      Tool?    @relation(fields: [toolId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+
+  ip          String?
+  inputChars  Int      @default(0)
+  outputChars Int      @default(0)
+  estimatedCostUsd Float @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([toolId])
+  @@index([createdAt])
+  @@map("usage_events")
+}
+
+// ============================================================
+// LOGS DEL SISTEMA — base para módulo Logs (futuro)
+// ============================================================
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actorEmail String? // admin o "system"
+  action    String   // "tool.created" | "post.published" | "user.suspended" ...
+  entity    String?  // "Tool" | "Post" | "User" ...
+  entityId  String?
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("activity_logs")
+}
+
+// ============================================================================
+// GROWTH & PARTNERSHIPS PROGRAM
+// ============================================================================
+// Decisión de diseño: se modela como su propio dominio (no se reutiliza User)
+// porque un Partner puede existir sin ser cliente de TextIA, y porque su ciclo
+// de vida (solicitud → aprobación → nivel → comisiones → payouts) es distinto
+// al de un usuario normal. Partner.userId es opcional y solo se rellena si el
+// partner además tiene una cuenta de producto.
+// ============================================================================
+
+enum PartnerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum PartnerLevelCode {
+  STARTER
+  PRO
+  ELITE
+  AMBASSADOR
+}
+
+enum PartnerPayoutStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+}
+
+enum PartnerActivityType {
+  CLICK
+  SIGNUP
+  CONVERSION
+  CANCELLATION
+  RENEWAL
+  PAYOUT
+  NOTE
+  LEVEL_CHANGE
+  STATUS_CHANGE
+}
+
+model Partner {
+  id            String        @id @default(cuid())
+  // Identidad
+  email         String        @unique
+  name          String
+  company       String?
+  website       String?
+  country       String?
+
+  // Vínculo opcional a una cuenta de usuario existente
+  userId        String?       @unique
+  user          User?         @relation(fields: [userId], references: [id])
+
+  // Afiliación
+  referralCode  String        @unique // p.ej. "ANGEL2026"
+  qrCodeUrl     String?       // URL de la imagen QR generada (guardada en /public o blob storage)
+
+  status        PartnerStatus @default(PENDING)
+
+  levelCode     PartnerLevelCode @default(STARTER)
+  // fecha desde la que aplica el nivel actual, usada para cálculos de comisión por antigüedad
+  levelSince    DateTime      @default(now())
+
+  // Datos de pago (mínimo viable; ampliable a IBAN/PayPal/Stripe Connect)
+  payoutMethod  String?       // "stripe_connect" | "paypal" | "bank_transfer"
+  payoutDetails String?       // JSON.stringify({...}) — nunca datos sensibles en claro sin cifrar
+  stripeConnectAccountId String? @unique
+
+  telegramJoined Boolean      @default(false)
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  approvedAt    DateTime?
+  suspendedAt   DateTime?
+
+  application   PartnerApplication?
+  referrals     PartnerReferral[]
+  commissions   PartnerCommission[]
+  payouts       PartnerPayout[]
+  activities    PartnerActivity[]
+  stats         PartnerStats?
+  notes         PartnerNote[]
+
+  @@index([status])
+  @@index([levelCode])
+  @@map("partners")
+}
+
+// Formulario de solicitud para convertirse en partner (previo a la aprobación)
+model PartnerApplication {
+  id          String   @id @default(cuid())
+  partnerId   String   @unique
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+
+  reason      String   // por qué quiere ser partner / audiencia
+  audienceSize String? // "estimación de alcance"
+  channels    String?  // JSON.stringify(["youtube","instagram","blog",...])
+
+  reviewedByEmail String? // email del admin que decidió
+  reviewedAt      DateTime?
+  reviewNotes     String?
+
+  createdAt   DateTime @default(now())
+
+  @@map("partner_applications")
+}
+
+// Definición de los niveles del programa (editable desde /admin sin tocar código)
+model PartnerLevel {
+  id                    String   @id @default(cuid())
+  code                  PartnerLevelCode @unique
+  label                 String
+  commissionPercent     Float    // p.ej. 20, 25, 30, 35
+  commissionMonths      Int      // meses de comisión recurrente por cliente (6, 12, 12, 12)
+  minCustomers          Int      @default(0) // requisito para alcanzar el nivel automáticamente
+  manualOnly            Boolean  @default(false) // true para Ambassador
+  order                 Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("partner_levels")
+}
+
+// Cada click/registro atribuido a un partner (antes de convertirse o no en cliente)
+model PartnerReferral {
+  id          String    @id @default(cuid())
+  partnerId   String
+  partner     Partner   @relation(fields: [partnerId], references: [id])
+
+  // El visitante puede convertirse más tarde; referredUserId se rellena en el signup
+  referredUserId String? @unique
+  referredUser   User?   @relation(fields: [referredUserId], references: [id])
+
+  clickId     String    @unique @default(cuid()) // id de tracking usado en cookie/QR
+  landingUrl  String?
+  ip          String?
+  userAgent   String?
+  utmSource   String?
+  utmCampaign String?
+
+  clickedAt   DateTime  @default(now())
+  signedUpAt  DateTime?
+  convertedAt DateTime? // primer pago Premium
+  canceledAt  DateTime?
+
+  @@index([partnerId])
+  @@index([clickId])
+  @@map("partner_referrals")
+}
+
+// Comisión generada por un pago concreto de un cliente referido
+model PartnerCommission {
+  id            String   @id @default(cuid())
+  partnerId     String
+  partner       Partner  @relation(fields: [partnerId], references: [id])
+
+  referralId    String?
+  paymentId     String?  // referencia lógica a Payment.id (sin FK dura para no acoplar módulos)
+
+  amount        Float
+  currency      String   @default("eur")
+  percentApplied Float
+  monthNumber   Int      @default(1) // qué mes de la ventana de comisión es (1..commissionMonths)
+
+  status        String   @default("pending") // "pending" | "approved" | "paid" | "voided"
+  payoutId      String?
+  payout        PartnerPayout? @relation(fields: [payoutId], references: [id])
+
+  createdAt     DateTime @default(now())
+
+  @@index([partnerId])
+  @@index([status])
+  @@map("partner_commissions")
+}
+
+// Lote de pago realizado a un partner (agrupa N comisiones)
+model PartnerPayout {
+  id            String   @id @default(cuid())
+  partnerId     String
+  partner       Partner  @relation(fields: [partnerId], references: [id])
+
+  amount        Float
+  currency      String   @default("eur")
+  status        PartnerPayoutStatus @default(PENDING)
+  method        String?  // "stripe_connect" | "paypal" | "bank_transfer"
+  externalRef   String?  // id de la transferencia en Stripe/PayPal
+
+  periodStart   DateTime
+  periodEnd     DateTime
+
+  createdAt     DateTime @default(now())
+  paidAt        DateTime?
+
+  commissions   PartnerCommission[]
+
+  @@index([partnerId])
+  @@index([status])
+  @@map("partner_payouts")
+}
+
+// Timeline de eventos por partner, usado en el CRM del admin y en "Noticias del programa"
+model PartnerActivity {
+  id          String   @id @default(cuid())
+  partnerId   String
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+
+  type        PartnerActivityType
+  message     String
+  metadata    String?  // JSON.stringify({...})
+
+  createdAt   DateTime @default(now())
+
+  @@index([partnerId])
+  @@index([type])
+  @@map("partner_activities")
+}
+
+// Contador materializado por partner (evita recalcular agregados en cada carga del dashboard)
+model PartnerStats {
+  id                String   @id @default(cuid())
+  partnerId         String   @unique
+  partner           Partner  @relation(fields: [partnerId], references: [id])
+
+  totalClicks       Int      @default(0)
+  totalSignups      Int      @default(0)
+  totalConversions  Int      @default(0)
+  activeCustomers   Int      @default(0)
+  totalCommission   Float    @default(0)
+  totalPaid         Float    @default(0)
+  totalPending      Float    @default(0)
+
+  updatedAt         DateTime @updatedAt
+
+  @@map("partner_stats")
+}
+
+// Recursos descargables (logos, banners, plantillas, guías...)
+model PartnerResource {
+  id          String   @id @default(cuid())
+  title       String
+  type        String   // "logo" | "banner" | "video" | "thumbnail" | "template" | "presentation" | "email" | "guide"
+  url         String
+  thumbnailUrl String?
+  description String?
+  minLevel    PartnerLevelCode @default(STARTER) // recursos exclusivos por nivel
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("partner_resources")
+}
+
+// Notas internas del equipo sobre un partner (solo visibles en /admin)
+model PartnerNote {
+  id          String   @id @default(cuid())
+  partnerId   String
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+
+  authorEmail String
+  body        String
+
+  createdAt   DateTime @default(now())
+
+  @@map("partner_notes")
+}
+
+// ============================================================================
+// INTERNACIONALIZACIÓN (i18n)
+// ============================================================================
+// Decisión de diseño: en lugar de duplicar tablas completas, se traduce con
+// dos estrategias según el volumen de contenido:
+//  - Post (blog, contenido largo/SEO): tabla hija PostTranslation, una fila
+//    por idioma. Necesita slugs y metadata independientes por idioma para SEO.
+//  - Tool / Category (contenido corto, gestionado desde /admin): un único
+//    campo JSON `translations` con forma { [locale]: { label, description, ... } }.
+//    Evita crear 2 tablas nuevas solo para textos cortos, y sigue siendo
+//    consultable con JSON functions de Postgres si hace falta.
+// Esto escala a 50+ idiomas sin cambios estructurales: añadir un idioma es
+// añadir una clave en Locale y en los JSON, no una migración de esquema.
+// ============================================================================
+
+enum Locale {
+  es
+  en
+  fr
+  de
+  it
+  pt
+  tr
+  ko
+  zh
+  ja
+}
+
+model PostTranslation {
+  id              String   @id @default(cuid())
+  postId          String
+  post            Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  locale          Locale
+
+  slug            String
+  title           String
+  excerpt         String
+  content         String   // Markdown
+  metaTitle       String?
+  metaDescription String?
+  keywords        String?  // JSON.stringify(string[])
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([postId, locale])
+  @@unique([locale, slug])
+  @@map("post_translations")
+}
+
+// Preferencia de idioma persistida del usuario (además de la cookie NEXT_LOCALE)
+model UserLocalePreference {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  locale    Locale   @default(es)
+  updatedAt DateTime @updatedAt
+
+  @@map("user_locale_preferences")
+}

@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "Outils",
+    "pricing": "Tarifs",
+    "blog": "Blog",
+    "aboutUs": "À propos",
+    "contact": "Contact",
+    "login": "Se connecter",
+    "signup": "S'inscrire",
+    "account": "Mon compte",
+    "partners": "Partenaires"
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "cookies": "Cookies",
+    "contact": "Contact",
+    "tagline": "Suite d'outils IA"
+  },
+  "home": {
+    "heroBadge": "Propulsé par l'IA",
+    "heroTitle": "La suite d'outils IA la plus complète",
+    "heroSubtitle": "Humanisez du texte, convertissez des PDF, créez des CV et analysez des documents juridiques en quelques secondes.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "Voir les outils"
+  },
+  "pricing": {
+    "title": "Tarifs transparents",
+    "subtitle": "Commencez gratuitement. Changez d'offre quand vous le souhaitez. Aucun coût caché.",
+    "noCommitment": "Sans engagement — Annulez à tout moment"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "seeMore": "Voir plus",
+    "seeAll": "Voir tout",
+    "search": "Rechercher",
+    "back": "Retour"
+  },
+  "languageSwitcher": {
+    "label": "Langue"
+  }
+}

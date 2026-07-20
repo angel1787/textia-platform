@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "tools": "工具",
+    "pricing": "价格",
+    "blog": "博客",
+    "aboutUs": "关于我们",
+    "contact": "联系我们",
+    "login": "登录",
+    "signup": "注册",
+    "account": "我的账户",
+    "partners": "合作伙伴"
+  },
+  "footer": {
+    "rights": "版权所有。",
+    "legal": "法律声明",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "cookies": "Cookie 政策",
+    "contact": "联系我们",
+    "tagline": "AI 工具套件"
+  },
+  "home": {
+    "heroBadge": "由 AI 驱动",
+    "heroTitle": "最全面的 AI 工具套件",
+    "heroSubtitle": "几秒钟内让文本更自然、转换 PDF、创建简历并分析法律文件。",
+    "ctaPrimary": "免费开始",
+    "ctaSecondary": "查看工具"
+  },
+  "pricing": {
+    "title": "透明定价",
+    "subtitle": "免费开始使用，随时升级，没有隐藏费用。",
+    "noCommitment": "无需承诺 — 随时取消"
+  },
+  "common": {
+    "loading": "加载中…",
+    "save": "保存",
+    "cancel": "取消",
+    "seeMore": "查看更多",
+    "seeAll": "查看全部",
+    "search": "搜索",
+    "back": "返回"
+  },
+  "languageSwitcher": {
+    "label": "语言"
+  }
+}
