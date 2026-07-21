@@ -18,7 +18,7 @@ export default function PerfilLinkedInPage() {
         placeholder="Pega aquí el texto de tu perfil de LinkedIn (titular, resumen, experiencias…) y dinos qué tipo de trabajo buscas."
         buttonLabel="Optimizar perfil"
         apiEndpoint="/api/cv/generar"
-        maxChars={3000}
+        maxChars={9000}
         outputLabel="Perfil optimizado"
         optionDefs={[
           {

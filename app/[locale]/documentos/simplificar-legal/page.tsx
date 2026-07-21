@@ -18,7 +18,7 @@ export default function SimplificarLegalPage() {
         placeholder="Pega aquí el texto del documento legal que quieres simplificar…"
         buttonLabel="Simplificar documento"
         apiEndpoint="/api/legal/simplificar"
-        maxChars={8000}
+        maxChars={9000}
         outputLabel="Explicación en lenguaje claro"
         optionDefs={[
           {

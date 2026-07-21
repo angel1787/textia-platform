@@ -16,7 +16,7 @@ interface TextProcessorProps {
 
 export default function TextProcessor({
   toolId, title, description, icon, placeholder, buttonLabel,
-  apiEndpoint, optionDefs = [], maxChars = 5000,
+  apiEndpoint, optionDefs = [], maxChars = 9000,
   outputLabel = "Resultado", showAiScore = false,
 }: TextProcessorProps) {
   const [input, setInput] = useState("");

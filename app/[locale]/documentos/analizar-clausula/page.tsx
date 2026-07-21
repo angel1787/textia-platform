@@ -18,7 +18,7 @@ export default function AnalizarClausulaPage() {
         placeholder="Pega aquí la cláusula que quieres analizar…"
         buttonLabel="Analizar cláusula"
         apiEndpoint="/api/legal/simplificar"
-        maxChars={3000}
+        maxChars={9000}
         outputLabel="Análisis de la cláusula"
         optionDefs={[
           {

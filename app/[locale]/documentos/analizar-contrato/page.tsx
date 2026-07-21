@@ -18,7 +18,7 @@ export default function AnalizarContratoPage() {
         placeholder="Pega aquí el texto de tu contrato para analizarlo…"
         buttonLabel="Analizar contrato"
         apiEndpoint="/api/legal/simplificar"
-        maxChars={8000}
+        maxChars={9000}
         outputLabel="Análisis del contrato"
         optionDefs={[
           {

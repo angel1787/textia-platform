@@ -5,7 +5,7 @@ import { validateWordCount } from "@/lib/validation";
 
 export async function POST(req: NextRequest) {
   const ip = getIp(req);
-  const limit = await checkRateLimit(ip, "cv", 3);
+  const limit = await checkRateLimit(ip, "cv", 5);
   if (!limit.allowed) return NextResponse.json({ error: "Límite diario alcanzado" }, { status: 429 });
 
   const body = await req.json();

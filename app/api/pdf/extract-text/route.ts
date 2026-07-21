@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserFromRequest } from "@/lib/auth";
+import { checkRateLimit, getIp } from "@/lib/rateLimit";
 import { PDFDocument } from "pdf-lib";
 
 export async function POST(req: NextRequest) {
@@ -7,6 +8,15 @@ export async function POST(req: NextRequest) {
   const user = await getUserFromRequest(req);
   if (!user?.isPro) {
     return NextResponse.json({ error: "Esta función requiere un plan de pago" }, { status: 403 });
+  }
+
+  // Aunque es una función solo-Pro, cada llamada cuesta dinero real en la API
+  // de Gemini (se manda el PDF entero), así que igualmente ponemos un tope
+  // diario razonable para evitar abuso o bucles accidentales.
+  const ip = getIp(req);
+  const limit = await checkRateLimit(ip, "pdf-extract-text", 5);
+  if (!limit.allowed) {
+    return NextResponse.json({ error: "Límite diario alcanzado (5 usos/día). Vuelve mañana." }, { status: 429 });
   }
 
   const formData = await req.formData();

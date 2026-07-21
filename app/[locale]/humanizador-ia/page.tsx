@@ -18,7 +18,7 @@ export default function HumanizadorPage() {
         placeholder="Pega aquí el texto generado por ChatGPT, Gemini u otra IA…"
         buttonLabel="Humanizar texto"
         apiEndpoint="/api/humanizar"
-        maxChars={5000}
+        maxChars={9000}
         optionDefs={[
           {
             key: "tone",
@@ -51,7 +51,7 @@ export default function HumanizadorPage() {
         </p>
         <h3>Límites del plan gratuito</h3>
         <p>
-          El plan gratuito permite hasta 5 humanizaciones diarias con un máximo de 5.000 caracteres
+          El plan gratuito permite hasta 5 humanizaciones diarias, con textos de entre 50 y 1.250 palabras
           cada una. Para uso ilimitado, consulta nuestros <a href="/precios">planes Pro</a>.
         </p>
       </article>

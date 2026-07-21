@@ -3,32 +3,44 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { TOOLS, CATEGORIES } from "@/lib/config";
+import { localizeTools, localizeCategory } from "@/lib/i18n/toolsCategories";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath, LOCALES } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
 interface Props {
-  params: Promise<{ category: string }>;
+  params: Promise<{ locale: string; category: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { category } = await params;
+  const { locale: rawLocale, category } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const cat = CATEGORIES.find((c) => c.id === category);
   if (!cat) return { title: "No encontrado" };
+  const localizedCat = localizeCategory(cat, locale);
   return {
-    title: `${cat.label} — Herramientas IA`,
-    description: cat.description,
+    title: `${localizedCat.label} — Herramientas IA`,
+    description: localizedCat.description,
   };
 }
 
 export async function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.id }));
+  return LOCALES.flatMap((locale) => CATEGORIES.map((c) => ({ locale, category: c.id })));
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const { category } = await params;
+  const { locale: rawLocale, category } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const L = (path: string) => localizedPath(locale, path);
+  const dict = await getDictionary(locale);
+
   const cat = CATEGORIES.find((c) => c.id === category);
   if (!cat) notFound();
+  const localizedCat = localizeCategory(cat, locale);
 
-  const availableTools = TOOLS.filter((t) => t.category === cat.id && t.available);
-  const comingTools = TOOLS.filter((t) => t.category === cat.id && !t.available);
+  const availableTools = localizeTools(TOOLS.filter((t) => t.category === cat.id && t.available), locale);
+  const comingTools = localizeTools(TOOLS.filter((t) => t.category === cat.id && !t.available), locale);
+
+  const badgeLabels: Record<string, string> = { nuevo: "Nuevo", popular: dict.home.popularBadge, pro: "Pro" };
 
   return (
     <main className="py-12 px-4">
@@ -36,12 +48,12 @@ export default async function CategoryPage({ params }: Props) {
 
         {/* Header */}
         <div className="mb-10">
-          <div className="text-5xl mb-3">{cat.icon}</div>
+          <div className="text-5xl mb-3">{localizedCat.icon}</div>
           <h1 className="font-display text-4xl font-black text-surface-900 dark:text-white mb-2">
-            {cat.label}
+            {localizedCat.label}
           </h1>
           <p className="text-lg text-surface-500 dark:text-surface-400 max-w-2xl">
-            {cat.description}
+            {localizedCat.description}
           </p>
         </div>
 
@@ -50,7 +62,7 @@ export default async function CategoryPage({ params }: Props) {
           {availableTools.map((tool) => (
             <Link
               key={tool.id}
-              href={tool.slug}
+              href={L(tool.slug)}
               className="card-hover p-5 group"
             >
               <div className="text-3xl mb-3">{tool.icon}</div>
@@ -60,13 +72,13 @@ export default async function CategoryPage({ params }: Props) {
                 </h2>
                 {tool.badge && (
                   <span className={`badge-${tool.badge}`}>
-                    {tool.badge === "nuevo" ? "Nuevo" : tool.badge === "popular" ? "Popular" : "Pro"}
+                    {badgeLabels[tool.badge] || tool.badge}
                   </span>
                 )}
               </div>
               <p className="text-sm text-surface-500 dark:text-surface-400 mb-3">{tool.description}</p>
               <div className="flex items-center gap-1 text-xs text-brand-600 dark:text-brand-400 font-medium">
-                Usar gratis <ArrowRight size={12} />
+                {dict.home.useFree} <ArrowRight size={12} />
               </div>
             </Link>
           ))}
@@ -76,7 +88,7 @@ export default async function CategoryPage({ params }: Props) {
         {comingTools.length > 0 && (
           <div>
             <h2 className="font-semibold text-surface-500 dark:text-surface-400 text-sm uppercase tracking-wide mb-4">
-              Próximamente
+              {dict.home.comingSoon}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {comingTools.map((tool) => (
@@ -84,7 +96,7 @@ export default async function CategoryPage({ params }: Props) {
                   <div className="text-3xl mb-3">{tool.icon}</div>
                   <h2 className="font-semibold text-surface-600 dark:text-surface-400 mb-1">{tool.label}</h2>
                   <p className="text-sm text-surface-400 dark:text-surface-500">{tool.description}</p>
-                  <div className="mt-3 text-xs text-surface-400">🔜 En desarrollo</div>
+                  <div className="mt-3 text-xs text-surface-400">🔜 {dict.home.comingSoon}</div>
                 </div>
               ))}
             </div>

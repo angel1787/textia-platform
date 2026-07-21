@@ -18,7 +18,7 @@ export default function AnalizarHipotecaPage() {
         placeholder="Pega aquí el texto de tu hipoteca o la sección que quieres analizar…"
         buttonLabel="Analizar hipoteca"
         apiEndpoint="/api/legal/simplificar"
-        maxChars={8000}
+        maxChars={9000}
         outputLabel="Análisis de tu hipoteca"
         optionDefs={[
           {

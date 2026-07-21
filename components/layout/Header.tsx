@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { TOOLS, CATEGORIES, SITE } from "@/lib/config";
+import { localizeTools, localizeCategories } from "@/lib/i18n/toolsCategories";
 import { AppLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
 import {
   Zap, Moon, Sun, Menu, X, ChevronDown, Crown,
@@ -82,9 +83,9 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
     timerRef.current = setTimeout(() => setMegaOpen(false), 150);
   }
 
-  const toolsByCategory = CATEGORIES.map((cat) => ({
+  const toolsByCategory = localizeCategories(CATEGORIES, locale).map((cat) => ({
     ...cat,
-    tools: TOOLS.filter((t) => t.category === cat.id && t.available),
+    tools: localizeTools(TOOLS.filter((t) => t.category === cat.id && t.available), locale),
   }));
 
   return (

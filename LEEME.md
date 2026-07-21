@@ -1,58 +1,46 @@
-# Traducciones del blog + mínimo de pago 10€ — cómo aplicar esto
+# Traducción real de menú/home/categorías + límites de texto corregidos
 
 ## Cómo aplicarlo
-Descomprime este zip **dentro de la carpeta raíz de tu proyecto**
-(`PRUEBAS DE GROWTH PROGRAM`), aceptando sobreescribir los archivos que
-coincidan. Son 7 archivos: 4 nuevos, 3 que reemplazan a los que ya tenías.
+Descomprime dentro de la carpeta raíz del proyecto, sobreescribiendo lo que
+coincida (23 archivos: 1 nuevo, el resto reemplazan a los que ya tienes).
 
-```
-app/admin/blog/page.tsx                              (reemplaza)
-app/api/blog/[id]/translations/route.ts              (nuevo)
-app/api/blog/[id]/translations/[locale]/route.ts     (nuevo)
-app/[locale]/blog/page.tsx                           (reemplaza)
-app/[locale]/blog/BlogClient.tsx                     (reemplaza)
-app/[locale]/blog/[slug]/page.tsx                    (reemplaza)
-lib/blog.ts                                          (reemplaza)
-```
+## Parte 1 — Ahora el idioma SÍ cambia el contenido (no solo el menú)
 
-⚠️ Ojo: si has tocado a mano algo de `app/admin/blog/page.tsx` desde la
-última vez que te lo di, revisa que no se pierda. Si no lo has tocado, puedes
-sobreescribir sin miedo.
+Antes: al cambiar de idioma, solo se traducían el menú y el footer. El resto
+del texto de cada página seguía en español porque estaba escrito directamente
+en el código, sin pasar por el sistema de traducción.
 
-## Qué cambia de verdad
+**Ahora:**
+- `lib/i18n/toolsCategories.ts` (nuevo) — traducciones reales de los 20 nombres
+  de herramientas + 4 categorías a los 9 idiomas (nombre + descripción corta).
+- `dictionaries/*.json` — añadidas ~25 claves nuevas por idioma para la home
+  y la sección de precios (título, subtítulo, botones, textos de las tarjetas...).
+- `components/layout/Header.tsx` — el menú (incluido el mega-menú de
+  herramientas) ahora usa esas traducciones.
+- `app/[locale]/page.tsx` (la home) — reescrita para leer todo del diccionario
+  en vez de tener el texto fijo en español.
+- `app/[locale]/herramientas/[category]/page.tsx` — mismo tratamiento.
 
-### 1. Ahora puedes escribir un artículo en español y traducirlo a los 9 idiomas
-En `/admin/blog`, al abrir (o guardar por primera vez) un artículo, aparece
-una barra de pestañas de idioma justo debajo de la barra superior:
-**🇪🇸 Español (original)** + los otros 9. El español sigue siendo el
-"artículo real" (título, contenido, categoría, herramienta vinculada,
-programación de publicación...). Los otros 9 son **traducciones** de ese
-mismo artículo: título, extracto, contenido y SEO propios, con su propio
-slug de URL.
+**Lo que SIGUE en español** (para que no te lleves una sorpresa): el
+contenido específico y largo de cada una de las 20 páginas de herramienta
+(los párrafos de "cómo funciona", FAQs, etc.), las páginas legales, y el
+resto de páginas sueltas (precios, sobre nosotros, contacto...). Esto es
+un volumen de texto mucho mayor — si quieres que vayamos a por esto,
+dime qué páginas priorizar primero.
 
-- Si aún no hay traducción a un idioma, verás un aviso ámbar y el formulario
-  vacío — lo rellenas y le das a "Guardar traducción".
-- Una vez guardada, la pestaña de ese idioma muestra un ✓ verde.
-- Puedes eliminar una traducción concreta sin tocar el artículo original.
+## Parte 2 — Límites de texto corregidos (50-1250 palabras, 5 usos/día)
 
-**Importante — flujo real de trabajo**: para traducir un artículo, primero
-tiene que existir en español y estar guardado (necesita un `id`). Así que:
-1. Escribe y guarda el artículo en español como siempre.
-2. Vuelve a abrirlo con "Editar".
-3. Ahora sí, cambia de pestaña de idioma y traduce.
-
-### 2. Las páginas públicas del blog ya leen el idioma real de la URL
-`/en/blog`, `/fr/blog`, etc. ahora muestran los artículos en ese idioma
-**si existe traducción**, y si no existe, caen automáticamente al español
-con un aviso discreto arriba del artículo ("Este artículo todavía no está
-traducido a este idioma — se muestra en español"). Así nunca hay una
-página vacía mientras vas traduciendo poco a poco.
-
-### 3. Mínimo de pago de 10€ aplicado de verdad
-`POST /api/admin/partners/[id]/payouts` ahora rechaza crear un payout si el
-importe pendiente del periodo es menor de 10€, y el panel del partner
-(`/partners`) muestra ese mínimo explícitamente para que no piensen que es
-un error.
+- `cv/generar` y `legal/simplificar` tenían el límite diario en 3 en vez de 5 → corregido
+- `pdf/extract-text` no tenía ningún límite diario → añadido (5/día)
+- `humanizar` tenía un límite oculto de 2.000 caracteres con un mensaje que
+  decía (mal) "5.000 caracteres" → eliminado, ahora solo manda el límite de
+  palabras (50-1.250)
+- El contador de caracteres que se ve en pantalla (`X / 5000`) estaba mal
+  calibrado: 5.000 caracteres son *menos* que 1.250 palabras normales, así
+  que bloqueaba antes de tiempo → subido a 9.000 en todas las herramientas
+  de texto libre (humanizador, LinkedIn, cláusulas, hipoteca, contrato,
+  legal). Es solo un límite técnico de seguridad; el límite real que ve el
+  usuario sigue siendo el de 50-1.250 palabras.
 
 ## Después de aplicar esto
 
@@ -61,22 +49,11 @@ npm run build
 npm run start
 ```
 
-Prueba en este orden:
-1. `/admin/blog` → abre un artículo ya existente → pestaña de idioma → escribe
-   una traducción de prueba a inglés → Guardar
-2. Visita `/en/blog/<slug-en-ingles-que-pusiste>` → debería mostrar la
-   traducción, no el español
-3. Visita `/fr/blog/<slug-del-articulo-en-espanol>` (un artículo que NO hayas
-   traducido a francés) → debería mostrar el aviso ámbar y el contenido en
-   español
-
-## Lo que NO incluye esto (para que lo tengas claro)
-- No traduce automáticamente nada por ti — cada traducción la escribes tú
-  (o la pegas de donde la tengas redactada). No hay integración de traducción
-  automática por IA todavía.
-- El menú/footer del sitio ya estaban traducidos desde antes (en el cambio
-  de i18n original); esto solo añade el contenido del blog en sí.
-- Las páginas de herramientas (humanizador, resumidor, etc.) siguen sin
-  traducir — si quieres ir a por eso después, dímelo y lo montamos con el
-  mismo patrón de `translations` JSON que ya está en el esquema para
-  `Tool`/`Category`.
+Prueba:
+1. Cambia de idioma con el selector (arriba a la derecha) → el menú, la
+   home y las tarjetas de categoría/herramienta deberían cambiar de idioma
+   de verdad, no solo el menú.
+2. Prueba el humanizador con un texto de ~1.000 palabras → no debería
+   bloquearse antes de llegar a las 1.250.
+3. Prueba el generador de CV y el simplificador legal 5 veces en el mismo
+   día → el sexto intento debería bloquear (antes se bloqueaba en el cuarto).

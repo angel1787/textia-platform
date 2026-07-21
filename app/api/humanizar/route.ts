@@ -21,9 +21,6 @@ export async function POST(req: NextRequest) {
     if (!text?.trim()) {
       return NextResponse.json({ error: "Texto vacío" }, { status: 400 });
     }
-    if (text.length > 2000) {
-      return NextResponse.json({ error: "Texto demasiado largo (máx. 5000 caracteres)" }, { status: 400 });
-    }
     const wordError = validateWordCount(text);
     if (wordError) return NextResponse.json({ error: wordError }, { status: 400 });
 
