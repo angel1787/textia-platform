@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Analizador de Hipotecas — Entiende tu Hipoteca con IA",
-  description: "Analiza tu hipoteca con inteligencia artificial. Detecta cláusulas abusivas, entiende el TAE y conoce tus derechos.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-hipoteca"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function AnalizarHipotecaPage() {
+export default async function AnalizarHipotecaPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-hipoteca"];
+
   return (
-    <ToolLayout toolId="analizar-hipoteca">
+    <ToolLayout toolId="analizar-hipoteca" locale={locale} dict={dict}>
       <TextProcessor
         toolId="analizar-hipoteca"
-        title="Analizador de Hipotecas"
-        description="Entiende tu hipoteca sin tecnicismos. La IA detecta lo más importante"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🏠"
-        placeholder="Pega aquí el texto de tu hipoteca o la sección que quieres analizar…"
-        buttonLabel="Analizar hipoteca"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/legal/simplificar"
+        extraParams={{ tipo: "hipoteca" }}
+        outputLabel={p.outputLabel}
         maxChars={9000}
-        outputLabel="Análisis de tu hipoteca"
-        optionDefs={[
-          {
-            key: "tipo",
-            label: "Sección",
-            options: [
-              { value: "hipoteca", label: "Hipoteca completa" },
-              { value: "cláusula hipotecaria", label: "Cláusula específica" },
-              { value: "condiciones generales hipoteca", label: "Condiciones generales" },
-            ],
-          },
-        ]}
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

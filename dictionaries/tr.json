@@ -8,7 +8,8 @@
     "login": "Giriş yap",
     "signup": "Kayıt ol",
     "account": "Hesabım",
-    "partners": "Partnerler"
+    "partners": "Partnerler",
+    "upgradeToPro": "Pro Ol"
   },
   "footer": {
     "rights": "Tüm hakları saklıdır.",
@@ -67,5 +68,350 @@
   },
   "languageSwitcher": {
     "label": "Dil"
+  },
+  "pricingPage": {
+    "categoryExplainTitle": "Kategori Pro planı nasıl çalışır?",
+    "categoryExplainText": "Kategori planına (5,99€/ay) abone olduğunuzda dört kategoriden birine tam erişim seçersiniz:",
+    "comingSoon": "Yakında",
+    "empresaDescription": "Ekipler için lisanslar, API entegrasyonu, kurumsal panel ve özel destek. Hacme ve ihtiyaçlara göre fiyatlandırma.",
+    "contact": "İletişime geçin",
+    "comparisonTitle": "Tam karşılaştırma",
+    "tableFeature": "Özellik",
+    "tableHeaders": [
+      "Ücretsiz",
+      "Kategori",
+      "Tam Pro",
+      "Yıllık",
+      "Kurumsal"
+    ],
+    "faqTitle": "Sıkça sorulan sorular",
+    "faq": [
+      {
+        "q": "Ücretsiz plan için karta ihtiyacım var mı?",
+        "a": "Hayır. Ücretsiz plan kayıt veya kart olmadan çalışır. Araçlara doğrudan erişirsiniz."
+      },
+      {
+        "q": "Metin araçlarında PDF yüklemek ne demek?",
+        "a": "Ücretli bir planla, insancıllaştırıcı, özetleyici, düzeltici veya herhangi bir metin aracına doğrudan bir PDF (sözleşme, makale, belge...) ekleyebilirsiniz. Yapay zeka PDF'den metni çıkarır ve otomatik olarak işler, kopyala-yapıştır gerekmez."
+      },
+      {
+        "q": "İstediğim zaman değiştirebilir veya iptal edebilir miyim?",
+        "a": "Evet. Taahhüt yok. Kullanıcı panelinizden istediğiniz zaman yükseltebilir, plan değiştirebilir veya iptal edebilirsiniz."
+      },
+      {
+        "q": "Kategori planı diğer kategorilere erişim sağlar mı?",
+        "a": "Hayır, yalnızca abone olurken seçtiğiniz kategoriye. Tüm kategorilere sınırsız erişim için Tam Pro veya Yıllık Pro'yu seçin."
+      },
+      {
+        "q": "Ödemeler güvenli mi?",
+        "a": "Evet. Tüm ödemeler Stripe üzerinden işlenir. Kart bilgilerinizi asla saklamayız."
+      }
+    ],
+    "finalCta": "Kayıt olmadan ücretsiz deneyin"
+  },
+  "toolLayout": {
+    "home": "Ana Sayfa",
+    "related": "İlgili araçlar",
+    "proTitle": "Pro ile sınır yok",
+    "proText": "Aylık 5,99€'dan tüm araçlarda sınırsız kullanım.",
+    "seePlans": "Planları gör"
+  },
+  "textProcessor": {
+    "inputLabel": "Giriş metni",
+    "clear": "Temizle",
+    "pdfButtonPro": "PDF Pro",
+    "pdfButtonFree": "PDF",
+    "pdfTooltipPro": "PDF Yükle (Pro)",
+    "pdfTooltipFree": "Pro özelliği — daha fazla bilgi için tıklayın",
+    "word": "kelime",
+    "words": "kelime",
+    "min": "min.",
+    "max": "maks.",
+    "minWordsWarning": "Metni işlemek için en az {min} kelime yazın ({remaining} kelime daha gerekli).",
+    "processing": "İşleniyor…",
+    "copied": "Kopyalandı!",
+    "copy": "Kopyala",
+    "aiProbability": "Yapay Zeka Olasılığı",
+    "humanProbability": "İnsan Olasılığı",
+    "resultPlaceholder": "Sonuç burada görünecek",
+    "proHintText": "bir PDF'yi doğrudan yükleyin, yapay zeka anında işlesin, kopyala-yapıştır gerekmez.",
+    "seePlansArrow": "Planları gör →",
+    "pdfExtractError": "PDF'den metin çıkarılamadı. Manuel olarak kopyalamayı deneyin.",
+    "pdfReadError": "PDF okuma hatası.",
+    "processError": "İşleme hatası. Tekrar deneyin.",
+    "connectionError": "Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.",
+    "proModalTitle": "Özel Pro özelliği",
+    "proModalText": "Bir PDF yükleyip doğrudan yapay zeka ile analiz etmek ücretli plan özelliğidir. Pro ile herhangi bir belgeyi saniyeler içinde işleyebilirsiniz.",
+    "proModalBullets": [
+      "Tüm metin araçlarında doğrudan PDF yükleyin",
+      "Yapay zeka içeriği otomatik olarak çıkarır ve işler",
+      "Beklemeden sınırsız kullanım",
+      "Platformun tamamında reklam yok"
+    ],
+    "proModalCta": "Pro planları gör — 5,99€/aydan başlayan fiyatlarla"
+  },
+  "toolPages": {
+    "humanizador": {
+      "metaTitle": "Yapay Zeka İnsancıllaştırıcı — Yapay Zeka Metnini İnsan Metnine Dönüştürün",
+      "metaDescription": "ChatGPT, Gemini veya herhangi bir yapay zeka tarafından üretilen metinleri insancıllaştırın. Ücretsiz, kayıt yok, saniyeler içinde.",
+      "heroTitle": "Yapay Zeka İnsancıllaştırıcı",
+      "heroDescription": "Yapay zeka metnini doğal, insan gibi bir yazıya dönüştürür",
+      "placeholder": "ChatGPT, Gemini veya başka bir yapay zeka tarafından üretilen metni buraya yapıştırın…",
+      "buttonLabel": "Metni insancıllaştır",
+      "toneLabel": "Ton",
+      "toneOptions": {
+        "natural": "Doğal",
+        "profesional": "Profesyonel",
+        "academico": "Akademik",
+        "casual": "Rahat"
+      },
+      "seoTitle1": "TextIA Yapay Zeka İnsancıllaştırıcı Nedir?",
+      "seoP1": "Yapay zeka destekli metin insancıllaştırıcımız, ChatGPT, Gemini veya Claude gibi modeller tarafından üretilen herhangi bir metni tamamen doğal ve insan gibi görünen bir yazıya otomatik olarak dönüştürür. Sonuç, yapay zeka tespitini önemli ölçüde azaltır ve genel okunabilirliği artırır.",
+      "seoTitle2": "Nasıl çalışır?",
+      "seoP2": "İnsancıllaştırıcı, tipik yapay zeka kalıplarını (aşırı resmi yapılar, tekrarlayan kelime dağarcığı, uzun simetrik cümleler) analiz eder ve bunları doğal dil varyasyonları uygulayarak yeniden yazar: karışık cümle uzunlukları, daha spontane kelime dağarcığı ve doğal bağlaçlar.",
+      "seoTitle3": "Ücretsiz plan sınırları",
+      "seoP3Template": "Ücretsiz plan, her biri {min} ile {max} kelime arasında metinlerle günde 5 insancıllaştırmaya izin verir. Sınırsız kullanım için Pro planlarımıza göz atın."
+    },
+    "parafraseador": {
+      "metaTitle": "Ücretsiz Çevrimiçi Yeniden Yazma Aracı — Herhangi Bir Metni Yeniden Yazın",
+      "metaDescription": "Metinleri yapay zeka ile yeniden yazın. Resmi, basit, yaratıcı veya daha kısa modu seçin. Ücretsiz, kayıt yok.",
+      "heroTitle": "Yeniden Yazma Aracı",
+      "heroDescription": "Orijinal anlamı koruyarak metni yeniden yazar",
+      "placeholder": "Yeniden yazmak istediğiniz metni buraya yazın veya yapıştırın…",
+      "buttonLabel": "Yeniden yaz",
+      "styleLabel": "Stil",
+      "styleOptions": {
+        "formal": "Resmi",
+        "simple": "Basit",
+        "creativo": "Yaratıcı",
+        "corto": "Daha kısa"
+      }
+    },
+    "resumidor": {
+      "metaTitle": "Ücretsiz Çevrimiçi Metin Özetleyici — Yapay Zeka ile Özetleyin",
+      "metaDescription": "Herhangi bir metni veya belgeyi yapay zeka ile saniyeler içinde özetleyin. Ücretsiz.",
+      "heroTitle": "Metin Özetleyici",
+      "heroDescription": "Herhangi bir metnin saniyeler içinde doğru özetlerini oluşturur",
+      "placeholder": "Özetlemek istediğiniz metni buraya yapıştırın (makale, belge, notlar…)",
+      "buttonLabel": "Metni özetle",
+      "lengthLabel": "Uzunluk",
+      "lengthOptions": {
+        "corto": "Kısa (3-4 satır)",
+        "largo": "Detaylı (paragraf)"
+      }
+    },
+    "corrector": {
+      "metaTitle": "Ücretsiz Metin Düzeltici — Yazım ve Dil Bilgisini Düzeltin",
+      "metaDescription": "Yapay zeka ile yazım, dil bilgisi ve üslubu düzeltin. E-postalar, akademik çalışmalar ve profesyonel içerikler için idealdir.",
+      "heroTitle": "Metin Düzeltici",
+      "heroDescription": "Yazım, dil bilgisi ve üslubu otomatik olarak düzeltir",
+      "placeholder": "Düzeltmek istediğiniz metni buraya yapıştırın…",
+      "buttonLabel": "Metni düzelt"
+    },
+    "detector": {
+      "metaTitle": "Ücretsiz Yapay Zeka Dedektörü — Bir Metnin Yapay Zeka Tarafından Yazılıp Yazılmadığını Tespit Edin",
+      "metaDescription": "Bir metnin ChatGPT, Gemini veya başka bir yapay zeka tarafından yazılıp yazılmadığını tespit edin. Ücretsiz analiz.",
+      "heroTitle": "Yapay Zeka Dedektörü",
+      "heroDescription": "Bir metnin yapay zeka tarafından üretilip üretilmediğini analiz eder",
+      "placeholder": "Yapay zeka ürünü olup olmadığını tespit etmek için analiz etmek istediğiniz metni buraya yapıştırın…",
+      "buttonLabel": "Metni analiz et",
+      "outputLabel": "Analiz"
+    },
+    "comprimir-pdf": {
+      "metaTitle": "Ücretsiz PDF Sıkıştırma — PDF Boyutunuzu Küçültün",
+      "metaDescription": "PDF'leri kaliteden ödün vermeden çevrimiçi sıkıştırın. PDF dosya boyutunuzu ücretsiz küçültün.",
+      "heroTitle": "PDF Sıkıştır",
+      "heroDescription": "Kaliteden ödün vermeden PDF dosya boyutunuzu küçültür",
+      "acceptLabel": "PDF · maks. 50 MB",
+      "buttonLabel": "PDF'yi Sıkıştır"
+    },
+    "dividir-pdf": {
+      "metaTitle": "Ücretsiz PDF Bölme — PDF'nizin Sayfalarını Çevrimiçi Ayırın",
+      "metaDescription": "Bir PDF'yi tek tek sayfalara veya sayfa aralıklarına bölün. Ücretsiz, hızlı, kayıt yok.",
+      "heroTitle": "PDF Böl",
+      "heroDescription": "Bir PDF'yi tek tek sayfalara veya belirli aralıklara ayırır",
+      "acceptLabel": "PDF · maks. 30 MB",
+      "buttonLabel": "PDF'yi Böl"
+    },
+    "jpg-a-pdf": {
+      "metaTitle": "Ücretsiz JPG'den PDF'ye — Görselleri PDF'ye Dönüştürün",
+      "metaDescription": "JPG, PNG görsellerini saniyeler içinde PDF'ye dönüştürün. Ücretsiz, kayıt yok.",
+      "heroTitle": "JPG'den PDF'ye",
+      "heroDescription": "JPG veya PNG görsellerini bir PDF belgesine dönüştürür",
+      "acceptLabel": "JPG, PNG · birden fazla seçebilirsiniz",
+      "buttonLabel": "PDF'ye Dönüştür"
+    },
+    "pdf-a-word": {
+      "metaTitle": "Ücretsiz PDF'den Word'e — PDF'yi Çevrimiçi Word'e Dönüştürün",
+      "metaDescription": "PDF dosyalarını saniyeler içinde düzenlenebilir Word belgelerine (.docx) dönüştürün. Ücretsiz, kayıt yok, biçim korunur.",
+      "heroTitle": "PDF'den Word'e",
+      "heroDescription": "PDF'nizi düzenlenebilir bir Word belgesine dönüştürür",
+      "acceptLabel": "PDF · maks. 20 MB",
+      "buttonLabel": "Word'e Dönüştür"
+    },
+    "rotar-pdf": {
+      "metaTitle": "Ücretsiz PDF Döndürme — PDF Sayfalarınızı Çevrimiçi Döndürün",
+      "metaDescription": "PDF sayfalarını çevrimiçi ücretsiz döndürün. 90°, 180° veya 270°. Kayıt yok.",
+      "heroTitle": "PDF Döndür",
+      "heroDescription": "PDF sayfalarınızı 90°, 180° veya 270° döndürür",
+      "acceptLabel": "PDF · maks. 30 MB",
+      "buttonLabel": "PDF'yi Döndür"
+    },
+    "unir-pdf": {
+      "metaTitle": "Ücretsiz PDF Birleştirme — Birden Fazla PDF'yi Tek Dosyada Birleştirin",
+      "metaDescription": "Birden fazla PDF dosyasını saniyeler içinde tek bir belgede birleştirin. Ücretsiz, kayıt yok.",
+      "heroTitle": "PDF Birleştir",
+      "heroDescription": "Birden fazla PDF dosyasını tek bir dosyada birleştirir",
+      "acceptLabel": "PDF · birden fazla seçin",
+      "buttonLabel": "PDF'leri Birleştir"
+    },
+    "word-a-pdf": {
+      "metaTitle": "Ücretsiz Word'den PDF'ye — Word'ü Çevrimiçi PDF'ye Dönüştürün",
+      "metaDescription": "Word belgelerini (.docx) saniyeler içinde PDF'ye dönüştürün. Ücretsiz, kayıt yok, biçim korunur.",
+      "heroTitle": "Word'den PDF'ye",
+      "heroDescription": "Word belgelerini (.docx) biçimini koruyarak PDF'ye dönüştürür",
+      "acceptLabel": ".docx, .doc · maks. 20 MB",
+      "buttonLabel": "PDF'ye Dönüştür"
+    },
+    "analizar-contrato": {
+      "metaTitle": "Ücretsiz Yapay Zeka Sözleşme Analizi — Herhangi Bir Sözleşmeyi Anlayın",
+      "metaDescription": "Sözleşmeleri yapay zeka ile analiz edin ve maddelerini sade bir dille anlayın. Ücretsiz ve saniyeler içinde.",
+      "heroTitle": "Sözleşme Analiz Et",
+      "heroDescription": "Herhangi bir sözleşmeyi hukuki jargon olmadan sade bir dille anlayın",
+      "placeholder": "Analiz etmek istediğiniz sözleşme metnini buraya yapıştırın…",
+      "buttonLabel": "Sözleşmeyi analiz et",
+      "outputLabel": "Analiz"
+    },
+    "analizar-hipoteca": {
+      "metaTitle": "Ücretsiz Yapay Zeka İpotek Analizi — Konut Kredinizi Anlayın",
+      "metaDescription": "İpotek koşullarınızı yapay zeka ile analiz edin. Ücretleri, faiz oranlarını ve maddeleri teknik terimler olmadan anlayın.",
+      "heroTitle": "İpoteği Analiz Et",
+      "heroDescription": "Konut kredinizi teknik terimler olmadan anlayın",
+      "placeholder": "İpotek koşullarınızın metnini buraya yapıştırın…",
+      "buttonLabel": "İpoteği analiz et",
+      "outputLabel": "Analiz"
+    },
+    "analizar-clausula": {
+      "metaTitle": "Ücretsiz Yapay Zeka Hukuki Madde Analizi",
+      "metaDescription": "Herhangi bir sözleşme veya hukuki belgedeki belirli bir maddeyi yapay zeka ile analiz edin. Ücretsiz ve saniyeler içinde.",
+      "heroTitle": "Maddeyi Analiz Et",
+      "heroDescription": "Bir sözleşme veya belgedeki belirli bir maddeyi analiz eder",
+      "placeholder": "Analiz etmek istediğiniz maddeyi buraya yapıştırın…",
+      "buttonLabel": "Maddeyi analiz et",
+      "outputLabel": "Analiz"
+    },
+    "simplificar-legal": {
+      "metaTitle": "Ücretsiz Hukuki Metin Sadeleştirici — Hukuk Dilini Çevirin",
+      "metaDescription": "Herhangi bir hukuki metni yapay zeka ile sade ve anlaşılır bir dile dönüştürün. Ücretsiz.",
+      "heroTitle": "Hukuki Sadeleştirici",
+      "heroDescription": "Herhangi bir hukuki metni sade ve anlaşılır bir dile çevirir",
+      "placeholder": "Sadeleştirmek istediğiniz hukuki metni buraya yapıştırın…",
+      "buttonLabel": "Metni sadeleştir",
+      "outputLabel": "Sadeleştirilmiş sürüm"
+    },
+    "perfil-linkedin": {
+      "metaTitle": "LinkedIn Optimize Edici — Profilinizi Yapay Zeka ile Geliştirin",
+      "metaDescription": "LinkedIn profilinizi yapay zeka ile optimize edin. Daha fazla işe alım uzmanını çekmek için başlık, özet ve deneyimlerinizi geliştirin.",
+      "heroTitle": "LinkedIn Optimize Edici",
+      "heroDescription": "Daha fazla işe alım uzmanını çekmek için LinkedIn profilinizi yapay zeka ile geliştirir",
+      "placeholder": "LinkedIn profilinizin metnini buraya yapıştırın (başlık, özet, deneyimler…) ve ne tür bir iş aradığınızı söyleyin.",
+      "buttonLabel": "Profili optimize et",
+      "outputLabel": "Optimize edilmiş profil",
+      "focusLabel": "Odak",
+      "focusOptions": {
+        "general": "Genel profil",
+        "tech": "Teknoloji / BT",
+        "marketing": "Pazarlama",
+        "ventas": "Satış",
+        "directivo": "Yönetici / Management"
+      }
+    },
+    "generador-cv": {
+      "metaTitle": "Ücretsiz Yapay Zeka Özgeçmiş Oluşturucu — Profesyonel Özgeçmişinizi Oluşturun",
+      "metaDescription": "Yapay zeka ile profesyonel bir özgeçmiş oluşturun. Formu doldurun, yapay zeka özgeçmişinizi yazsın. Ücretsiz.",
+      "heroTitle": "Yapay Zeka ile Özgeçmiş Oluşturucu",
+      "heroDescription": "Formu doldurun, yapay zeka profesyonel özgeçmişinizi yazsın",
+      "personalData": "Kişisel bilgiler",
+      "fullName": "Ad Soyad *",
+      "fullNamePh": "Ayşe Yılmaz",
+      "email": "E-posta *",
+      "emailPh": "ayse@email.com",
+      "phone": "Telefon",
+      "phonePh": "+90 500 000 0000",
+      "city": "Şehir",
+      "cityPh": "İstanbul, Türkiye",
+      "linkedin": "LinkedIn (URL)",
+      "linkedinPh": "linkedin.com/in/ayse-yilmaz",
+      "profileSection": "Profesyonel profil",
+      "profileLabel": "Profilinizi ve hedeflerinizi kısaca açıklayın",
+      "profilePh": "Dijital pazarlamada 5 yıllık deneyime sahip, SEO ve sosyal medya konusunda uzmanlaşmış profesyonel…",
+      "experienceSection": "İş deneyimi",
+      "add": "Ekle",
+      "experience": "Deneyim",
+      "company": "Şirket",
+      "companyPh": "Google Türkiye",
+      "position": "Pozisyon",
+      "positionPh": "Pazarlama Müdürü",
+      "period": "Dönem",
+      "periodPh": "Oca 2022 – Günümüz",
+      "taskDescription": "Görev açıklaması",
+      "taskDescriptionPh": "SEM kampanya yönetimi, KPI analizi, 5 kişilik ekip koordinasyonu…",
+      "educationSection": "Eğitim, yetenekler ve diller",
+      "education": "Akademik eğitim",
+      "educationPh": "Pazarlama Lisans, İstanbul Üniversitesi, 2018. SEO Yüksek Lisans, 2020.",
+      "skills": "Teknik ve sosyal yetenekler",
+      "skillsPh": "Google Analytics, SEMrush, ileri düzey Excel, liderlik, takım çalışması…",
+      "languages": "Diller",
+      "languagesPh": "Türkçe (anadil), İngilizce (C1), Fransızca (B1)",
+      "generating": "Özgeçmiş oluşturuluyor…",
+      "generateButton": "Yapay Zeka ile Özgeçmiş Oluştur",
+      "generateError": "Özgeçmiş oluşturulurken hata oluştu",
+      "connectionError": "Bağlantı hatası. Tekrar deneyin.",
+      "yourCv": "Oluşturulan özgeçmişiniz",
+      "copied": "Kopyalandı!",
+      "copy": "Kopyala",
+      "emptyState": "Formu doldurun ve tıklayın",
+      "emptyStateButton": "\"Yapay Zeka ile Özgeçmiş Oluştur\""
+    },
+    "carta-presentacion": {
+      "metaTitle": "Ücretsiz Yapay Zeka Ön Yazı — Profesyonel Ön Yazınızı Oluşturun",
+      "metaDescription": "Yapay zeka ile kişiselleştirilmiş, profesyonel bir ön yazı oluşturun. Ücretsiz.",
+      "heroTitle": "Ön Yazı",
+      "heroDescription": "Yapay zeka ile kişiselleştirilmiş, profesyonel bir ön yazı oluşturur",
+      "sectionTitle": "Başvuru bilgileri",
+      "fullName": "Ad Soyad *",
+      "fullNamePh": "Ayşe Yılmaz",
+      "position": "Başvurduğunuz pozisyon *",
+      "positionPh": "Kıdemli UX Tasarımcısı",
+      "company": "Şirket",
+      "companyPh": "Airbnb Türkiye",
+      "sector": "Sektör",
+      "sectorPh": "Teknoloji, turizm",
+      "experience": "İlgili deneyim (kısa)",
+      "experiencePh": "Fintech girişimlerinde 3 yıllık UX tasarımcısı deneyimi, onboarding projelerine liderlik…",
+      "skills": "Öne çıkan yetenekler",
+      "skillsPh": "Figma, kullanıcı araştırması, design systems",
+      "motivation": "Neden bu şirket?",
+      "motivationPh": "Airbnb'nin insanları ve kültürleri birbirine bağlama misyonuna hayranım…",
+      "generating": "Ön yazı oluşturuluyor…",
+      "generateButton": "Yapay Zeka ile Ön Yazı Oluştur",
+      "generateError": "Ön yazı oluşturulurken hata oluştu",
+      "connectionError": "Bağlantı hatası.",
+      "generatedLetter": "Oluşturulan ön yazı",
+      "copied": "Kopyalandı!",
+      "copy": "Kopyala",
+      "emptyState": "Formu doldurun ve tıklayın",
+      "emptyStateButton": "\"Yapay Zeka ile Ön Yazı Oluştur\""
+    }
+  },
+  "filePdfProcessor": {
+    "dropText": "Dosyanızı buraya sürükleyin",
+    "clickText": "veya seçmek için tıklayın",
+    "changeFile": "Dosyayı değiştirmek için tıklayın",
+    "processing": "İşleniyor…",
+    "download": "Sonucu indir",
+    "success": "Dosya başarıyla işlendi! \"Sonucu indir\"e tıklayın.",
+    "processError": "Dosya işlenirken hata oluştu.",
+    "connectionError": "Bağlantı hatası. Tekrar deneyin."
   }
 }

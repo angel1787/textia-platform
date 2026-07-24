@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Detector de IA Gratis — Detecta si un Texto lo Escribió una IA",
-  description: "Detecta si un texto fue escrito por ChatGPT, Gemini u otra IA. Análisis gratuito y en español.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.detector;
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function DetectorPage() {
+export default async function DetectorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.detector;
+
   return (
-    <ToolLayout toolId="detector">
+    <ToolLayout toolId="detector" locale={locale} dict={dict}>
       <TextProcessor
         toolId="detector"
-        title="Detector de IA"
-        description="Analiza si un texto fue generado por inteligencia artificial"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🔍"
-        placeholder="Pega aquí el texto que quieres analizar para detectar si es de IA…"
-        buttonLabel="Analizar texto"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/detectar"
-        outputLabel="Análisis"
+        outputLabel={p.outputLabel}
         showAiScore={true}
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

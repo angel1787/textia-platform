@@ -8,7 +8,8 @@
     "login": "로그인",
     "signup": "회원가입",
     "account": "내 계정",
-    "partners": "파트너"
+    "partners": "파트너",
+    "upgradeToPro": "Pro 시작하기"
   },
   "footer": {
     "rights": "모든 권리 보유.",
@@ -67,5 +68,350 @@
   },
   "languageSwitcher": {
     "label": "언어"
+  },
+  "pricingPage": {
+    "categoryExplainTitle": "카테고리 Pro 플랜은 어떻게 작동하나요?",
+    "categoryExplainText": "카테고리 플랜(월 5.99€)을 구독하면 4개 카테고리 중 하나를 선택해 전체 접근 권한을 얻습니다:",
+    "comingSoon": "출시 예정",
+    "empresaDescription": "팀 전체 라이선스, API 연동, 기업용 대시보드, 전담 지원. 규모와 필요에 따른 가격 책정.",
+    "contact": "문의하기",
+    "comparisonTitle": "전체 비교",
+    "tableFeature": "기능",
+    "tableHeaders": [
+      "무료",
+      "카테고리",
+      "토탈 Pro",
+      "연간",
+      "기업용"
+    ],
+    "faqTitle": "자주 묻는 질문",
+    "faq": [
+      {
+        "q": "무료 플랜에 카드가 필요한가요?",
+        "a": "아니요. 무료 플랜은 가입이나 카드 없이 작동합니다. 도구에 바로 접근할 수 있습니다."
+      },
+      {
+        "q": "텍스트 도구에서 PDF 업로드란 무엇인가요?",
+        "a": "유료 플랜에서는 휴머나이저, 요약기, 교정기 등 모든 텍스트 도구에 PDF(계약서, 기사, 문서 등)를 바로 첨부할 수 있습니다. AI가 PDF에서 텍스트를 추출해 자동으로 처리하므로 복사-붙여넣기가 필요 없습니다."
+      },
+      {
+        "q": "언제든지 변경하거나 취소할 수 있나요?",
+        "a": "네. 약정이 없습니다. 사용자 패널에서 언제든지 업그레이드, 플랜 변경, 취소가 가능합니다."
+      },
+      {
+        "q": "카테고리 플랜으로 다른 카테고리도 이용할 수 있나요?",
+        "a": "아니요, 구독 시 선택한 카테고리만 이용 가능합니다. 모든 카테고리를 제한 없이 이용하려면 토탈 Pro 또는 연간 Pro를 선택하세요."
+      },
+      {
+        "q": "결제는 안전한가요?",
+        "a": "네. 모든 결제는 Stripe를 통해 처리되며, 카드 정보는 저장하지 않습니다."
+      }
+    ],
+    "finalCta": "가입 없이 무료로 체험하기"
+  },
+  "toolLayout": {
+    "home": "홈",
+    "related": "관련 도구",
+    "proTitle": "Pro로 제한 없이",
+    "proText": "월 5.99€부터 모든 도구를 무제한으로 이용하세요.",
+    "seePlans": "요금제 보기"
+  },
+  "textProcessor": {
+    "inputLabel": "입력 텍스트",
+    "clear": "지우기",
+    "pdfButtonPro": "PDF Pro",
+    "pdfButtonFree": "PDF",
+    "pdfTooltipPro": "PDF 업로드 (Pro)",
+    "pdfTooltipFree": "Pro 기능 — 자세히 보려면 클릭",
+    "word": "단어",
+    "words": "단어",
+    "min": "최소",
+    "max": "최대",
+    "minWordsWarning": "텍스트를 처리하려면 최소 {min}단어를 입력하세요 ({remaining}단어 더 필요).",
+    "processing": "처리 중…",
+    "copied": "복사됨!",
+    "copy": "복사",
+    "aiProbability": "AI 확률",
+    "humanProbability": "사람 확률",
+    "resultPlaceholder": "결과가 여기에 표시됩니다",
+    "proHintText": "PDF를 바로 업로드하면 AI가 즉시 처리합니다. 복사-붙여넣기가 필요 없습니다.",
+    "seePlansArrow": "요금제 보기 →",
+    "pdfExtractError": "PDF에서 텍스트를 추출할 수 없습니다. 수동으로 복사해 보세요.",
+    "pdfReadError": "PDF 읽기 오류입니다.",
+    "processError": "처리 오류입니다. 다시 시도해 주세요.",
+    "connectionError": "연결 오류입니다. 인터넷을 확인하고 다시 시도해 주세요.",
+    "proModalTitle": "Pro 전용 기능",
+    "proModalText": "PDF를 업로드해 AI로 바로 분석하는 기능은 유료 플랜 전용입니다. Pro를 이용하면 몇 초 만에 어떤 문서든 처리할 수 있습니다.",
+    "proModalBullets": [
+      "모든 텍스트 도구에서 PDF 바로 업로드",
+      "AI가 자동으로 내용을 추출하고 처리",
+      "대기 없이 무제한 사용",
+      "전체 플랫폼 광고 없음"
+    ],
+    "proModalCta": "Pro 요금제 보기 — 월 5.99€부터"
+  },
+  "toolPages": {
+    "humanizador": {
+      "metaTitle": "AI 휴머나이저 — AI 텍스트를 사람의 글로 변환",
+      "metaDescription": "ChatGPT, Gemini 등 모든 AI가 생성한 텍스트를 인간적으로 만드세요. 무료, 가입 불필요, 몇 초 만에 완료.",
+      "heroTitle": "AI 휴머나이저",
+      "heroDescription": "AI가 생성한 텍스트를 자연스러운 사람의 글로 바꿔줍니다",
+      "placeholder": "ChatGPT, Gemini 또는 다른 AI가 생성한 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "텍스트 인간화",
+      "toneLabel": "톤",
+      "toneOptions": {
+        "natural": "자연스러움",
+        "profesional": "전문적",
+        "academico": "학술적",
+        "casual": "캐주얼"
+      },
+      "seoTitle1": "TextIA AI 휴머나이저란?",
+      "seoP1": "저희 AI 텍스트 휴머나이저는 ChatGPT, Gemini, Claude와 같은 모델이 생성한 텍스트를 완전히 자연스럽고 인간적인 글로 자동 변환합니다. 그 결과 AI 탐지 가능성이 크게 줄어들고 전반적인 가독성이 향상됩니다.",
+      "seoTitle2": "작동 방식은?",
+      "seoP2": "휴머나이저는 AI의 전형적인 패턴(지나치게 격식적인 구조, 반복적인 어휘, 길고 대칭적인 문장)을 분석하고, 자연스러운 언어 변형(다양한 문장 길이, 더 자연스러운 어휘, 자연스러운 접속사)을 적용해 다시 작성합니다.",
+      "seoTitle3": "무료 플랜 제한",
+      "seoP3Template": "무료 플랜은 하루 최대 5회 인간화가 가능하며, 각 텍스트는 {min}~{max}단어여야 합니다. 무제한 이용을 원하시면 Pro 플랜을 확인하세요."
+    },
+    "parafraseador": {
+      "metaTitle": "무료 온라인 패러프레이저 — 어떤 텍스트든 다시 작성",
+      "metaDescription": "AI로 텍스트를 다시 작성하세요. 격식체, 간단, 창의적, 짧게 중 선택하세요. 무료, 가입 불필요.",
+      "heroTitle": "패러프레이저",
+      "heroDescription": "원래 의미를 유지하며 텍스트를 다시 씁니다",
+      "placeholder": "다시 작성하고 싶은 텍스트를 여기에 입력하거나 붙여넣으세요…",
+      "buttonLabel": "다시 쓰기",
+      "styleLabel": "스타일",
+      "styleOptions": {
+        "formal": "격식체",
+        "simple": "간단",
+        "creativo": "창의적",
+        "corto": "더 짧게"
+      }
+    },
+    "resumidor": {
+      "metaTitle": "무료 온라인 텍스트 요약기 — AI로 요약하기",
+      "metaDescription": "몇 초 만에 인공지능으로 어떤 텍스트나 문서든 요약하세요. 무료.",
+      "heroTitle": "텍스트 요약기",
+      "heroDescription": "몇 초 만에 정확한 요약을 생성합니다",
+      "placeholder": "요약하고 싶은 텍스트를 여기에 붙여넣으세요 (기사, 문서, 메모 등)…",
+      "buttonLabel": "텍스트 요약",
+      "lengthLabel": "길이",
+      "lengthOptions": {
+        "corto": "짧게 (3-4줄)",
+        "largo": "자세히 (문단)"
+      }
+    },
+    "corrector": {
+      "metaTitle": "무료 문법 교정기 — 맞춤법과 문법 수정",
+      "metaDescription": "AI로 맞춤법, 문법, 문체를 교정하세요. 이메일, 학업 과제, 전문 콘텐츠에 이상적입니다.",
+      "heroTitle": "문법 교정기",
+      "heroDescription": "맞춤법, 문법, 문체를 자동으로 교정합니다",
+      "placeholder": "교정하고 싶은 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "텍스트 교정"
+    },
+    "detector": {
+      "metaTitle": "무료 AI 탐지기 — 텍스트가 AI로 작성되었는지 탐지",
+      "metaDescription": "텍스트가 ChatGPT, Gemini 또는 다른 AI로 작성되었는지 탐지하세요. 무료 분석.",
+      "heroTitle": "AI 탐지기",
+      "heroDescription": "텍스트가 인공지능으로 생성되었는지 분석합니다",
+      "placeholder": "AI로 작성되었는지 분석하고 싶은 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "텍스트 분석",
+      "outputLabel": "분석 결과"
+    },
+    "comprimir-pdf": {
+      "metaTitle": "무료 PDF 압축 — PDF 파일 크기 줄이기",
+      "metaDescription": "품질 저하 없이 온라인으로 PDF를 압축하세요. PDF 파일 크기를 무료로 줄이세요.",
+      "heroTitle": "PDF 압축",
+      "heroDescription": "품질 저하 없이 PDF 파일 크기를 줄입니다",
+      "acceptLabel": "PDF · 최대 50MB",
+      "buttonLabel": "PDF 압축하기"
+    },
+    "dividir-pdf": {
+      "metaTitle": "무료 PDF 분할 — PDF 페이지를 온라인으로 분리",
+      "metaDescription": "PDF를 개별 페이지 또는 페이지 범위로 분할하세요. 무료, 빠름, 가입 불필요.",
+      "heroTitle": "PDF 분할",
+      "heroDescription": "PDF를 개별 페이지나 특정 범위로 분리합니다",
+      "acceptLabel": "PDF · 최대 30MB",
+      "buttonLabel": "PDF 분할하기"
+    },
+    "jpg-a-pdf": {
+      "metaTitle": "무료 JPG → PDF 변환 — 이미지를 PDF로 변환",
+      "metaDescription": "JPG, PNG 이미지를 몇 초 만에 PDF로 변환하세요. 무료, 가입 불필요.",
+      "heroTitle": "JPG → PDF 변환",
+      "heroDescription": "JPG 또는 PNG 이미지를 PDF 문서로 변환합니다",
+      "acceptLabel": "JPG, PNG · 여러 개 선택 가능",
+      "buttonLabel": "PDF로 변환"
+    },
+    "pdf-a-word": {
+      "metaTitle": "무료 PDF → Word 변환 — PDF를 온라인으로 Word로 변환",
+      "metaDescription": "PDF 파일을 몇 초 만에 편집 가능한 Word 문서(.docx)로 변환하세요. 무료, 가입 불필요, 서식 유지.",
+      "heroTitle": "PDF → Word 변환",
+      "heroDescription": "PDF를 편집 가능한 Word 문서로 변환합니다",
+      "acceptLabel": "PDF · 최대 20MB",
+      "buttonLabel": "Word로 변환"
+    },
+    "rotar-pdf": {
+      "metaTitle": "무료 PDF 회전 — PDF 페이지를 온라인으로 회전",
+      "metaDescription": "PDF 페이지를 무료로 온라인 회전하세요. 90°, 180° 또는 270°. 가입 불필요.",
+      "heroTitle": "PDF 회전",
+      "heroDescription": "PDF 페이지를 90°, 180° 또는 270° 회전합니다",
+      "acceptLabel": "PDF · 최대 30MB",
+      "buttonLabel": "PDF 회전하기"
+    },
+    "unir-pdf": {
+      "metaTitle": "무료 PDF 병합 — 여러 PDF를 하나로 합치기",
+      "metaDescription": "여러 PDF 파일을 몇 초 만에 하나의 문서로 병합하세요. 무료, 가입 불필요.",
+      "heroTitle": "PDF 병합",
+      "heroDescription": "여러 PDF 파일을 하나로 합칩니다",
+      "acceptLabel": "PDF · 여러 개 선택",
+      "buttonLabel": "PDF 병합하기"
+    },
+    "word-a-pdf": {
+      "metaTitle": "무료 Word → PDF 변환 — Word를 온라인으로 PDF로 변환",
+      "metaDescription": "Word 문서(.docx)를 몇 초 만에 PDF로 변환하세요. 무료, 가입 불필요, 서식 유지.",
+      "heroTitle": "Word → PDF 변환",
+      "heroDescription": "Word 문서(.docx)를 서식을 유지하며 PDF로 변환합니다",
+      "acceptLabel": ".docx, .doc · 최대 20MB",
+      "buttonLabel": "PDF로 변환"
+    },
+    "analizar-contrato": {
+      "metaTitle": "무료 AI 계약서 분석 — 어떤 계약서든 이해하기",
+      "metaDescription": "AI로 계약서를 분석하고 조항을 쉬운 언어로 이해하세요. 무료, 몇 초 만에 완료.",
+      "heroTitle": "계약서 분석",
+      "heroDescription": "전문 용어 없이 쉬운 언어로 어떤 계약서든 이해하세요",
+      "placeholder": "분석하고 싶은 계약서 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "계약서 분석",
+      "outputLabel": "분석 결과"
+    },
+    "analizar-hipoteca": {
+      "metaTitle": "무료 AI 주택담보대출 분석 — 대출 조건 이해하기",
+      "metaDescription": "AI로 주택담보대출 조건을 분석하세요. 수수료, 금리, 조항을 전문 용어 없이 이해하세요.",
+      "heroTitle": "대출 분석",
+      "heroDescription": "전문 용어 없이 주택담보대출을 이해하세요",
+      "placeholder": "대출 조건 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "대출 분석",
+      "outputLabel": "분석 결과"
+    },
+    "analizar-clausula": {
+      "metaTitle": "무료 AI 법률 조항 분석",
+      "metaDescription": "AI로 계약서나 법률 문서의 특정 조항을 분석하세요. 무료, 몇 초 만에 완료.",
+      "heroTitle": "조항 분석",
+      "heroDescription": "계약서나 문서의 특정 조항을 분석합니다",
+      "placeholder": "분석하고 싶은 조항을 여기에 붙여넣으세요…",
+      "buttonLabel": "조항 분석",
+      "outputLabel": "분석 결과"
+    },
+    "simplificar-legal": {
+      "metaTitle": "무료 법률 문서 간소화 도구 — 법률 용어 번역",
+      "metaDescription": "AI로 법률 텍스트를 쉽고 이해하기 쉬운 언어로 바꾸세요. 무료.",
+      "heroTitle": "법률 문서 간소화",
+      "heroDescription": "법률 텍스트를 쉽고 이해하기 쉬운 언어로 바꿔줍니다",
+      "placeholder": "간소화하고 싶은 법률 텍스트를 여기에 붙여넣으세요…",
+      "buttonLabel": "텍스트 간소화",
+      "outputLabel": "간소화된 버전"
+    },
+    "perfil-linkedin": {
+      "metaTitle": "LinkedIn 최적화 도구 — AI로 프로필 개선",
+      "metaDescription": "AI로 LinkedIn 프로필을 최적화하세요. 헤드라인, 요약, 경력을 개선해 더 많은 채용 담당자의 관심을 끄세요.",
+      "heroTitle": "LinkedIn 최적화 도구",
+      "heroDescription": "AI로 LinkedIn 프로필을 개선해 더 많은 채용 담당자의 관심을 끕니다",
+      "placeholder": "LinkedIn 프로필 텍스트(헤드라인, 요약, 경력 등)를 여기에 붙여넣고 원하는 직무 유형을 알려주세요.",
+      "buttonLabel": "프로필 최적화",
+      "outputLabel": "최적화된 프로필",
+      "focusLabel": "분야",
+      "focusOptions": {
+        "general": "일반 프로필",
+        "tech": "기술 / IT",
+        "marketing": "마케팅",
+        "ventas": "영업",
+        "directivo": "경영진 / 매니지먼트"
+      }
+    },
+    "generador-cv": {
+      "metaTitle": "무료 AI 이력서 생성기 — 전문적인 이력서 작성하기",
+      "metaDescription": "인공지능으로 전문적인 이력서를 생성하세요. 양식을 작성하면 AI가 이력서를 작성합니다. 무료.",
+      "heroTitle": "AI 이력서 생성기",
+      "heroDescription": "양식을 작성하면 AI가 전문적인 이력서를 작성합니다",
+      "personalData": "개인 정보",
+      "fullName": "성명 *",
+      "fullNamePh": "김민지",
+      "email": "이메일 *",
+      "emailPh": "minji@email.com",
+      "phone": "전화번호",
+      "phonePh": "+82 10-0000-0000",
+      "city": "도시",
+      "cityPh": "서울, 대한민국",
+      "linkedin": "LinkedIn (URL)",
+      "linkedinPh": "linkedin.com/in/minji-kim",
+      "profileSection": "전문 프로필",
+      "profileLabel": "프로필과 목표를 간단히 설명해 주세요",
+      "profilePh": "디지털 마케팅 5년 경력의 전문가로, SEO와 소셜 미디어를 전문으로 합니다…",
+      "experienceSection": "경력 사항",
+      "add": "추가",
+      "experience": "경력",
+      "company": "회사",
+      "companyPh": "구글 코리아",
+      "position": "직책",
+      "positionPh": "마케팅 매니저",
+      "period": "기간",
+      "periodPh": "2022년 1월 – 현재",
+      "taskDescription": "업무 설명",
+      "taskDescriptionPh": "SEM 캠페인 관리, KPI 분석, 5인 팀 조율…",
+      "educationSection": "학력, 역량 및 언어",
+      "education": "학력",
+      "educationPh": "마케팅 학사, 서울대학교, 2018년. SEO 석사, 2020년.",
+      "skills": "기술 및 대인관계 역량",
+      "skillsPh": "Google Analytics, SEMrush, 고급 엑셀, 리더십, 팀워크…",
+      "languages": "언어",
+      "languagesPh": "한국어(모국어), 영어(C1), 프랑스어(B1)",
+      "generating": "이력서 생성 중…",
+      "generateButton": "AI로 이력서 생성",
+      "generateError": "이력서 생성 중 오류가 발생했습니다",
+      "connectionError": "연결 오류입니다. 다시 시도해 주세요.",
+      "yourCv": "생성된 이력서",
+      "copied": "복사됨!",
+      "copy": "복사",
+      "emptyState": "양식을 작성하고 클릭하세요",
+      "emptyStateButton": "\"AI로 이력서 생성\""
+    },
+    "carta-presentacion": {
+      "metaTitle": "무료 AI 자기소개서 — 전문적인 자기소개서 작성하기",
+      "metaDescription": "인공지능으로 맞춤형 전문 자기소개서를 생성하세요. 무료.",
+      "heroTitle": "자기소개서",
+      "heroDescription": "AI로 맞춤형 전문 자기소개서를 생성합니다",
+      "sectionTitle": "지원 정보",
+      "fullName": "성명 *",
+      "fullNamePh": "김민지",
+      "position": "지원 직책 *",
+      "positionPh": "시니어 UX 디자이너",
+      "company": "회사",
+      "companyPh": "에어비앤비 코리아",
+      "sector": "분야 / 산업",
+      "sectorPh": "기술, 관광",
+      "experience": "관련 경력 (간단히)",
+      "experiencePh": "핀테크 스타트업에서 UX 디자이너로 3년간 근무, 온보딩 프로젝트 리드…",
+      "skills": "주요 역량",
+      "skillsPh": "Figma, 사용자 리서치, 디자인 시스템",
+      "motivation": "이 회사를 선택한 이유는?",
+      "motivationPh": "사람과 문화를 연결하는 에어비앤비의 미션을 존경합니다…",
+      "generating": "자기소개서 생성 중…",
+      "generateButton": "AI로 자기소개서 생성",
+      "generateError": "자기소개서 생성 중 오류가 발생했습니다",
+      "connectionError": "연결 오류입니다.",
+      "generatedLetter": "생성된 자기소개서",
+      "copied": "복사됨!",
+      "copy": "복사",
+      "emptyState": "양식을 작성하고 클릭하세요",
+      "emptyStateButton": "\"AI로 자기소개서 생성\""
+    }
+  },
+  "filePdfProcessor": {
+    "dropText": "여기에 파일을 끌어다 놓으세요",
+    "clickText": "또는 클릭하여 선택",
+    "changeFile": "파일을 변경하려면 클릭하세요",
+    "processing": "처리 중…",
+    "download": "결과 다운로드",
+    "success": "파일이 성공적으로 처리되었습니다! \"결과 다운로드\"를 클릭하세요.",
+    "processError": "파일 처리 중 오류가 발생했습니다.",
+    "connectionError": "연결 오류입니다. 다시 시도해 주세요."
   }
 }

@@ -1,31 +1,43 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Resumidor de Textos Online Gratis — Resume con IA",
-  description: "Resume cualquier texto o documento en segundos con inteligencia artificial. Gratis y en español.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.resumidor;
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function ResumidorPage() {
+export default async function ResumidorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.resumidor;
+
   return (
-    <ToolLayout toolId="resumidor">
+    <ToolLayout toolId="resumidor" locale={locale} dict={dict}>
       <TextProcessor
         toolId="resumidor"
-        title="Resumidor de Textos"
-        description="Genera resúmenes precisos de cualquier texto en segundos"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="📋"
-        placeholder="Pega aquí el texto que quieres resumir (artículo, documento, apuntes…)"
-        buttonLabel="Resumir texto"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/resumir"
         maxChars={10000}
+        locale={locale}
+        dict={dict}
         optionDefs={[
           {
             key: "length",
-            label: "Longitud",
+            label: p.lengthLabel,
             options: [
-              { value: "corto", label: "Breve (3-4 líneas)" },
-              { value: "largo", label: "Detallado (párrafo)" },
+              { value: "corto", label: p.lengthOptions.corto },
+              { value: "largo", label: p.lengthOptions.largo },
             ],
           },
         ]}

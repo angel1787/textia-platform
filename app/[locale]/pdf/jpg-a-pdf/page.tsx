@@ -1,26 +1,38 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "JPG a PDF Gratis — Convierte Imágenes a PDF",
-  description: "Convierte imágenes JPG, PNG a PDF en segundos. Gratis y sin registro.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["jpg-a-pdf"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function JpgAPdfPage() {
+export default async function JpgAPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["jpg-a-pdf"];
+
   return (
-    <ToolLayout toolId="jpg-a-pdf">
+    <ToolLayout toolId="jpg-a-pdf" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="jpg-a-pdf"
-        title="JPG a PDF"
-        description="Convierte imágenes JPG o PNG a un documento PDF"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🖼️"
         accept=".jpg,.jpeg,.png,.webp"
-        acceptLabel="JPG, PNG · puedes seleccionar varias"
-        buttonLabel="Convertir a PDF"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/jpg-a-pdf"
         outputFilename="imagenes.pdf"
         outputMime="application/pdf"
+        locale={locale}
+        dict={dict}
         multiple={true}
       />
     </ToolLayout>

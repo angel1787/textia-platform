@@ -8,7 +8,8 @@
     "login": "登录",
     "signup": "注册",
     "account": "我的账户",
-    "partners": "合作伙伴"
+    "partners": "合作伙伴",
+    "upgradeToPro": "升级专业版"
   },
   "footer": {
     "rights": "版权所有。",
@@ -67,5 +68,350 @@
   },
   "languageSwitcher": {
     "label": "语言"
+  },
+  "pricingPage": {
+    "categoryExplainTitle": "分类专业版计划如何运作？",
+    "categoryExplainText": "订阅分类计划（5.99€/月）后，您可以选择四个分类中的一个获得完整访问权限：",
+    "comingSoon": "即将推出",
+    "empresaDescription": "团队许可证、API 集成、企业管理后台和专属支持。根据用量和需求定价。",
+    "contact": "联系我们",
+    "comparisonTitle": "完整对比",
+    "tableFeature": "功能",
+    "tableHeaders": [
+      "免费",
+      "分类",
+      "全能专业版",
+      "年度",
+      "企业版"
+    ],
+    "faqTitle": "常见问题",
+    "faq": [
+      {
+        "q": "免费计划需要信用卡吗？",
+        "a": "不需要。免费计划无需注册或信用卡，可直接使用工具。"
+      },
+      {
+        "q": "文本工具中上传 PDF 是什么意思？",
+        "a": "使用付费计划，您可以在人性化工具、摘要工具、校对工具或任何文本工具中直接附加 PDF（合同、文章、文档等）。AI 会自动从 PDF 中提取文本并处理，无需复制粘贴。"
+      },
+      {
+        "q": "我可以随时更改或取消吗？",
+        "a": "可以。无需承诺。您可以随时从用户面板升级、更改计划或取消。"
+      },
+      {
+        "q": "分类计划能让我访问其他分类吗？",
+        "a": "不能，仅限您订阅时选择的分类。如需无限制访问所有分类，请选择全能专业版或年度专业版。"
+      },
+      {
+        "q": "付款安全吗？",
+        "a": "安全。所有付款均通过 Stripe 处理，我们绝不存储您的卡片信息。"
+      }
+    ],
+    "finalCta": "免费试用，无需注册"
+  },
+  "toolLayout": {
+    "home": "首页",
+    "related": "相关工具",
+    "proTitle": "升级Pro，畅享无限",
+    "proText": "每月5.99€起，无限使用所有工具。",
+    "seePlans": "查看方案"
+  },
+  "textProcessor": {
+    "inputLabel": "输入文本",
+    "clear": "清空",
+    "pdfButtonPro": "PDF Pro",
+    "pdfButtonFree": "PDF",
+    "pdfTooltipPro": "上传 PDF（专业版）",
+    "pdfTooltipFree": "专业版功能 — 点击了解更多",
+    "word": "字",
+    "words": "字",
+    "min": "最少",
+    "max": "最多",
+    "minWordsWarning": "请至少输入 {min} 字以处理文本（还差 {remaining} 字）。",
+    "processing": "处理中…",
+    "copied": "已复制！",
+    "copy": "复制",
+    "aiProbability": "AI 概率",
+    "humanProbability": "人类概率",
+    "resultPlaceholder": "结果将显示在这里",
+    "proHintText": "直接上传 PDF，AI 会立即处理，无需复制粘贴。",
+    "seePlansArrow": "查看方案 →",
+    "pdfExtractError": "无法从 PDF 中提取文本。请尝试手动复制。",
+    "pdfReadError": "读取 PDF 时出错。",
+    "processError": "处理出错，请重试。",
+    "connectionError": "连接错误，请检查网络后重试。",
+    "proModalTitle": "专业版专属功能",
+    "proModalText": "直接上传 PDF 并用 AI 分析是付费计划的功能。使用专业版，几秒钟内即可处理任何文档。",
+    "proModalBullets": [
+      "在所有文本工具中直接上传 PDF",
+      "AI 自动提取并处理内容",
+      "无限次使用，无需等待",
+      "整个平台无广告"
+    ],
+    "proModalCta": "查看专业版方案 — 5.99€/月起"
+  },
+  "toolPages": {
+    "humanizador": {
+      "metaTitle": "AI 人性化工具 — 将 AI 文本转换为人性化文本",
+      "metaDescription": "让 ChatGPT、Gemini 或任何 AI 生成的文本更自然。免费，无需注册，几秒完成。",
+      "heroTitle": "AI 人性化工具",
+      "heroDescription": "将 AI 生成的文本转换为自然、人性化的写作",
+      "placeholder": "在此粘贴 ChatGPT、Gemini 或其他 AI 生成的文本…",
+      "buttonLabel": "让文本人性化",
+      "toneLabel": "语气",
+      "toneOptions": {
+        "natural": "自然",
+        "profesional": "专业",
+        "academico": "学术",
+        "casual": "随意"
+      },
+      "seoTitle1": "什么是 TextIA 的 AI 人性化工具？",
+      "seoP1": "我们的 AI 文本人性化工具能自动将 ChatGPT、Gemini 或 Claude 等模型生成的任何文本转换为听起来完全自然、人性化的写作。结果能显著降低 AI 检测率并提升整体可读性。",
+      "seoTitle2": "工作原理是什么？",
+      "seoP2": "人性化工具会分析 AI 的典型模式（过于正式的结构、重复的词汇、冗长对称的句子），并通过自然语言变化重写：混合句长、更自然的词汇和自然的连接词。",
+      "seoTitle3": "免费计划限制",
+      "seoP3Template": "免费计划每天最多可进行 5 次人性化处理，每次文本需在 {min} 到 {max} 字之间。如需无限使用，请查看我们的专业版方案。"
+    },
+    "parafraseador": {
+      "metaTitle": "免费在线改写工具 — 重写任何文本",
+      "metaDescription": "使用 AI 改写文本。可选择正式、简单、创意或精简模式。免费，无需注册。",
+      "heroTitle": "改写工具",
+      "heroDescription": "在保留原意的同时重写文本",
+      "placeholder": "在此输入或粘贴您想改写的文本…",
+      "buttonLabel": "改写",
+      "styleLabel": "风格",
+      "styleOptions": {
+        "formal": "正式",
+        "simple": "简单",
+        "creativo": "创意",
+        "corto": "更精简"
+      }
+    },
+    "resumidor": {
+      "metaTitle": "免费在线文本摘要工具 — 用 AI 生成摘要",
+      "metaDescription": "使用人工智能几秒钟内总结任何文本或文档。免费。",
+      "heroTitle": "文本摘要工具",
+      "heroDescription": "几秒钟内生成任何文本的精准摘要",
+      "placeholder": "在此粘贴您想总结的文本（文章、文档、笔记等）…",
+      "buttonLabel": "总结文本",
+      "lengthLabel": "长度",
+      "lengthOptions": {
+        "corto": "简短（3-4行）",
+        "largo": "详细（段落）"
+      }
+    },
+    "corrector": {
+      "metaTitle": "免费文本校对工具 — 纠正拼写和语法",
+      "metaDescription": "使用 AI 纠正拼写、语法和风格。非常适合电子邮件、学术作业和专业内容。",
+      "heroTitle": "文本校对",
+      "heroDescription": "自动纠正拼写、语法和风格",
+      "placeholder": "在此粘贴您想校对的文本…",
+      "buttonLabel": "校对文本"
+    },
+    "detector": {
+      "metaTitle": "免费 AI 检测器 — 检测文本是否由 AI 撰写",
+      "metaDescription": "检测文本是否由 ChatGPT、Gemini 或其他 AI 撰写。免费分析。",
+      "heroTitle": "AI 检测器",
+      "heroDescription": "分析文本是否由人工智能生成",
+      "placeholder": "在此粘贴您想分析以检测是否为 AI 生成的文本…",
+      "buttonLabel": "分析文本",
+      "outputLabel": "分析结果"
+    },
+    "comprimir-pdf": {
+      "metaTitle": "免费压缩 PDF — 缩小您的 PDF 文件大小",
+      "metaDescription": "在线压缩 PDF，不损失质量。免费缩小您的 PDF 文件大小。",
+      "heroTitle": "压缩 PDF",
+      "heroDescription": "在不损失质量的情况下缩小 PDF 文件大小",
+      "acceptLabel": "PDF · 最大 50 MB",
+      "buttonLabel": "压缩 PDF"
+    },
+    "dividir-pdf": {
+      "metaTitle": "免费拆分 PDF — 在线分离 PDF 页面",
+      "metaDescription": "将 PDF 拆分为单独页面或页面范围。免费、快速、无需注册。",
+      "heroTitle": "拆分 PDF",
+      "heroDescription": "将 PDF 拆分为单独页面或特定范围",
+      "acceptLabel": "PDF · 最大 30 MB",
+      "buttonLabel": "拆分 PDF"
+    },
+    "jpg-a-pdf": {
+      "metaTitle": "免费 JPG 转 PDF — 将图片转换为 PDF",
+      "metaDescription": "几秒钟内将 JPG、PNG 图片转换为 PDF。免费，无需注册。",
+      "heroTitle": "JPG 转 PDF",
+      "heroDescription": "将 JPG 或 PNG 图片转换为 PDF 文档",
+      "acceptLabel": "JPG、PNG · 可多选",
+      "buttonLabel": "转换为 PDF"
+    },
+    "pdf-a-word": {
+      "metaTitle": "免费 PDF 转 Word — 在线将 PDF 转换为 Word",
+      "metaDescription": "几秒钟内将 PDF 文件转换为可编辑的 Word 文档 (.docx)。免费，无需注册，保留格式。",
+      "heroTitle": "PDF 转 Word",
+      "heroDescription": "将您的 PDF 转换为可编辑的 Word 文档",
+      "acceptLabel": "PDF · 最大 20 MB",
+      "buttonLabel": "转换为 Word"
+    },
+    "rotar-pdf": {
+      "metaTitle": "免费旋转 PDF — 在线旋转 PDF 页面",
+      "metaDescription": "免费在线旋转 PDF 页面。90°、180° 或 270°。无需注册。",
+      "heroTitle": "旋转 PDF",
+      "heroDescription": "将您的 PDF 页面旋转 90°、180° 或 270°",
+      "acceptLabel": "PDF · 最大 30 MB",
+      "buttonLabel": "旋转 PDF"
+    },
+    "unir-pdf": {
+      "metaTitle": "免费合并 PDF — 将多个 PDF 合并为一个",
+      "metaDescription": "几秒钟内将多个 PDF 文件合并为一个文档。免费，无需注册。",
+      "heroTitle": "合并 PDF",
+      "heroDescription": "将多个 PDF 文件合并为一个",
+      "acceptLabel": "PDF · 可多选",
+      "buttonLabel": "合并 PDF"
+    },
+    "word-a-pdf": {
+      "metaTitle": "免费 Word 转 PDF — 在线将 Word 转换为 PDF",
+      "metaDescription": "几秒钟内将 Word 文档 (.docx) 转换为 PDF。免费，无需注册，保留格式。",
+      "heroTitle": "Word 转 PDF",
+      "heroDescription": "将 Word 文档 (.docx) 转换为 PDF 并保留格式",
+      "acceptLabel": ".docx、.doc · 最大 20 MB",
+      "buttonLabel": "转换为 PDF"
+    },
+    "analizar-contrato": {
+      "metaTitle": "免费 AI 合同分析 — 理解任何合同",
+      "metaDescription": "使用 AI 分析合同，用通俗语言理解其条款。免费，几秒完成。",
+      "heroTitle": "分析合同",
+      "heroDescription": "用通俗语言理解任何合同，无专业术语",
+      "placeholder": "在此粘贴您想分析的合同文本…",
+      "buttonLabel": "分析合同",
+      "outputLabel": "分析结果"
+    },
+    "analizar-hipoteca": {
+      "metaTitle": "免费 AI 抵押贷款分析 — 理解您的房贷",
+      "metaDescription": "使用 AI 分析您的抵押贷款条款。无需专业术语即可理解费用、利率和条款。",
+      "heroTitle": "分析抵押贷款",
+      "heroDescription": "无需专业术语即可理解您的房贷",
+      "placeholder": "在此粘贴您的抵押贷款条款文本…",
+      "buttonLabel": "分析抵押贷款",
+      "outputLabel": "分析结果"
+    },
+    "analizar-clausula": {
+      "metaTitle": "免费 AI 法律条款分析",
+      "metaDescription": "使用 AI 分析任何合同或法律文件中的特定条款。免费，几秒完成。",
+      "heroTitle": "分析条款",
+      "heroDescription": "分析合同或文件中的特定条款",
+      "placeholder": "在此粘贴您想分析的条款…",
+      "buttonLabel": "分析条款",
+      "outputLabel": "分析结果"
+    },
+    "simplificar-legal": {
+      "metaTitle": "免费法律文本简化工具 — 翻译法律语言",
+      "metaDescription": "使用 AI 将任何法律文本转化为简单易懂的语言。免费。",
+      "heroTitle": "法律文件简化",
+      "heroDescription": "将任何法律文本翻译为简单易懂的语言",
+      "placeholder": "在此粘贴您想简化的法律文本…",
+      "buttonLabel": "简化文本",
+      "outputLabel": "简化版本"
+    },
+    "perfil-linkedin": {
+      "metaTitle": "领英优化工具 — 用AI改善您的资料",
+      "metaDescription": "使用人工智能优化您的领英资料。改善标题、摘要和经历，吸引更多招聘人员。",
+      "heroTitle": "领英优化工具",
+      "heroDescription": "使用 AI 改善您的领英资料，吸引更多招聘人员",
+      "placeholder": "在此粘贴您的领英资料文本（标题、摘要、经历等），并告诉我们您想找什么类型的工作。",
+      "buttonLabel": "优化资料",
+      "outputLabel": "优化后的资料",
+      "focusLabel": "方向",
+      "focusOptions": {
+        "general": "通用资料",
+        "tech": "技术 / IT",
+        "marketing": "市场营销",
+        "ventas": "销售",
+        "directivo": "管理层"
+      }
+    },
+    "generador-cv": {
+      "metaTitle": "免费AI简历生成器 — 创建您的专业简历",
+      "metaDescription": "使用人工智能生成专业简历。填写表格，AI会为您撰写简历。免费。",
+      "heroTitle": "AI简历生成器",
+      "heroDescription": "填写表格，AI将为您撰写专业简历",
+      "personalData": "个人信息",
+      "fullName": "全名 *",
+      "fullNamePh": "王丽",
+      "email": "电子邮箱 *",
+      "emailPh": "wangli@email.com",
+      "phone": "电话",
+      "phonePh": "+86 138 0000 0000",
+      "city": "城市",
+      "cityPh": "北京，中国",
+      "linkedin": "领英 (URL)",
+      "linkedinPh": "linkedin.com/in/wangli",
+      "profileSection": "专业简介",
+      "profileLabel": "简要描述您的背景和目标",
+      "profilePh": "拥有5年数字营销经验的专业人士，专注于SEO和社交媒体…",
+      "experienceSection": "工作经历",
+      "add": "添加",
+      "experience": "经历",
+      "company": "公司",
+      "companyPh": "谷歌中国",
+      "position": "职位",
+      "positionPh": "市场经理",
+      "period": "时间段",
+      "periodPh": "2022年1月 – 至今",
+      "taskDescription": "工作描述",
+      "taskDescriptionPh": "SEM广告活动管理，KPI分析，协调5人团队…",
+      "educationSection": "教育背景、技能及语言",
+      "education": "教育背景",
+      "educationPh": "市场营销学士，北京大学，2018年。SEO硕士，2020年。",
+      "skills": "专业技能与软技能",
+      "skillsPh": "Google Analytics、SEMrush、高级Excel、领导力、团队合作…",
+      "languages": "语言",
+      "languagesPh": "中文（母语）、英语（C1）、法语（B1）",
+      "generating": "正在生成简历…",
+      "generateButton": "使用AI生成简历",
+      "generateError": "生成简历时出错",
+      "connectionError": "连接错误，请重试。",
+      "yourCv": "生成的简历",
+      "copied": "已复制！",
+      "copy": "复制",
+      "emptyState": "填写表格并点击",
+      "emptyStateButton": "“使用AI生成简历”"
+    },
+    "carta-presentacion": {
+      "metaTitle": "免费AI求职信 — 生成您的专业求职信",
+      "metaDescription": "使用人工智能生成个性化的专业求职信。免费。",
+      "heroTitle": "求职信",
+      "heroDescription": "使用AI生成个性化的专业求职信",
+      "sectionTitle": "申请信息",
+      "fullName": "全名 *",
+      "fullNamePh": "王丽",
+      "position": "申请职位 *",
+      "positionPh": "高级UX设计师",
+      "company": "公司",
+      "companyPh": "Airbnb 中国",
+      "sector": "行业",
+      "sectorPh": "科技、旅游",
+      "experience": "相关经验（简要）",
+      "experiencePh": "在金融科技初创公司担任UX设计师3年，负责引导流程项目…",
+      "skills": "主要技能",
+      "skillsPh": "Figma、用户研究、设计系统",
+      "motivation": "为什么选择这家公司？",
+      "motivationPh": "我欣赏Airbnb连接人与文化的使命…",
+      "generating": "正在生成求职信…",
+      "generateButton": "使用AI生成求职信",
+      "generateError": "生成求职信时出错",
+      "connectionError": "连接错误。",
+      "generatedLetter": "生成的求职信",
+      "copied": "已复制！",
+      "copy": "复制",
+      "emptyState": "填写表格并点击",
+      "emptyStateButton": "“使用AI生成求职信”"
+    }
+  },
+  "filePdfProcessor": {
+    "dropText": "将文件拖到此处",
+    "clickText": "或点击选择文件",
+    "changeFile": "点击更换文件",
+    "processing": "处理中…",
+    "download": "下载结果",
+    "success": "文件处理成功！点击“下载结果”。",
+    "processError": "处理文件时出错。",
+    "connectionError": "连接错误，请重试。"
   }
 }

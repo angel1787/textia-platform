@@ -1,39 +1,37 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Simplificador de Documentos Legales — Entiende Cualquier Contrato",
-  description: "Simplifica documentos legales complejos a lenguaje claro y comprensible con IA. Gratis y en español.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["simplificar-legal"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function SimplificarLegalPage() {
+export default async function SimplificarLegalPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["simplificar-legal"];
+
   return (
-    <ToolLayout toolId="simplificar-legal">
+    <ToolLayout toolId="simplificar-legal" locale={locale} dict={dict}>
       <TextProcessor
         toolId="simplificar-legal"
-        title="Simplificador Legal"
-        description="Traduce documentos legales al español claro y comprensible"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="⚖️"
-        placeholder="Pega aquí el texto del documento legal que quieres simplificar…"
-        buttonLabel="Simplificar documento"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/legal/simplificar"
+        outputLabel={p.outputLabel}
         maxChars={9000}
-        outputLabel="Explicación en lenguaje claro"
-        optionDefs={[
-          {
-            key: "tipo",
-            label: "Tipo de documento",
-            options: [
-              { value: "documento legal", label: "Documento general" },
-              { value: "contrato de trabajo", label: "Contrato laboral" },
-              { value: "contrato de alquiler", label: "Contrato de alquiler" },
-              { value: "póliza de seguro", label: "Póliza de seguro" },
-              { value: "cláusula contractual", label: "Cláusula específica" },
-              { value: "hipoteca", label: "Hipoteca" },
-            ],
-          },
-        ]}
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

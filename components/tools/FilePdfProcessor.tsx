@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { Upload, Download, Loader2, AlertCircle, FileText } from "lucide-react";
 import LimitModal from "@/components/ui/LimitModal";
+import { AppLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
 
 interface FilePdfProcessorProps {
   toolId: string;
@@ -16,6 +17,8 @@ interface FilePdfProcessorProps {
   outputFilename: string;
   outputMime: string;
   multiple?: boolean;
+  locale?: AppLocale;
+  dict?: { filePdfProcessor?: Record<string, string> };
 }
 
 export default function FilePdfProcessor({
@@ -30,7 +33,21 @@ export default function FilePdfProcessor({
   outputFilename,
   outputMime,
   multiple = false,
+  locale = DEFAULT_LOCALE,
+  dict,
 }: FilePdfProcessorProps) {
+  const t = dict?.filePdfProcessor ?? {};
+  const tp = {
+    dropText: t.dropText ?? "Arrastra tu archivo aquí",
+    clickText: t.clickText ?? "o haz clic para seleccionarlo",
+    changeFile: t.changeFile ?? "Haz clic para cambiar el archivo",
+    processing: t.processing ?? "Procesando…",
+    download: t.download ?? "Descargar resultado",
+    success: t.success ?? "¡Archivo procesado correctamente! Haz clic en \"Descargar resultado\".",
+    processError: t.processError ?? "Error al procesar el archivo.",
+    connectionError: t.connectionError ?? "Error de conexión. Inténtalo de nuevo.",
+  };
+
   const [files, setFiles] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +85,7 @@ export default function FilePdfProcessor({
       if (res.status === 429) { setShowLimit(true); return; }
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || "Error al procesar el archivo.");
+        setError(data.error || tp.processError);
         return;
       }
 
@@ -76,7 +93,7 @@ export default function FilePdfProcessor({
       const url = URL.createObjectURL(blob);
       setDownloadUrl(url);
     } catch {
-      setError("Error de conexión. Inténtalo de nuevo.");
+      setError(tp.connectionError);
     } finally {
       setLoading(false);
     }
@@ -132,10 +149,10 @@ export default function FilePdfProcessor({
             </div>
             <div className="text-center">
               <p className="font-semibold text-surface-700 dark:text-surface-300 mb-1">
-                Arrastra tu archivo aquí
+                {tp.dropText}
               </p>
               <p className="text-sm text-surface-400 dark:text-surface-500">
-                o haz clic para seleccionarlo · {acceptLabel}
+                {tp.clickText} · {acceptLabel}
               </p>
             </div>
           </>
@@ -148,7 +165,7 @@ export default function FilePdfProcessor({
                 <span className="text-xs text-surface-400">({(f.size / 1024 / 1024).toFixed(2)} MB)</span>
               </div>
             ))}
-            <p className="text-xs text-surface-400 mt-1">Haz clic para cambiar el archivo</p>
+            <p className="text-xs text-surface-400 mt-1">{tp.changeFile}</p>
           </div>
         )}
       </div>
@@ -169,7 +186,7 @@ export default function FilePdfProcessor({
           className="btn-primary flex-1 justify-center py-3"
         >
           {loading ? (
-            <><Loader2 size={16} className="animate-spin" /> Procesando…</>
+            <><Loader2 size={16} className="animate-spin" /> {tp.processing}</>
           ) : (
             <><span>{icon}</span> {buttonLabel}</>
           )}
@@ -178,14 +195,14 @@ export default function FilePdfProcessor({
         {downloadUrl && (
           <button onClick={handleDownload} className="btn-secondary flex-1 justify-center py-3">
             <Download size={16} />
-            Descargar resultado
+            {tp.download}
           </button>
         )}
       </div>
 
       {downloadUrl && (
         <div className="mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-sm font-medium text-center">
-          ✅ ¡Archivo procesado correctamente! Haz clic en "Descargar resultado".
+          ✅ {tp.success}
         </div>
       )}
     </>

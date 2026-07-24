@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Dividir PDF Gratis — Separa Páginas de tu PDF Online",
-  description: "Divide un PDF en páginas individuales o rangos de páginas. Gratis, rápido y sin registro.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["dividir-pdf"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function DividirPdfPage() {
+export default async function DividirPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["dividir-pdf"];
+
   return (
-    <ToolLayout toolId="dividir-pdf">
+    <ToolLayout toolId="dividir-pdf" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="dividir-pdf"
-        title="Dividir PDF"
-        description="Separa un PDF en páginas individuales o rangos específicos"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="✂️"
         accept=".pdf"
-        acceptLabel="PDF · máx. 30 MB"
-        buttonLabel="Dividir PDF"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/dividir"
         outputFilename="paginas.pdf"
         outputMime="application/pdf"
+        locale={locale}
+        dict={dict}
+        
       />
     </ToolLayout>
   );

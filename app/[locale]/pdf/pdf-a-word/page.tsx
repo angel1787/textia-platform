@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "PDF a Word Gratis — Convierte PDF a Word Online",
-  description: "Convierte archivos PDF a documentos Word editables (.docx) en segundos. Gratis, sin registro y sin perder el formato.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["pdf-a-word"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function PdfAWordPage() {
+export default async function PdfAWordPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["pdf-a-word"];
+
   return (
-    <ToolLayout toolId="pdf-a-word">
+    <ToolLayout toolId="pdf-a-word" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="pdf-a-word"
-        title="PDF a Word"
-        description="Convierte tu PDF a un documento Word editable"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="📝"
         accept=".pdf"
-        acceptLabel="PDF · máx. 20 MB"
-        buttonLabel="Convertir a Word"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/convertir?to=word"
         outputFilename="documento.docx"
         outputMime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        locale={locale}
+        dict={dict}
+        
       />
     </ToolLayout>
   );

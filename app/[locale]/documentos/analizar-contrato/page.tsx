@@ -1,38 +1,38 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Analizador de Contratos Gratis — Entiende tu Contrato con IA",
-  description: "Analiza contratos en español con inteligencia artificial. Obtén un resumen claro de los puntos clave, obligaciones y advertencias importantes.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-contrato"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function AnalizarContratoPage() {
+export default async function AnalizarContratoPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-contrato"];
+
   return (
-    <ToolLayout toolId="analizar-contrato">
+    <ToolLayout toolId="analizar-contrato" locale={locale} dict={dict}>
       <TextProcessor
         toolId="analizar-contrato"
-        title="Analizador de Contratos"
-        description="Entiende cualquier contrato en lenguaje claro y sencillo"
-        icon="📑"
-        placeholder="Pega aquí el texto de tu contrato para analizarlo…"
-        buttonLabel="Analizar contrato"
+        title={p.heroTitle}
+        description={p.heroDescription}
+        icon="📜"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/legal/simplificar"
+        extraParams={{ tipo: "contrato" }}
+        outputLabel={p.outputLabel}
         maxChars={9000}
-        outputLabel="Análisis del contrato"
-        optionDefs={[
-          {
-            key: "tipo",
-            label: "Tipo de documento",
-            options: [
-              { value: "contrato de trabajo", label: "Contrato laboral" },
-              { value: "contrato de alquiler", label: "Contrato de alquiler" },
-              { value: "contrato de servicios", label: "Contrato de servicios" },
-              { value: "contrato de compraventa", label: "Compraventa" },
-              { value: "documento legal", label: "Otro documento" },
-            ],
-          },
-        ]}
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

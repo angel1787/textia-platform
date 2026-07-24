@@ -21,6 +21,12 @@ const loaders: Record<AppLocale, () => Promise<any>> = {
  * (clave a clave), para que una traducción incompleta nunca deje un hueco
  * en pantalla mientras se van completando los 10 idiomas. */
 function deepMerge(base: any, override: any): any {
+  if (Array.isArray(base)) {
+    // Los arrays (tableHeaders, faq, etc.) se sustituyen enteros por la
+    // traducción del idioma cuando exista, en vez de fusionarse índice a
+    // índice (lo que antes los convertía en objetos planos y rompía .map()).
+    return Array.isArray(override) ? override : base;
+  }
   if (typeof base !== "object" || base === null) return override ?? base;
   const result: any = { ...base };
   for (const key of Object.keys(base)) {

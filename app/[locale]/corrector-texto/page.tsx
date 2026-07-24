@@ -1,23 +1,35 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Corrector de Texto Gratis — Corrige Ortografía y Gramática",
-  description: "Corrige ortografía, gramática y estilo con IA. Ideal para emails, trabajos académicos y contenido profesional.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.corrector;
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function CorrectorPage() {
+export default async function CorrectorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.corrector;
+
   return (
-    <ToolLayout toolId="corrector">
+    <ToolLayout toolId="corrector" locale={locale} dict={dict}>
       <TextProcessor
         toolId="corrector"
-        title="Corrector de Texto"
-        description="Corrige ortografía, gramática y estilo automáticamente"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="✏️"
-        placeholder="Pega aquí el texto que quieres corregir…"
-        buttonLabel="Corregir texto"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/corregir"
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

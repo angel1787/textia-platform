@@ -1,38 +1,38 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Analizador de Cláusulas — Entiende Cada Cláusula de tu Contrato",
-  description: "Analiza cláusulas contractuales individuales con IA. Detecta riesgos y entiende tus obligaciones en segundos.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-clausula"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function AnalizarClausulaPage() {
+export default async function AnalizarClausulaPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["analizar-clausula"];
+
   return (
-    <ToolLayout toolId="analizar-clausula">
+    <ToolLayout toolId="analizar-clausula" locale={locale} dict={dict}>
       <TextProcessor
         toolId="analizar-clausula"
-        title="Analizador de Cláusulas"
-        description="Pega una cláusula y la IA te explica qué significa y sus implicaciones"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🔎"
-        placeholder="Pega aquí la cláusula que quieres analizar…"
-        buttonLabel="Analizar cláusula"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/legal/simplificar"
+        extraParams={{ tipo: "cláusula" }}
+        outputLabel={p.outputLabel}
         maxChars={9000}
-        outputLabel="Análisis de la cláusula"
-        optionDefs={[
-          {
-            key: "tipo",
-            label: "Tipo",
-            options: [
-              { value: "cláusula contractual", label: "Cláusula general" },
-              { value: "cláusula laboral", label: "Cláusula laboral" },
-              { value: "cláusula de penalización", label: "Penalización" },
-              { value: "cláusula de confidencialidad", label: "Confidencialidad" },
-              { value: "cláusula de no competencia", label: "No competencia" },
-            ],
-          },
-        ]}
+        locale={locale}
+        dict={dict}
       />
     </ToolLayout>
   );

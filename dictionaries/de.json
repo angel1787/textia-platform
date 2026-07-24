@@ -8,7 +8,8 @@
     "login": "Anmelden",
     "signup": "Registrieren",
     "account": "Mein Konto",
-    "partners": "Partner"
+    "partners": "Partner",
+    "upgradeToPro": "Pro werden"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
@@ -67,5 +68,350 @@
   },
   "languageSwitcher": {
     "label": "Sprache"
+  },
+  "pricingPage": {
+    "categoryExplainTitle": "Wie funktioniert der Kategorie-Pro-Plan?",
+    "categoryExplainText": "Mit dem Kategorie-Plan (5,99 €/Monat) wählen Sie eine der vier Kategorien mit vollständigem Zugriff:",
+    "comingSoon": "Demnächst",
+    "empresaDescription": "Lizenzen für Teams, API-Integration, Unternehmens-Dashboard und dedizierter Support. Preise je nach Volumen und Bedarf.",
+    "contact": "Kontakt aufnehmen",
+    "comparisonTitle": "Vollständiger Vergleich",
+    "tableFeature": "Funktion",
+    "tableHeaders": [
+      "Kostenlos",
+      "Kategorie",
+      "Pro Komplett",
+      "Jährlich",
+      "Unternehmen"
+    ],
+    "faqTitle": "Häufig gestellte Fragen",
+    "faq": [
+      {
+        "q": "Brauche ich eine Karte für den kostenlosen Plan?",
+        "a": "Nein. Der kostenlose Plan funktioniert ohne Anmeldung oder Karte. Sie erhalten direkten Zugriff auf die Tools."
+      },
+      {
+        "q": "Was bedeutet PDF-Upload in Text-Tools?",
+        "a": "Mit einem kostenpflichtigen Plan können Sie ein PDF (Vertrag, Artikel, Dokument...) direkt im Humanizer, Zusammenfasser, Korrektor oder einem anderen Text-Tool anhängen. Die KI extrahiert den Text aus dem PDF und verarbeitet ihn automatisch, ohne Kopieren und Einfügen."
+      },
+      {
+        "q": "Kann ich jederzeit wechseln oder kündigen?",
+        "a": "Ja. Ohne Mindestlaufzeit. Sie können jederzeit upgraden, den Plan wechseln oder über Ihr Benutzerkonto kündigen."
+      },
+      {
+        "q": "Gibt mir der Kategorie-Plan Zugriff auf andere Kategorien?",
+        "a": "Nein, nur auf die beim Abschluss gewählte. Für unbegrenzten Zugriff auf alle Kategorien wählen Sie Pro Komplett oder Pro Jährlich."
+      },
+      {
+        "q": "Sind Zahlungen sicher?",
+        "a": "Ja. Alle Zahlungen werden über Stripe abgewickelt. Wir speichern niemals Ihre Kartendaten."
+      }
+    ],
+    "finalCta": "Kostenlos testen, ohne Anmeldung"
+  },
+  "toolLayout": {
+    "home": "Start",
+    "related": "Ähnliche Tools",
+    "proTitle": "Ohne Limits mit Pro",
+    "proText": "Unbegrenzte Nutzung aller Tools ab 5,99 €/Monat.",
+    "seePlans": "Preise ansehen"
+  },
+  "textProcessor": {
+    "inputLabel": "Eingabetext",
+    "clear": "Leeren",
+    "pdfButtonPro": "PDF Pro",
+    "pdfButtonFree": "PDF",
+    "pdfTooltipPro": "PDF hochladen (Pro)",
+    "pdfTooltipFree": "Pro-Funktion — klicken für mehr Infos",
+    "word": "Wort",
+    "words": "Wörter",
+    "min": "min.",
+    "max": "max.",
+    "minWordsWarning": "Schreiben Sie mindestens {min} Wörter, um den Text zu verarbeiten (es fehlen noch {remaining}).",
+    "processing": "Wird verarbeitet…",
+    "copied": "Kopiert!",
+    "copy": "Kopieren",
+    "aiProbability": "KI-Wahrscheinlichkeit",
+    "humanProbability": "Menschliche Wahrscheinlichkeit",
+    "resultPlaceholder": "Das Ergebnis erscheint hier",
+    "proHintText": "laden Sie ein PDF direkt hoch und die KI verarbeitet es sofort, ohne Kopieren und Einfügen.",
+    "seePlansArrow": "Preise ansehen →",
+    "pdfExtractError": "Der Text konnte nicht aus dem PDF extrahiert werden. Versuchen Sie, ihn manuell zu kopieren.",
+    "pdfReadError": "Fehler beim Lesen des PDFs.",
+    "processError": "Verarbeitungsfehler. Bitte versuchen Sie es erneut.",
+    "connectionError": "Verbindungsfehler. Prüfen Sie Ihr Internet und versuchen Sie es erneut.",
+    "proModalTitle": "Exklusive Pro-Funktion",
+    "proModalText": "PDF hochladen und direkt mit KI analysieren ist eine Funktion des kostenpflichtigen Plans. Mit Pro verarbeiten Sie jedes Dokument in Sekunden.",
+    "proModalBullets": [
+      "PDFs direkt in allen Text-Tools hochladen",
+      "KI extrahiert und verarbeitet den Inhalt automatisch",
+      "Unbegrenzte Nutzung ohne Wartezeit",
+      "Keine Werbung auf der gesamten Plattform"
+    ],
+    "proModalCta": "Pro-Pläne ansehen — ab 5,99 €/Monat"
+  },
+  "toolPages": {
+    "humanizador": {
+      "metaTitle": "KI-Humanizer — Verwandeln Sie KI-Text in Menschlichen Text",
+      "metaDescription": "Humanisieren Sie Texte von ChatGPT, Gemini oder jeder KI. Kostenlos, ohne Anmeldung, in Sekunden.",
+      "heroTitle": "KI-Humanizer",
+      "heroDescription": "Verwandelt KI-generierten Text in natürlichen, menschlichen Text",
+      "placeholder": "Fügen Sie hier den von ChatGPT, Gemini oder einer anderen KI generierten Text ein…",
+      "buttonLabel": "Text humanisieren",
+      "toneLabel": "Ton",
+      "toneOptions": {
+        "natural": "Natürlich",
+        "profesional": "Professionell",
+        "academico": "Akademisch",
+        "casual": "Locker"
+      },
+      "seoTitle1": "Was ist der TextIA KI-Humanizer?",
+      "seoP1": "Unser KI-Textumwandler transformiert automatisch jeden von Modellen wie ChatGPT, Gemini oder Claude generierten Text in eine völlig natürliche, menschlich klingende Schreibweise. Das Ergebnis reduziert die KI-Erkennung erheblich und verbessert die allgemeine Lesbarkeit.",
+      "seoTitle2": "Wie funktioniert es?",
+      "seoP2": "Der Humanizer analysiert typische KI-Muster (zu formelle Strukturen, sich wiederholender Wortschatz, lange symmetrische Sätze) und schreibt sie mit natürlichen Sprachvariationen um: gemischte Satzlängen, spontaneres Vokabular und natürliche Verbindungswörter.",
+      "seoTitle3": "Grenzen des kostenlosen Plans",
+      "seoP3Template": "Der kostenlose Plan erlaubt bis zu 5 Humanisierungen pro Tag, mit Texten zwischen {min} und {max} Wörtern. Für unbegrenzte Nutzung siehe unsere Pro-Pläne."
+    },
+    "parafraseador": {
+      "metaTitle": "Kostenloser Online-Umformulierer — Schreiben Sie Jeden Text Um",
+      "metaDescription": "Formulieren Sie Texte mit KI um. Wählen Sie formell, einfach, kreativ oder kürzer. Kostenlos, ohne Anmeldung.",
+      "heroTitle": "Umformulierer",
+      "heroDescription": "Schreibt Text um und behält die ursprüngliche Bedeutung bei",
+      "placeholder": "Schreiben oder fügen Sie hier den Text ein, den Sie umformulieren möchten…",
+      "buttonLabel": "Umformulieren",
+      "styleLabel": "Stil",
+      "styleOptions": {
+        "formal": "Formell",
+        "simple": "Einfach",
+        "creativo": "Kreativ",
+        "corto": "Kürzer"
+      }
+    },
+    "resumidor": {
+      "metaTitle": "Kostenloser Online-Textzusammenfasser — Mit KI Zusammenfassen",
+      "metaDescription": "Fassen Sie jeden Text oder jedes Dokument in Sekunden mit künstlicher Intelligenz zusammen. Kostenlos.",
+      "heroTitle": "Textzusammenfasser",
+      "heroDescription": "Erstellt präzise Zusammenfassungen jedes Textes in Sekunden",
+      "placeholder": "Fügen Sie hier den Text ein, den Sie zusammenfassen möchten (Artikel, Dokument, Notizen…)",
+      "buttonLabel": "Text zusammenfassen",
+      "lengthLabel": "Länge",
+      "lengthOptions": {
+        "corto": "Kurz (3-4 Zeilen)",
+        "largo": "Ausführlich (Absatz)"
+      }
+    },
+    "corrector": {
+      "metaTitle": "Kostenloser Textkorrektor — Rechtschreibung und Grammatik Korrigieren",
+      "metaDescription": "Korrigieren Sie Rechtschreibung, Grammatik und Stil mit KI. Ideal für E-Mails, akademische Arbeiten und professionelle Inhalte.",
+      "heroTitle": "Textkorrektor",
+      "heroDescription": "Korrigiert automatisch Rechtschreibung, Grammatik und Stil",
+      "placeholder": "Fügen Sie hier den Text ein, den Sie korrigieren möchten…",
+      "buttonLabel": "Text korrigieren"
+    },
+    "detector": {
+      "metaTitle": "Kostenloser KI-Detektor — Erkennen Sie, ob ein Text von KI Geschrieben Wurde",
+      "metaDescription": "Erkennen Sie, ob ein Text von ChatGPT, Gemini oder einer anderen KI geschrieben wurde. Kostenlose Analyse.",
+      "heroTitle": "KI-Detektor",
+      "heroDescription": "Analysiert, ob ein Text von künstlicher Intelligenz erzeugt wurde",
+      "placeholder": "Fügen Sie hier den Text ein, den Sie analysieren möchten, um zu erkennen, ob er von KI stammt…",
+      "buttonLabel": "Text analysieren",
+      "outputLabel": "Analyse"
+    },
+    "comprimir-pdf": {
+      "metaTitle": "Kostenloser PDF-Komprimierer — Reduzieren Sie die Größe Ihres PDFs",
+      "metaDescription": "Komprimieren Sie PDFs online ohne Qualitätsverlust. Reduzieren Sie die Größe Ihrer PDF-Dateien kostenlos.",
+      "heroTitle": "PDF komprimieren",
+      "heroDescription": "Reduziert die Dateigröße Ihres PDFs ohne Qualitätsverlust",
+      "acceptLabel": "PDF · max. 50 MB",
+      "buttonLabel": "PDF komprimieren"
+    },
+    "dividir-pdf": {
+      "metaTitle": "Kostenloser PDF-Teiler — Seiten aus Ihrem PDF Online Trennen",
+      "metaDescription": "Teilen Sie ein PDF in einzelne Seiten oder Seitenbereiche. Kostenlos, schnell, ohne Anmeldung.",
+      "heroTitle": "PDF teilen",
+      "heroDescription": "Trennt ein PDF in einzelne Seiten oder bestimmte Bereiche",
+      "acceptLabel": "PDF · max. 30 MB",
+      "buttonLabel": "PDF teilen"
+    },
+    "jpg-a-pdf": {
+      "metaTitle": "Kostenlos JPG zu PDF — Bilder in PDF Umwandeln",
+      "metaDescription": "Wandeln Sie JPG-, PNG-Bilder in Sekunden in PDF um. Kostenlos, ohne Anmeldung.",
+      "heroTitle": "JPG zu PDF",
+      "heroDescription": "Wandelt JPG- oder PNG-Bilder in ein PDF-Dokument um",
+      "acceptLabel": "JPG, PNG · Sie können mehrere auswählen",
+      "buttonLabel": "In PDF umwandeln"
+    },
+    "pdf-a-word": {
+      "metaTitle": "Kostenlos PDF zu Word — PDF Online in Word Umwandeln",
+      "metaDescription": "Wandeln Sie PDF-Dateien in Sekunden in bearbeitbare Word-Dokumente (.docx) um. Kostenlos, ohne Anmeldung, ohne Formatverlust.",
+      "heroTitle": "PDF zu Word",
+      "heroDescription": "Wandelt Ihr PDF in ein bearbeitbares Word-Dokument um",
+      "acceptLabel": "PDF · max. 20 MB",
+      "buttonLabel": "In Word umwandeln"
+    },
+    "rotar-pdf": {
+      "metaTitle": "Kostenlos PDF Drehen — Seiten Ihres PDFs Online Drehen",
+      "metaDescription": "Drehen Sie PDF-Seiten online kostenlos. 90°, 180° oder 270°. Ohne Anmeldung.",
+      "heroTitle": "PDF drehen",
+      "heroDescription": "Dreht Ihre PDF-Seiten um 90°, 180° oder 270°",
+      "acceptLabel": "PDF · max. 30 MB",
+      "buttonLabel": "PDF drehen"
+    },
+    "unir-pdf": {
+      "metaTitle": "Kostenlos PDF Zusammenführen — Mehrere PDFs zu Einem Kombinieren",
+      "metaDescription": "Führen Sie mehrere PDF-Dateien in Sekunden zu einem Dokument zusammen. Kostenlos, ohne Anmeldung.",
+      "heroTitle": "PDF zusammenführen",
+      "heroDescription": "Kombiniert mehrere PDF-Dateien zu einer einzigen",
+      "acceptLabel": "PDF · mehrere auswählen",
+      "buttonLabel": "PDFs zusammenführen"
+    },
+    "word-a-pdf": {
+      "metaTitle": "Kostenlos Word zu PDF — Word Online in PDF Umwandeln",
+      "metaDescription": "Wandeln Sie Word-Dokumente (.docx) in Sekunden in PDF um. Kostenlos, ohne Anmeldung, unter Beibehaltung des Formats.",
+      "heroTitle": "Word zu PDF",
+      "heroDescription": "Wandelt Word-Dokumente (.docx) unter Beibehaltung des Formats in PDF um",
+      "acceptLabel": ".docx, .doc · max. 20 MB",
+      "buttonLabel": "In PDF umwandeln"
+    },
+    "analizar-contrato": {
+      "metaTitle": "Kostenlose KI-Vertragsanalyse — Verstehen Sie Jeden Vertrag",
+      "metaDescription": "Analysieren Sie Verträge mit KI und verstehen Sie deren Klauseln in einfacher Sprache. Kostenlos und in Sekunden.",
+      "heroTitle": "Vertrag Analysieren",
+      "heroDescription": "Verstehen Sie jeden Vertrag in einfacher Sprache, ohne Fachjargon",
+      "placeholder": "Fügen Sie hier den Vertragstext ein, den Sie analysieren möchten…",
+      "buttonLabel": "Vertrag analysieren",
+      "outputLabel": "Analyse"
+    },
+    "analizar-hipoteca": {
+      "metaTitle": "Kostenlose KI-Hypothekenanalyse — Verstehen Sie Ihren Immobilienkredit",
+      "metaDescription": "Analysieren Sie Ihre Hypothekenbedingungen mit KI. Verstehen Sie Gebühren, Zinssätze und Klauseln ohne Fachjargon.",
+      "heroTitle": "Hypothek Analysieren",
+      "heroDescription": "Verstehen Sie Ihren Immobilienkredit ohne Fachjargon",
+      "placeholder": "Fügen Sie hier den Text Ihrer Hypothekenbedingungen ein…",
+      "buttonLabel": "Hypothek analysieren",
+      "outputLabel": "Analyse"
+    },
+    "analizar-clausula": {
+      "metaTitle": "Kostenlose KI-Analyse von Vertragsklauseln",
+      "metaDescription": "Analysieren Sie eine bestimmte Klausel aus einem Vertrag oder Rechtsdokument mit KI. Kostenlos und in Sekunden.",
+      "heroTitle": "Klausel Analysieren",
+      "heroDescription": "Analysiert eine bestimmte Klausel aus einem Vertrag oder Dokument",
+      "placeholder": "Fügen Sie hier die Klausel ein, die Sie analysieren möchten…",
+      "buttonLabel": "Klausel analysieren",
+      "outputLabel": "Analyse"
+    },
+    "simplificar-legal": {
+      "metaTitle": "Kostenloser Vereinfacher für Rechtstexte — Rechtssprache Übersetzen",
+      "metaDescription": "Verwandeln Sie jeden Rechtstext mit KI in einfache, verständliche Sprache. Kostenlos.",
+      "heroTitle": "Rechts-Vereinfacher",
+      "heroDescription": "Übersetzt jeden Rechtstext in einfache, verständliche Sprache",
+      "placeholder": "Fügen Sie hier den Rechtstext ein, den Sie vereinfachen möchten…",
+      "buttonLabel": "Text vereinfachen",
+      "outputLabel": "Vereinfachte Version"
+    },
+    "perfil-linkedin": {
+      "metaTitle": "LinkedIn-Optimierer — Verbessern Sie Ihr Profil mit KI",
+      "metaDescription": "Optimieren Sie Ihr LinkedIn-Profil mit künstlicher Intelligenz. Verbessern Sie Überschrift, Zusammenfassung und Erfahrungen, um mehr Recruiter anzuziehen.",
+      "heroTitle": "LinkedIn-Optimierer",
+      "heroDescription": "Verbessert Ihr LinkedIn-Profil mit KI, um mehr Recruiter anzuziehen",
+      "placeholder": "Fügen Sie hier den Text Ihres LinkedIn-Profils ein (Überschrift, Zusammenfassung, Erfahrungen…) und sagen Sie uns, welche Art von Job Sie suchen.",
+      "buttonLabel": "Profil optimieren",
+      "outputLabel": "Optimiertes Profil",
+      "focusLabel": "Schwerpunkt",
+      "focusOptions": {
+        "general": "Allgemeines Profil",
+        "tech": "Technologie / IT",
+        "marketing": "Marketing",
+        "ventas": "Vertrieb",
+        "directivo": "Führungskraft / Management"
+      }
+    },
+    "generador-cv": {
+      "metaTitle": "Kostenloser KI-Lebenslauf-Generator — Erstellen Sie Ihren Professionellen Lebenslauf",
+      "metaDescription": "Erstellen Sie einen professionellen Lebenslauf mit künstlicher Intelligenz. Füllen Sie das Formular aus und die KI verfasst Ihren Lebenslauf. Kostenlos.",
+      "heroTitle": "Lebenslauf-Generator mit KI",
+      "heroDescription": "Füllen Sie das Formular aus und die KI verfasst Ihren professionellen Lebenslauf",
+      "personalData": "Persönliche Daten",
+      "fullName": "Vollständiger Name *",
+      "fullNamePh": "Maria Schmidt",
+      "email": "E-Mail *",
+      "emailPh": "maria@email.com",
+      "phone": "Telefon",
+      "phonePh": "+49 170 0000000",
+      "city": "Stadt",
+      "cityPh": "Berlin, Deutschland",
+      "linkedin": "LinkedIn (URL)",
+      "linkedinPh": "linkedin.com/in/maria-schmidt",
+      "profileSection": "Berufsprofil",
+      "profileLabel": "Beschreiben Sie kurz Ihr Profil und Ihre Ziele",
+      "profilePh": "Fachkraft mit 5 Jahren Erfahrung im digitalen Marketing, spezialisiert auf SEO und soziale Medien…",
+      "experienceSection": "Berufserfahrung",
+      "add": "Hinzufügen",
+      "experience": "Erfahrung",
+      "company": "Unternehmen",
+      "companyPh": "Google Deutschland",
+      "position": "Position",
+      "positionPh": "Marketing Manager",
+      "period": "Zeitraum",
+      "periodPh": "Jan. 2022 – Heute",
+      "taskDescription": "Aufgabenbeschreibung",
+      "taskDescriptionPh": "SEM-Kampagnenmanagement, KPI-Analyse, Koordination eines 5-köpfigen Teams…",
+      "educationSection": "Ausbildung, Fähigkeiten und Sprachen",
+      "education": "Ausbildung",
+      "educationPh": "Bachelor in Marketing, Universität Berlin, 2018. Master in SEO, 2020.",
+      "skills": "Technische und soziale Kompetenzen",
+      "skillsPh": "Google Analytics, SEMrush, fortgeschrittenes Excel, Führung, Teamarbeit…",
+      "languages": "Sprachen",
+      "languagesPh": "Deutsch (Muttersprache), Englisch (C1), Französisch (B1)",
+      "generating": "Lebenslauf wird erstellt…",
+      "generateButton": "Lebenslauf mit KI erstellen",
+      "generateError": "Fehler beim Erstellen des Lebenslaufs",
+      "connectionError": "Verbindungsfehler. Bitte versuchen Sie es erneut.",
+      "yourCv": "Ihr erstellter Lebenslauf",
+      "copied": "Kopiert!",
+      "copy": "Kopieren",
+      "emptyState": "Füllen Sie das Formular aus und klicken Sie auf",
+      "emptyStateButton": "\"Lebenslauf mit KI erstellen\""
+    },
+    "carta-presentacion": {
+      "metaTitle": "Kostenloses KI-Anschreiben — Erstellen Sie Ihr Professionelles Anschreiben",
+      "metaDescription": "Erstellen Sie ein personalisiertes, professionelles Anschreiben mit künstlicher Intelligenz. Kostenlos.",
+      "heroTitle": "Anschreiben",
+      "heroDescription": "Erstellt ein personalisiertes, professionelles Anschreiben mit KI",
+      "sectionTitle": "Bewerbungsdetails",
+      "fullName": "Ihr vollständiger Name *",
+      "fullNamePh": "Maria Schmidt",
+      "position": "Position, auf die Sie sich bewerben *",
+      "positionPh": "Senior UX Designerin",
+      "company": "Unternehmen",
+      "companyPh": "Airbnb Deutschland",
+      "sector": "Branche",
+      "sectorPh": "Technologie, Tourismus",
+      "experience": "Relevante Erfahrung (kurz)",
+      "experiencePh": "3 Jahre als UX-Designerin bei Fintech-Startups, Leitung von Onboarding-Projekten…",
+      "skills": "Wichtigste Fähigkeiten",
+      "skillsPh": "Figma, Nutzerforschung, Design Systems",
+      "motivation": "Warum dieses Unternehmen?",
+      "motivationPh": "Ich bewundere Airbnbs Mission, Menschen und Kulturen zu verbinden…",
+      "generating": "Anschreiben wird erstellt…",
+      "generateButton": "Anschreiben mit KI erstellen",
+      "generateError": "Fehler beim Erstellen des Anschreibens",
+      "connectionError": "Verbindungsfehler.",
+      "generatedLetter": "Erstelltes Anschreiben",
+      "copied": "Kopiert!",
+      "copy": "Kopieren",
+      "emptyState": "Füllen Sie das Formular aus und klicken Sie auf",
+      "emptyStateButton": "\"Anschreiben mit KI erstellen\""
+    }
+  },
+  "filePdfProcessor": {
+    "dropText": "Ziehen Sie Ihre Datei hierher",
+    "clickText": "oder klicken Sie, um sie auszuwählen",
+    "changeFile": "Klicken Sie, um die Datei zu ändern",
+    "processing": "Wird verarbeitet…",
+    "download": "Ergebnis herunterladen",
+    "success": "Datei erfolgreich verarbeitet! Klicken Sie auf \"Ergebnis herunterladen\".",
+    "processError": "Fehler bei der Verarbeitung der Datei.",
+    "connectionError": "Verbindungsfehler. Bitte versuchen Sie es erneut."
   }
 }

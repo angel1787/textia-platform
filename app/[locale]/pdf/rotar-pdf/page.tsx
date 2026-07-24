@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Rotar PDF Gratis — Gira las Páginas de tu PDF Online",
-  description: "Rota páginas de un PDF en línea de forma gratuita. 90°, 180° o 270°. Sin registro.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["rotar-pdf"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function RotarPdfPage() {
+export default async function RotarPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["rotar-pdf"];
+
   return (
-    <ToolLayout toolId="rotar-pdf">
+    <ToolLayout toolId="rotar-pdf" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="rotar-pdf"
-        title="Rotar PDF"
-        description="Gira las páginas de tu PDF 90°, 180° o 270°"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🔃"
         accept=".pdf"
-        acceptLabel="PDF · máx. 30 MB"
-        buttonLabel="Rotar PDF"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/rotar"
         outputFilename="rotado.pdf"
         outputMime="application/pdf"
+        locale={locale}
+        dict={dict}
+        
       />
     </ToolLayout>
   );

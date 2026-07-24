@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Word a PDF Gratis — Convierte Word a PDF Online",
-  description: "Convierte documentos Word (.docx) a PDF en segundos. Gratis, sin registro y manteniendo el formato.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["word-a-pdf"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function WordAPdfPage() {
+export default async function WordAPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["word-a-pdf"];
+
   return (
-    <ToolLayout toolId="word-a-pdf">
+    <ToolLayout toolId="word-a-pdf" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="word-a-pdf"
-        title="Word a PDF"
-        description="Convierte documentos Word (.docx) a PDF manteniendo el formato"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="📄"
         accept=".docx,.doc"
-        acceptLabel=".docx, .doc · máx. 20 MB"
-        buttonLabel="Convertir a PDF"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/word-a-pdf"
         outputFilename="documento.pdf"
         outputMime="application/pdf"
+        locale={locale}
+        dict={dict}
+        
       />
     </ToolLayout>
   );

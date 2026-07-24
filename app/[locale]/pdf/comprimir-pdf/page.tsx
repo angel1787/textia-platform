@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import FilePdfProcessor from "@/components/tools/FilePdfProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Comprimir PDF Gratis — Reduce el Tamaño de tu PDF",
-  description: "Comprime PDFs online sin perder calidad. Reduce el tamaño de tus archivos PDF de forma gratuita.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["comprimir-pdf"];
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function ComprimirPdfPage() {
+export default async function ComprimirPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages["comprimir-pdf"];
+
   return (
-    <ToolLayout toolId="comprimir-pdf">
+    <ToolLayout toolId="comprimir-pdf" locale={locale} dict={dict}>
       <FilePdfProcessor
         toolId="comprimir-pdf"
-        title="Comprimir PDF"
-        description="Reduce el tamaño de tu PDF sin perder calidad"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🗜️"
         accept=".pdf"
-        acceptLabel="PDF · máx. 50 MB"
-        buttonLabel="Comprimir PDF"
+        acceptLabel={p.acceptLabel}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/comprimir"
         outputFilename="comprimido.pdf"
         outputMime="application/pdf"
+        locale={locale}
+        dict={dict}
+        
       />
     </ToolLayout>
   );

@@ -2,13 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, X, Crown, Zap, Building2, Mail } from "lucide-react";
 import { PLANS, CATEGORIES } from "@/lib/config";
+import { localizePlans } from "@/lib/i18n/plans";
+import { localizeCategories } from "@/lib/i18n/toolsCategories";
+import { localizeFeatureRows } from "@/lib/i18n/plans";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Precios — Planes Gratuito y Pro",
-  description: "Compara los planes de TextIA. Desde gratis hasta Pro Total por solo 9,99€/mes. Sin permanencia.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  return {
+    title: `${dict.pricing.title} — TextIA`,
+    description: dict.pricing.subtitle,
+  };
+}
 
-const featureRows = [
+const featureRowsBase = [
   { label: "Herramientas disponibles",        free: "Todas (20+)", cat: "1 categoría completa", pro: "Todas (20+)", anual: "Todas (20+)", empresa: "Todas + API" },
   { label: "Usos diarios por herramienta",    free: "5",           cat: "Ilimitados",            pro: "Ilimitados",  anual: "Ilimitados",  empresa: "Ilimitados" },
   { label: "Subir PDF en herramientas texto", free: false,         cat: true,                    pro: true,          anual: true,          empresa: true },
@@ -28,9 +38,18 @@ function Cell({ value }: { value: boolean | string }) {
   return <span className="text-xs text-surface-700 dark:text-surface-300">{value}</span>;
 }
 
-export default function PricingPage() {
-  const displayPlans = PLANS.filter(p => p.id !== "empresa");
-  const empresaPlan = PLANS.find(p => p.id === "empresa")!;
+export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const L = (path: string) => localizedPath(locale, path);
+  const dict = await getDictionary(locale);
+  const p = dict.pricingPage;
+
+  const localizedPlansList = localizePlans(PLANS, locale);
+  const displayPlans = localizedPlansList.filter(pl => pl.id !== "empresa");
+  const empresaPlan = localizedPlansList.find(pl => pl.id === "empresa")!;
+  const localizedCats = localizeCategories(CATEGORIES, locale);
+  const featureRows = localizeFeatureRows(featureRowsBase, locale);
 
   return (
     <main className="py-16 px-4">
@@ -39,13 +58,13 @@ export default function PricingPage() {
         {/* Header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 text-sm font-semibold mb-5">
-            <Crown size={14} /> Sin permanencia — Cancela cuando quieras
+            <Crown size={14} /> {dict.pricing.noCommitment}
           </div>
           <h1 className="font-display text-5xl font-black text-surface-900 dark:text-white mb-4">
-            Precios transparentes
+            {dict.pricing.title}
           </h1>
           <p className="text-lg text-surface-500 dark:text-surface-400 max-w-xl mx-auto">
-            Empieza gratis. Sube de plan cuando lo necesites. Ningún coste oculto.
+            {dict.pricing.subtitle}
           </p>
         </div>
 
@@ -63,7 +82,7 @@ export default function PricingPage() {
 
               <div className="flex items-baseline gap-1 mb-5">
                 {plan.price === 0
-                  ? <span className="font-display text-4xl font-black text-surface-900 dark:text-white">Gratis</span>
+                  ? <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{dict.pricing.free}</span>
                   : <>
                       <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{plan.price}€</span>
                       <span className="text-sm text-surface-400">/{plan.period}</span>
@@ -80,7 +99,7 @@ export default function PricingPage() {
               </ul>
 
               <Link
-                href={plan.id === "free" ? "/humanizador-ia" : `/api/stripe/checkout?plan=${plan.id}`}
+                href={plan.id === "free" ? L("/humanizador-ia") : `/api/stripe/checkout?plan=${plan.id}`}
                 className={plan.highlighted ? "btn-primary w-full justify-center py-3" : plan.id === "free" ? "btn-secondary w-full justify-center py-3" : "btn-outline w-full justify-center py-3"}
               >
                 {plan.id !== "free" && <Crown size={15} />}
@@ -95,12 +114,12 @@ export default function PricingPage() {
           <div className="flex items-start gap-3">
             <div className="text-2xl">💡</div>
             <div>
-              <h3 className="font-bold text-surface-900 dark:text-white mb-1">¿Cómo funciona el Plan Categoría Pro?</h3>
+              <h3 className="font-bold text-surface-900 dark:text-white mb-1">{p.categoryExplainTitle}</h3>
               <p className="text-sm text-surface-500 dark:text-surface-400 mb-2">
-                Al suscribirte al plan Categoría (5,99€/mes) eliges <strong>una</strong> de las cuatro categorías con acceso completo:
+                {p.categoryExplainText}
               </p>
               <div className="flex flex-wrap gap-2">
-                {CATEGORIES.map(cat => (
+                {localizedCats.map(cat => (
                   <span key={cat.id} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-sm font-medium text-surface-700 dark:text-surface-300">
                     {cat.icon} {cat.label}
                   </span>
@@ -120,10 +139,10 @@ export default function PricingPage() {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <h3 className="font-display text-xl font-bold">{empresaPlan.label}</h3>
-                <span className="px-2 py-0.5 rounded-full bg-white/10 text-xs font-semibold text-white/80">Próximamente</span>
+                <span className="px-2 py-0.5 rounded-full bg-white/10 text-xs font-semibold text-white/80">{p.comingSoon}</span>
               </div>
               <p className="text-white/60 text-sm mb-3">
-                Licencias para equipos, integración API, panel corporativo y soporte dedicado. Precios según volumen y necesidades.
+                {p.empresaDescription}
               </p>
               <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 {empresaPlan.features.map(f => (
@@ -133,22 +152,22 @@ export default function PricingPage() {
                 ))}
               </ul>
             </div>
-            <Link href="/contacto" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-surface-900 font-bold text-sm hover:bg-surface-100 transition-colors flex-shrink-0 shadow-lg">
-              <Mail size={15} /> Contactar
+            <Link href={L("/contacto")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-surface-900 font-bold text-sm hover:bg-surface-100 transition-colors flex-shrink-0 shadow-lg">
+              <Mail size={15} /> {p.contact}
             </Link>
           </div>
         </div>
 
         {/* Comparison table */}
         <div className="mb-12">
-          <h2 className="font-display text-2xl font-bold text-surface-900 dark:text-white mb-6 text-center">Comparativa completa</h2>
+          <h2 className="font-display text-2xl font-bold text-surface-900 dark:text-white mb-6 text-center">{p.comparisonTitle}</h2>
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-surface-200 dark:border-surface-800">
-                    <th className="text-left p-4 font-semibold text-surface-600 dark:text-surface-400 min-w-[180px]">Característica</th>
-                    {["Gratis", "Categoría", "Pro Total", "Anual", "Empresa"].map((h, i) => (
+                    <th className="text-left p-4 font-semibold text-surface-600 dark:text-surface-400 min-w-[180px]">{p.tableFeature}</th>
+                    {p.tableHeaders.map((h: string, i: number) => (
                       <th key={h} className={`text-center p-4 font-semibold text-sm ${i === 2 ? "text-brand-600 dark:text-brand-400 bg-brand-50/50 dark:bg-brand-950/20" : "text-surface-600 dark:text-surface-400"}`}>{h}</th>
                     ))}
                   </tr>
@@ -172,15 +191,9 @@ export default function PricingPage() {
 
         {/* FAQ */}
         <div className="max-w-2xl mx-auto">
-          <h2 className="font-display text-2xl font-bold text-surface-900 dark:text-white mb-6 text-center">Preguntas frecuentes</h2>
+          <h2 className="font-display text-2xl font-bold text-surface-900 dark:text-white mb-6 text-center">{p.faqTitle}</h2>
           <div className="space-y-4">
-            {[
-              { q: "¿Necesito tarjeta para el plan gratuito?", a: "No. El plan gratuito funciona sin registro ni tarjeta. Accedes directamente a las herramientas." },
-              { q: "¿Qué significa subir PDF en herramientas de texto?", a: "Con un plan de pago puedes adjuntar un PDF (contrato, artículo, documento...) directamente en el humanizador, resumidor, corrector o cualquier herramienta de texto. La IA extrae el texto del PDF y lo procesa automáticamente, sin que tengas que copiar y pegar nada." },
-              { q: "¿Puedo cambiar o cancelar en cualquier momento?", a: "Sí. Sin permanencia. Puedes actualizar, cambiar de plan o cancelar cuando quieras desde el panel de usuario." },
-              { q: "¿El Plan Categoría me da acceso a otras categorías?", a: "No, solo a la que elijas al suscribirte. Para acceder a todas las categorías sin límite, elige el plan Pro Total o Pro Anual." },
-              { q: "¿Los pagos son seguros?", a: "Sí. Todos los pagos se procesan a través de Stripe. Nunca almacenamos datos de tu tarjeta." },
-            ].map(faq => (
+            {p.faq.map((faq: { q: string; a: string }) => (
               <div key={faq.q} className="card p-5">
                 <h3 className="font-semibold text-surface-900 dark:text-white mb-2">{faq.q}</h3>
                 <p className="text-sm text-surface-500 dark:text-surface-400 leading-relaxed">{faq.a}</p>
@@ -190,8 +203,8 @@ export default function PricingPage() {
         </div>
 
         <div className="text-center mt-12">
-          <Link href="/humanizador-ia" className="btn-secondary text-base px-8 py-3">
-            <Zap size={18} /> Probar gratis sin registro
+          <Link href={L("/humanizador-ia")} className="btn-secondary text-base px-8 py-3">
+            <Zap size={18} /> {p.finalCta}
           </Link>
         </div>
       </div>

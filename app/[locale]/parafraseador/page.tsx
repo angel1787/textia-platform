@@ -1,32 +1,44 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 
-export const metadata: Metadata = {
-  title: "Parafraseador Online Gratis — Reescribe Cualquier Texto",
-  description: "Parafrasea textos en español con IA. Elige entre modo formal, simple, creativo o breve. Gratis y sin registro.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.parafraseador;
+  return { title: p.metaTitle, description: p.metaDescription };
+}
 
-export default function ParafraseadorPage() {
+export default async function ParafraseadorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const dict = await getDictionary(locale);
+  const p = dict.toolPages.parafraseador;
+
   return (
-    <ToolLayout toolId="parafraseador">
+    <ToolLayout toolId="parafraseador" locale={locale} dict={dict}>
       <TextProcessor
         toolId="parafraseador"
-        title="Parafraseador"
-        description="Reescribe textos manteniendo el significado original"
+        title={p.heroTitle}
+        description={p.heroDescription}
         icon="🔄"
-        placeholder="Escribe o pega aquí el texto que quieres parafrasear…"
-        buttonLabel="Parafrasear"
+        placeholder={p.placeholder}
+        buttonLabel={p.buttonLabel}
         apiEndpoint="/api/parafrasear"
+        locale={locale}
+        dict={dict}
         optionDefs={[
           {
             key: "mode",
-            label: "Estilo",
+            label: p.styleLabel,
             options: [
-              { value: "formal", label: "Formal" },
-              { value: "simple", label: "Simple" },
-              { value: "creativo", label: "Creativo" },
-              { value: "corto", label: "Más breve" },
+              { value: "formal", label: p.styleOptions.formal },
+              { value: "simple", label: p.styleOptions.simple },
+              { value: "creativo", label: p.styleOptions.creativo },
+              { value: "corto", label: p.styleOptions.corto },
             ],
           },
         ]}

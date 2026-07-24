@@ -23,7 +23,7 @@ interface HeaderProps {
   locale?: AppLocale;
   dict?: {
     nav?: {
-      tools?: string; pricing?: string; blog?: string; aboutUs?: string; account?: string;
+      tools?: string; pricing?: string; blog?: string; aboutUs?: string; account?: string; upgradeToPro?: string;
     };
   };
 }
@@ -46,6 +46,7 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
     blog: dict?.nav?.blog ?? "Blog",
     aboutUs: dict?.nav?.aboutUs ?? "Nosotros",
     account: dict?.nav?.account ?? "Mi cuenta",
+    upgradeToPro: dict?.nav?.upgradeToPro ?? "Hazte Pro",
   };
 
   useEffect(() => {
@@ -206,7 +207,7 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
             {!isPro && (
               <Link href={L("/precios")} className="hidden md:flex btn-primary text-xs px-3 py-1.5">
                 <Crown size={13} />
-                Hazte Pro
+                {navLabels.upgradeToPro}
               </Link>
             )}
 
@@ -298,7 +299,7 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
               onClick={() => setMenuOpen(false)}
             >
               <Crown size={15} />
-              Hazte Pro — desde 8€/mes
+              {navLabels.upgradeToPro} — {locale === "es" ? "desde 5,99€/mes" : "from €5.99/mo"}
             </Link>
           </div>
         </div>

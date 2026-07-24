@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Clock, Calendar, ArrowLeft, Languages } from "lucide-react";
-import { getPostBySlugLocalized, getPublishedPostsLocalized, getPublishedPosts } from "@/lib/blog";
+import { getPostBySlugLocalized, getPublishedPostsLocalized } from "@/lib/blog";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
-import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath, LOCALES } from "@/lib/i18n/config";
+import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
 
 export const revalidate = 60;
 
@@ -33,14 +33,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Genera params para /es/blog/<slug-es>, y para el resto de idiomas con el
-// slug de Post (fallback) hasta que cada artículo tenga su PostTranslation —
-// cuando la tenga, esa combinación locale+slug también queda cubierta porque
-// coincide con el slug traducido guardado en PostTranslation.
-export async function generateStaticParams() {
-  const posts = await getPublishedPosts();
-  return LOCALES.flatMap((locale) => posts.map((p) => ({ locale, slug: p.slug })));
-}
+// Nota de diseño: NO generamos generateStaticParams aquí a propósito.
+// Con 10 idiomas × N artículos, forzar el pre-render de todas las
+// combinaciones durante el build de Vercel significa cientos de consultas
+// a la base de datos seguidas, sin margen de fallo — si Neon tarda en
+// "despertar" en cualquiera de ellas, el build entero se cae (como pasó).
+// Al no declarar generateStaticParams, Next.js renderiza cada artículo la
+// primera vez que alguien lo visita (con dynamicParams=true por defecto) y
+// lo cachea según `revalidate = 60` de arriba — mismo resultado para el
+// visitante, cero dependencia de la base de datos durante el build.
 
 const catColorClasses = [
   "bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300",

@@ -8,7 +8,8 @@
     "login": "Iniciar sesión",
     "signup": "Registrarse",
     "account": "Mi cuenta",
-    "partners": "Partners"
+    "partners": "Partners",
+    "upgradeToPro": "Hazte Pro"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -67,5 +68,350 @@
   },
   "languageSwitcher": {
     "label": "Idioma"
+  },
+  "pricingPage": {
+    "categoryExplainTitle": "¿Cómo funciona el Plan Categoría Pro?",
+    "categoryExplainText": "Al suscribirte al plan Categoría (5,99€/mes) eliges una de las cuatro categorías con acceso completo:",
+    "comingSoon": "Próximamente",
+    "empresaDescription": "Licencias para equipos, integración API, panel corporativo y soporte dedicado. Precios según volumen y necesidades.",
+    "contact": "Contactar",
+    "comparisonTitle": "Comparativa completa",
+    "tableFeature": "Característica",
+    "tableHeaders": [
+      "Gratis",
+      "Categoría",
+      "Pro Total",
+      "Anual",
+      "Empresa"
+    ],
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿Necesito tarjeta para el plan gratuito?",
+        "a": "No. El plan gratuito funciona sin registro ni tarjeta. Accedes directamente a las herramientas."
+      },
+      {
+        "q": "¿Qué significa subir PDF en herramientas de texto?",
+        "a": "Con un plan de pago puedes adjuntar un PDF (contrato, artículo, documento...) directamente en el humanizador, resumidor, corrector o cualquier herramienta de texto. La IA extrae el texto del PDF y lo procesa automáticamente, sin que tengas que copiar y pegar nada."
+      },
+      {
+        "q": "¿Puedo cambiar o cancelar en cualquier momento?",
+        "a": "Sí. Sin permanencia. Puedes actualizar, cambiar de plan o cancelar cuando quieras desde el panel de usuario."
+      },
+      {
+        "q": "¿El Plan Categoría me da acceso a otras categorías?",
+        "a": "No, solo a la que elijas al suscribirte. Para acceder a todas las categorías sin límite, elige el plan Pro Total o Pro Anual."
+      },
+      {
+        "q": "¿Los pagos son seguros?",
+        "a": "Sí. Todos los pagos se procesan a través de Stripe. Nunca almacenamos datos de tu tarjeta."
+      }
+    ],
+    "finalCta": "Probar gratis sin registro"
+  },
+  "toolLayout": {
+    "home": "Inicio",
+    "related": "Herramientas relacionadas",
+    "proTitle": "Sin límites con Pro",
+    "proText": "Uso ilimitado en todas las herramientas desde 5,99€/mes.",
+    "seePlans": "Ver planes"
+  },
+  "textProcessor": {
+    "inputLabel": "Texto de entrada",
+    "clear": "Limpiar",
+    "pdfButtonPro": "PDF Pro",
+    "pdfButtonFree": "PDF",
+    "pdfTooltipPro": "Subir PDF (Pro)",
+    "pdfTooltipFree": "Función Pro — haz clic para saber más",
+    "word": "palabra",
+    "words": "palabras",
+    "min": "mín.",
+    "max": "máx.",
+    "minWordsWarning": "Escribe al menos {min} palabras para poder procesar el texto (te faltan {remaining}).",
+    "processing": "Procesando…",
+    "copied": "¡Copiado!",
+    "copy": "Copiar",
+    "aiProbability": "Probabilidad IA",
+    "humanProbability": "Probabilidad Humano",
+    "resultPlaceholder": "El resultado aparecerá aquí",
+    "proHintText": "sube un PDF directamente y la IA lo procesa al instante, sin copiar ni pegar.",
+    "seePlansArrow": "Ver planes →",
+    "pdfExtractError": "No se pudo extraer el texto del PDF. Prueba a copiarlo manualmente.",
+    "pdfReadError": "Error al leer el PDF.",
+    "processError": "Error al procesar. Inténtalo de nuevo.",
+    "connectionError": "Error de conexión. Comprueba tu internet e inténtalo de nuevo.",
+    "proModalTitle": "Función exclusiva Pro",
+    "proModalText": "Subir un PDF y analizarlo directamente con IA es una función del plan de pago. Con Pro puedes procesar cualquier documento en segundos.",
+    "proModalBullets": [
+      "Sube PDFs directamente en todas las herramientas de texto",
+      "La IA extrae y procesa el contenido automáticamente",
+      "Usos ilimitados sin esperas",
+      "Sin anuncios en toda la plataforma"
+    ],
+    "proModalCta": "Ver planes Pro — desde 5,99€/mes"
+  },
+  "toolPages": {
+    "humanizador": {
+      "metaTitle": "Humanizador IA — Convierte Texto de IA a Texto Humano",
+      "metaDescription": "Humaniza textos generados por ChatGPT, Gemini o cualquier IA. Gratis, sin registro y en segundos. El humanizador IA más avanzado en español.",
+      "heroTitle": "Humanizador IA",
+      "heroDescription": "Convierte texto generado por IA en texto natural y humano",
+      "placeholder": "Pega aquí el texto generado por ChatGPT, Gemini u otra IA…",
+      "buttonLabel": "Humanizar texto",
+      "toneLabel": "Tono",
+      "toneOptions": {
+        "natural": "Natural",
+        "profesional": "Profesional",
+        "academico": "Académico",
+        "casual": "Casual"
+      },
+      "seoTitle1": "¿Qué es el Humanizador IA de TextIA?",
+      "seoP1": "Nuestro humanizador de texto con inteligencia artificial transforma automáticamente cualquier texto generado por modelos como ChatGPT, Gemini o Claude en texto que suena completamente natural y humano. El resultado reduce significativamente la detección de IA y mejora la legibilidad general del texto.",
+      "seoTitle2": "¿Cómo funciona?",
+      "seoP2": "El humanizador analiza patrones típicos de la IA (estructuras demasiado formales, vocabulario repetitivo, frases largas y simétricas) y los reescribe aplicando variaciones naturales del idioma: longitudes de frase mixtas, vocabulario más espontáneo y conectores naturales.",
+      "seoTitle3": "Límites del plan gratuito",
+      "seoP3Template": "El plan gratuito permite hasta 5 humanizaciones diarias, con textos de entre {min} y {max} palabras cada una. Para uso ilimitado, consulta nuestros planes Pro."
+    },
+    "parafraseador": {
+      "metaTitle": "Parafraseador Online Gratis — Reescribe Cualquier Texto",
+      "metaDescription": "Parafrasea textos con IA. Elige entre modo formal, simple, creativo o breve. Gratis y sin registro.",
+      "heroTitle": "Parafraseador",
+      "heroDescription": "Reescribe textos manteniendo el significado original",
+      "placeholder": "Escribe o pega aquí el texto que quieres parafrasear…",
+      "buttonLabel": "Parafrasear",
+      "styleLabel": "Estilo",
+      "styleOptions": {
+        "formal": "Formal",
+        "simple": "Simple",
+        "creativo": "Creativo",
+        "corto": "Más breve"
+      }
+    },
+    "resumidor": {
+      "metaTitle": "Resumidor de Textos Online Gratis — Resume con IA",
+      "metaDescription": "Resume cualquier texto o documento en segundos con inteligencia artificial. Gratis.",
+      "heroTitle": "Resumidor de Textos",
+      "heroDescription": "Genera resúmenes precisos de cualquier texto en segundos",
+      "placeholder": "Pega aquí el texto que quieres resumir (artículo, documento, apuntes…)",
+      "buttonLabel": "Resumir texto",
+      "lengthLabel": "Longitud",
+      "lengthOptions": {
+        "corto": "Breve (3-4 líneas)",
+        "largo": "Detallado (párrafo)"
+      }
+    },
+    "corrector": {
+      "metaTitle": "Corrector de Texto Gratis — Corrige Ortografía y Gramática",
+      "metaDescription": "Corrige ortografía, gramática y estilo con IA. Ideal para emails, trabajos académicos y contenido profesional.",
+      "heroTitle": "Corrector de Texto",
+      "heroDescription": "Corrige ortografía, gramática y estilo automáticamente",
+      "placeholder": "Pega aquí el texto que quieres corregir…",
+      "buttonLabel": "Corregir texto"
+    },
+    "detector": {
+      "metaTitle": "Detector de IA Gratis — Detecta si un Texto lo Escribió una IA",
+      "metaDescription": "Detecta si un texto fue escrito por ChatGPT, Gemini u otra IA. Análisis gratuito.",
+      "heroTitle": "Detector de IA",
+      "heroDescription": "Analiza si un texto fue generado por inteligencia artificial",
+      "placeholder": "Pega aquí el texto que quieres analizar para detectar si es de IA…",
+      "buttonLabel": "Analizar texto",
+      "outputLabel": "Análisis"
+    },
+    "comprimir-pdf": {
+      "metaTitle": "Comprimir PDF Gratis — Reduce el Tamaño de tu PDF",
+      "metaDescription": "Comprime PDFs online sin perder calidad. Reduce el tamaño de tus archivos PDF de forma gratuita.",
+      "heroTitle": "Comprimir PDF",
+      "heroDescription": "Reduce el tamaño de tu PDF sin perder calidad",
+      "acceptLabel": "PDF · máx. 50 MB",
+      "buttonLabel": "Comprimir PDF"
+    },
+    "dividir-pdf": {
+      "metaTitle": "Dividir PDF Gratis — Separa Páginas de tu PDF Online",
+      "metaDescription": "Divide un PDF en páginas individuales o rangos de páginas. Gratis, rápido y sin registro.",
+      "heroTitle": "Dividir PDF",
+      "heroDescription": "Separa un PDF en páginas individuales o rangos específicos",
+      "acceptLabel": "PDF · máx. 30 MB",
+      "buttonLabel": "Dividir PDF"
+    },
+    "jpg-a-pdf": {
+      "metaTitle": "JPG a PDF Gratis — Convierte Imágenes a PDF",
+      "metaDescription": "Convierte imágenes JPG, PNG a PDF en segundos. Gratis y sin registro.",
+      "heroTitle": "JPG a PDF",
+      "heroDescription": "Convierte imágenes JPG o PNG a un documento PDF",
+      "acceptLabel": "JPG, PNG · puedes seleccionar varias",
+      "buttonLabel": "Convertir a PDF"
+    },
+    "pdf-a-word": {
+      "metaTitle": "PDF a Word Gratis — Convierte PDF a Word Online",
+      "metaDescription": "Convierte archivos PDF a documentos Word editables (.docx) en segundos. Gratis, sin registro y sin perder el formato.",
+      "heroTitle": "PDF a Word",
+      "heroDescription": "Convierte tu PDF a un documento Word editable",
+      "acceptLabel": "PDF · máx. 20 MB",
+      "buttonLabel": "Convertir a Word"
+    },
+    "rotar-pdf": {
+      "metaTitle": "Rotar PDF Gratis — Gira las Páginas de tu PDF Online",
+      "metaDescription": "Rota páginas de un PDF en línea de forma gratuita. 90°, 180° o 270°. Sin registro.",
+      "heroTitle": "Rotar PDF",
+      "heroDescription": "Gira las páginas de tu PDF 90°, 180° o 270°",
+      "acceptLabel": "PDF · máx. 30 MB",
+      "buttonLabel": "Rotar PDF"
+    },
+    "unir-pdf": {
+      "metaTitle": "Unir PDF Gratis — Combina Varios PDF en Uno",
+      "metaDescription": "Une varios archivos PDF en un único documento en segundos. Gratis y sin registro.",
+      "heroTitle": "Unir PDF",
+      "heroDescription": "Combina varios archivos PDF en uno solo",
+      "acceptLabel": "PDF · selecciona varios",
+      "buttonLabel": "Unir PDFs"
+    },
+    "word-a-pdf": {
+      "metaTitle": "Word a PDF Gratis — Convierte Word a PDF Online",
+      "metaDescription": "Convierte documentos Word (.docx) a PDF en segundos. Gratis, sin registro y manteniendo el formato.",
+      "heroTitle": "Word a PDF",
+      "heroDescription": "Convierte documentos Word (.docx) a PDF manteniendo el formato",
+      "acceptLabel": ".docx, .doc · máx. 20 MB",
+      "buttonLabel": "Convertir a PDF"
+    },
+    "analizar-contrato": {
+      "metaTitle": "Analizar Contrato con IA Gratis — Entiende Cualquier Contrato",
+      "metaDescription": "Analiza contratos con IA y entiende sus cláusulas en lenguaje sencillo. Gratis y en segundos.",
+      "heroTitle": "Analizar Contrato",
+      "heroDescription": "Entiende cualquier contrato en lenguaje sencillo, sin tecnicismos",
+      "placeholder": "Pega aquí el texto del contrato que quieres analizar…",
+      "buttonLabel": "Analizar contrato",
+      "outputLabel": "Análisis"
+    },
+    "analizar-hipoteca": {
+      "metaTitle": "Analizar Hipoteca con IA Gratis — Entiende tu Préstamo Hipotecario",
+      "metaDescription": "Analiza las condiciones de tu hipoteca con IA. Entiende comisiones, tipos de interés y cláusulas sin jerga técnica.",
+      "heroTitle": "Analizar Hipoteca",
+      "heroDescription": "Entiende tu préstamo hipotecario sin tecnicismos",
+      "placeholder": "Pega aquí el texto de las condiciones de tu hipoteca…",
+      "buttonLabel": "Analizar hipoteca",
+      "outputLabel": "Análisis"
+    },
+    "analizar-clausula": {
+      "metaTitle": "Analizar Cláusula Legal con IA Gratis",
+      "metaDescription": "Analiza una cláusula concreta de cualquier contrato o documento legal con IA. Gratis y en segundos.",
+      "heroTitle": "Analizar Cláusula",
+      "heroDescription": "Analiza una cláusula concreta de un contrato o documento",
+      "placeholder": "Pega aquí la cláusula que quieres analizar…",
+      "buttonLabel": "Analizar cláusula",
+      "outputLabel": "Análisis"
+    },
+    "simplificar-legal": {
+      "metaTitle": "Simplificador de Textos Legales Gratis — Traduce el Lenguaje Jurídico",
+      "metaDescription": "Convierte cualquier texto legal o jurídico en lenguaje sencillo y comprensible con IA. Gratis.",
+      "heroTitle": "Simplificador Legal",
+      "heroDescription": "Traduce cualquier texto legal a lenguaje sencillo y comprensible",
+      "placeholder": "Pega aquí el texto legal que quieres simplificar…",
+      "buttonLabel": "Simplificar texto",
+      "outputLabel": "Versión simplificada"
+    },
+    "perfil-linkedin": {
+      "metaTitle": "Optimizador de LinkedIn — Mejora tu Perfil con IA",
+      "metaDescription": "Optimiza tu perfil de LinkedIn con inteligencia artificial. Mejora tu titular, resumen y experiencias para atraer a más reclutadores.",
+      "heroTitle": "Optimizador de LinkedIn",
+      "heroDescription": "Mejora tu perfil de LinkedIn con IA para atraer más reclutadores",
+      "placeholder": "Pega aquí el texto de tu perfil de LinkedIn (titular, resumen, experiencias…) y dinos qué tipo de trabajo buscas.",
+      "buttonLabel": "Optimizar perfil",
+      "outputLabel": "Perfil optimizado",
+      "focusLabel": "Enfoque",
+      "focusOptions": {
+        "general": "Perfil general",
+        "tech": "Tecnología / IT",
+        "marketing": "Marketing",
+        "ventas": "Ventas / Comercial",
+        "directivo": "Directivo / Management"
+      }
+    },
+    "generador-cv": {
+      "metaTitle": "Generador de CV con IA Gratis — Crea tu Currículum Profesional",
+      "metaDescription": "Genera un currículum profesional con inteligencia artificial. Completa el formulario y la IA redacta tu CV. Gratis.",
+      "heroTitle": "Generador de CV con IA",
+      "heroDescription": "Completa el formulario y la IA redactará tu currículum profesional",
+      "personalData": "Datos personales",
+      "fullName": "Nombre completo *",
+      "fullNamePh": "María García López",
+      "email": "Email *",
+      "emailPh": "maria@email.com",
+      "phone": "Teléfono",
+      "phonePh": "+34 600 000 000",
+      "city": "Ciudad",
+      "cityPh": "Madrid, España",
+      "linkedin": "LinkedIn (URL)",
+      "linkedinPh": "linkedin.com/in/maria-garcia",
+      "profileSection": "Perfil profesional",
+      "profileLabel": "Describe brevemente tu perfil y objetivos",
+      "profilePh": "Profesional con 5 años de experiencia en marketing digital, especializada en SEO y redes sociales…",
+      "experienceSection": "Experiencia laboral",
+      "add": "Añadir",
+      "experience": "Experiencia",
+      "company": "Empresa",
+      "companyPh": "Google España",
+      "position": "Puesto",
+      "positionPh": "Marketing Manager",
+      "period": "Período",
+      "periodPh": "Ene 2022 – Actualidad",
+      "taskDescription": "Descripción de tareas",
+      "taskDescriptionPh": "Gestión de campañas SEM, análisis de KPIs, coordinación de equipo de 5 personas…",
+      "educationSection": "Formación, habilidades e idiomas",
+      "education": "Formación académica",
+      "educationPh": "Grado en Marketing, Universidad Complutense de Madrid, 2018. Máster en SEO, 2020.",
+      "skills": "Habilidades técnicas y blandas",
+      "skillsPh": "Google Analytics, SEMrush, Excel avanzado, liderazgo, trabajo en equipo…",
+      "languages": "Idiomas",
+      "languagesPh": "Español (nativo), Inglés (C1), Francés (B1)",
+      "generating": "Generando CV…",
+      "generateButton": "Generar CV con IA",
+      "generateError": "Error al generar el CV",
+      "connectionError": "Error de conexión. Inténtalo de nuevo.",
+      "yourCv": "Tu CV generado",
+      "copied": "¡Copiado!",
+      "copy": "Copiar",
+      "emptyState": "Rellena el formulario y pulsa",
+      "emptyStateButton": "\"Generar CV con IA\""
+    },
+    "carta-presentacion": {
+      "metaTitle": "Carta de Presentación con IA Gratis — Genera tu Carta Profesional",
+      "metaDescription": "Genera una carta de presentación personalizada y profesional con inteligencia artificial. Gratis.",
+      "heroTitle": "Carta de Presentación",
+      "heroDescription": "Genera una carta personalizada y profesional con IA",
+      "sectionTitle": "Datos de la solicitud",
+      "fullName": "Tu nombre completo *",
+      "fullNamePh": "María García López",
+      "position": "Puesto al que aplicas *",
+      "positionPh": "Diseñadora UX Senior",
+      "company": "Empresa",
+      "companyPh": "Airbnb España",
+      "sector": "Sector / industria",
+      "sectorPh": "Tecnología, turismo",
+      "experience": "Experiencia relevante (breve)",
+      "experiencePh": "3 años como diseñadora UX en startups fintech, liderando proyectos de onboarding…",
+      "skills": "Habilidades destacadas",
+      "skillsPh": "Figma, investigación de usuarios, design systems",
+      "motivation": "¿Por qué esta empresa?",
+      "motivationPh": "Admiro la misión de Airbnb de conectar personas y culturas…",
+      "generating": "Generando carta…",
+      "generateButton": "Generar carta con IA",
+      "generateError": "Error al generar la carta",
+      "connectionError": "Error de conexión.",
+      "generatedLetter": "Carta generada",
+      "copied": "¡Copiado!",
+      "copy": "Copiar",
+      "emptyState": "Rellena el formulario y pulsa",
+      "emptyStateButton": "\"Generar carta con IA\""
+    }
+  },
+  "filePdfProcessor": {
+    "dropText": "Arrastra tu archivo aquí",
+    "clickText": "o haz clic para seleccionarlo",
+    "changeFile": "Haz clic para cambiar el archivo",
+    "processing": "Procesando…",
+    "download": "Descargar resultado",
+    "success": "¡Archivo procesado correctamente! Haz clic en \"Descargar resultado\".",
+    "processError": "Error al procesar el archivo.",
+    "connectionError": "Error de conexión. Inténtalo de nuevo."
   }
 }

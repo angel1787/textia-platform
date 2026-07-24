@@ -5,6 +5,7 @@ import { Copy, Check, Trash2, ChevronDown, AlertCircle, Loader2, Upload, FileTex
 import LimitModal from "@/components/ui/LimitModal";
 import Link from "next/link";
 import { countWords, validateWordCount, MIN_WORDS, MAX_WORDS } from "@/lib/validation";
+import { AppLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
 
 type OptionDef = { key: string; label: string; options: { value: string; label: string }[] };
 
@@ -12,13 +13,48 @@ interface TextProcessorProps {
   toolId: string; title: string; description: string; icon: string;
   placeholder: string; buttonLabel: string; apiEndpoint: string;
   optionDefs?: OptionDef[]; maxChars?: number; outputLabel?: string; showAiScore?: boolean;
+  extraParams?: Record<string, string>;
+  locale?: AppLocale;
+  dict?: { textProcessor?: Record<string, any>; pricing?: { noCommitment?: string } };
 }
 
 export default function TextProcessor({
   toolId, title, description, icon, placeholder, buttonLabel,
   apiEndpoint, optionDefs = [], maxChars = 9000,
-  outputLabel = "Resultado", showAiScore = false,
+  outputLabel, showAiScore = false, extraParams = {},
+  locale = DEFAULT_LOCALE, dict,
 }: TextProcessorProps) {
+  const L = (path: string) => localizedPath(locale, path);
+  const t = dict?.textProcessor ?? {};
+  const tp = {
+    inputLabel: t.inputLabel ?? "Texto de entrada",
+    clear: t.clear ?? "Limpiar",
+    outputLabel: outputLabel ?? "Resultado",
+    pdfButtonPro: t.pdfButtonPro ?? "PDF Pro",
+    pdfButtonFree: t.pdfButtonFree ?? "PDF ✨",
+    pdfTooltipPro: t.pdfTooltipPro ?? "Subir PDF (Pro)",
+    pdfTooltipFree: t.pdfTooltipFree ?? "Función Pro — haz clic para saber más",
+    word: t.word ?? "palabra", words: t.words ?? "palabras",
+    min: t.min ?? "mín.", max: t.max ?? "máx.",
+    minWordsWarning: (t.minWordsWarning ?? "Escribe al menos {min} palabras para poder procesar el texto (te faltan {remaining}).")
+      .replace("{min}", String(MIN_WORDS)),
+    processing: t.processing ?? "Procesando…",
+    copied: t.copied ?? "¡Copiado!", copy: t.copy ?? "Copiar",
+    aiProbability: t.aiProbability ?? "Probabilidad IA", humanProbability: t.humanProbability ?? "Probabilidad Humano",
+    resultPlaceholder: t.resultPlaceholder ?? "El resultado aparecerá aquí",
+    proHintText: t.proHintText ?? "sube un PDF directamente y la IA lo procesa al instante, sin copiar ni pegar.",
+    seePlansArrow: t.seePlansArrow ?? "Ver planes →",
+    pdfExtractError: t.pdfExtractError ?? "No se pudo extraer el texto del PDF. Prueba a copiarlo manualmente.",
+    pdfReadError: t.pdfReadError ?? "Error al leer el PDF.",
+    processError: t.processError ?? "Error al procesar. Inténtalo de nuevo.",
+    connectionError: t.connectionError ?? "Error de conexión. Comprueba tu internet e inténtalo de nuevo.",
+    proModalTitle: t.proModalTitle ?? "Función exclusiva Pro",
+    proModalText: t.proModalText ?? "Subir un PDF y analizarlo directamente con IA es una función del plan de pago. Con Pro puedes procesar cualquier documento en segundos.",
+    proModalBullets: t.proModalBullets ?? ["Sube PDFs directamente en todas las herramientas de texto", "La IA extrae y procesa el contenido automáticamente", "Usos ilimitados sin esperas", "Sin anuncios en toda la plataforma"],
+    proModalCta: t.proModalCta ?? "Ver planes Pro — desde 5,99€/mes",
+    noCommitment: dict?.pricing?.noCommitment ?? "Sin permanencia · Cancela cuando quieras",
+  };
+
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -59,11 +95,11 @@ export default function TextProcessor({
         setInput(data.text.slice(0, maxChars));
         setError(null);
       } else {
-        setError("No se pudo extraer el texto del PDF. Prueba a copiarlo manualmente.");
+        setError(tp.pdfExtractError);
         setPdfFile(null);
       }
     } catch {
-      setError("Error al leer el PDF.");
+      setError(tp.pdfReadError);
       setPdfFile(null);
     } finally { setPdfLoading(false); }
   }, [isPro, maxChars]);
@@ -77,18 +113,18 @@ export default function TextProcessor({
       const res = await fetch(apiEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: input, ...options }),
+        body: JSON.stringify({ text: input, ...options, ...extraParams }),
       });
       const data = await res.json();
       if (res.status === 429) { setShowLimit(true); return; }
-      if (!res.ok) { setError(data.error || "Error al procesar. Inténtalo de nuevo."); return; }
+      if (!res.ok) { setError(data.error || tp.processError); return; }
       setOutput(data.result || "");
       if (showAiScore && data.probabilidadIA !== undefined) {
         setAiScore({ ia: data.probabilidadIA, humano: data.probabilidadHumano, veredicto: data.veredicto });
       }
-    } catch { setError("Error de conexión. Comprueba tu internet e inténtalo de nuevo."); }
+    } catch { setError(tp.connectionError); }
     finally { setLoading(false); }
-  }, [input, options, apiEndpoint, showAiScore]);
+  }, [input, options, apiEndpoint, showAiScore, extraParams]);
 
   const handleCopy = useCallback(async () => {
     if (!output) return;
@@ -119,24 +155,23 @@ export default function TextProcessor({
             </div>
             <div className="text-center mb-5">
               <h2 className="font-display text-xl font-black text-surface-900 dark:text-white mb-2">
-                Función exclusiva Pro
+                {tp.proModalTitle}
               </h2>
               <p className="text-sm text-surface-500 dark:text-surface-400">
-                Subir un PDF y analizarlo directamente con IA es una función del plan de pago.
-                Con Pro puedes procesar cualquier documento en segundos.
+                {tp.proModalText}
               </p>
             </div>
             <ul className="space-y-2 mb-5">
-              {["Sube PDFs directamente en todas las herramientas de texto", "La IA extrae y procesa el contenido automáticamente", "Usos ilimitados sin esperas", "Sin anuncios en toda la plataforma"].map(b => (
+              {tp.proModalBullets.map((b: string) => (
                 <li key={b} className="flex items-center gap-2 text-sm text-surface-700 dark:text-surface-300">
                   <Check size={14} className="text-emerald-500 flex-shrink-0" />{b}
                 </li>
               ))}
             </ul>
-            <Link href="/precios" onClick={() => setShowPdfUpgrade(false)} className="btn-primary w-full justify-center py-3 text-base">
-              <Crown size={16} /> Ver planes Pro — desde 5,99€/mes
+            <Link href={L("/precios")} onClick={() => setShowPdfUpgrade(false)} className="btn-primary w-full justify-center py-3 text-base">
+              <Crown size={16} /> {tp.proModalCta}
             </Link>
-            <p className="text-center text-xs text-surface-400 mt-3">Sin permanencia · Cancela cuando quieras</p>
+            <p className="text-center text-xs text-surface-400 mt-3">{tp.noCommitment}</p>
           </div>
         </div>
       )}
@@ -179,7 +214,7 @@ export default function TextProcessor({
         {/* Input panel */}
         <div className="tool-panel flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">Texto de entrada</span>
+            <span className="text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">{tp.inputLabel}</span>
             <div className="flex items-center gap-1">
               {/* PDF Upload button */}
               <div className="relative">
@@ -193,7 +228,7 @@ export default function TextProcessor({
                 <button
                   onClick={() => isPro ? fileInputRef.current?.click() : setShowPdfUpgrade(true)}
                   disabled={pdfLoading}
-                  title={isPro ? "Subir PDF (Pro)" : "Función Pro — haz clic para saber más"}
+                  title={isPro ? tp.pdfTooltipPro : tp.pdfTooltipFree}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
                     isPro
                       ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800 hover:bg-amber-100"
@@ -201,7 +236,7 @@ export default function TextProcessor({
                   }`}
                 >
                   {pdfLoading ? <Loader2 size={11} className="animate-spin" /> : <Upload size={11} />}
-                  {isPro ? "PDF Pro" : "PDF ✨"}
+                  {isPro ? tp.pdfButtonPro : tp.pdfButtonFree}
                   {!isPro && <Crown size={10} className="text-amber-500" />}
                 </button>
               </div>
@@ -216,7 +251,7 @@ export default function TextProcessor({
 
               {input && !pdfFile && (
                 <button onClick={() => setInput("")} className="btn-ghost text-xs py-1 px-2 text-red-500 hover:text-red-600">
-                  <Trash2 size={11} /> Limpiar
+                  <Trash2 size={11} /> {tp.clear}
                 </button>
               )}
             </div>
@@ -234,20 +269,20 @@ export default function TextProcessor({
               <span className={`text-xs font-mono ${charColor}`}>{charCount.toLocaleString()} / {maxChars.toLocaleString()}</span>
               {wordCount > 0 && (
                 <span className={`text-xs font-medium ${wordColor}`}>
-                  {wordCount} palabra{wordCount !== 1 ? "s" : ""}
-                  {wordsBelowMin && ` (mín. ${MIN_WORDS})`}
-                  {wordsAboveMax && ` (máx. ${MAX_WORDS})`}
+                  {wordCount} {wordCount !== 1 ? tp.words : tp.word}
+                  {wordsBelowMin && ` (${tp.min} ${MIN_WORDS})`}
+                  {wordsAboveMax && ` (${tp.max} ${MAX_WORDS})`}
                   {!wordsInvalid && " ✓"}
                 </span>
               )}
             </div>
             <button onClick={handleProcess} disabled={loading || !input.trim() || wordsInvalid} className="btn-primary">
-              {loading ? <><Loader2 size={15} className="animate-spin" /> Procesando…</> : <><span>{icon}</span>{buttonLabel}</>}
+              {loading ? <><Loader2 size={15} className="animate-spin" /> {tp.processing}</> : <><span>{icon}</span>{buttonLabel}</>}
             </button>
           </div>
           {wordsBelowMin && (
             <p className="text-xs text-amber-600 dark:text-amber-400 -mt-1">
-              Escribe al menos {MIN_WORDS} palabras para poder procesar el texto (te faltan {MIN_WORDS - wordCount}).
+              {tp.minWordsWarning.replace("{remaining}", String(MIN_WORDS - wordCount))}
             </p>
           )}
         </div>
@@ -255,10 +290,10 @@ export default function TextProcessor({
         {/* Output panel */}
         <div className="tool-panel flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">{outputLabel}</span>
+            <span className="text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">{tp.outputLabel}</span>
             {output && (
               <button onClick={handleCopy} className="btn-ghost text-xs py-1 px-2">
-                {copied ? <><Check size={11} className="text-emerald-500" /> ¡Copiado!</> : <><Copy size={11} /> Copiar</>}
+                {copied ? <><Check size={11} className="text-emerald-500" /> {tp.copied}</> : <><Copy size={11} /> {tp.copy}</>}
               </button>
             )}
           </div>
@@ -268,12 +303,12 @@ export default function TextProcessor({
             <div className="flex gap-3 p-3 rounded-xl bg-surface-100 dark:bg-surface-800">
               <div className="flex-1 text-center">
                 <div className="text-2xl font-black text-red-500">{aiScore.ia}%</div>
-                <div className="text-xs text-surface-500">Probabilidad IA</div>
+                <div className="text-xs text-surface-500">{tp.aiProbability}</div>
               </div>
               <div className="w-px bg-surface-200 dark:bg-surface-700" />
               <div className="flex-1 text-center">
                 <div className="text-2xl font-black text-emerald-500">{aiScore.humano}%</div>
-                <div className="text-xs text-surface-500">Probabilidad Humano</div>
+                <div className="text-xs text-surface-500">{tp.humanProbability}</div>
               </div>
               {aiScore.veredicto && (
                 <div className="w-full col-span-2 text-xs text-surface-500 dark:text-surface-400 pt-2 border-t border-surface-200 dark:border-surface-700 mt-2 text-center">
@@ -302,7 +337,7 @@ export default function TextProcessor({
           ) : !loading && !error && (
             <div className="flex-1 min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center text-surface-300 dark:text-surface-600 text-sm text-center gap-2">
               <span className="text-3xl opacity-50">{icon}</span>
-              El resultado aparecerá aquí
+              {tp.resultPlaceholder}
             </div>
           )}
         </div>
@@ -313,10 +348,10 @@ export default function TextProcessor({
         <div className="mt-4 flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200 dark:border-amber-800">
           <Crown size={16} className="text-amber-500 flex-shrink-0" />
           <p className="text-sm text-amber-800 dark:text-amber-300 flex-1">
-            <strong>Pro:</strong> sube un PDF directamente y la IA lo procesa al instante, sin copiar ni pegar.
+            <strong>Pro:</strong> {tp.proHintText}
           </p>
-          <Link href="/precios" className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap">
-            Ver planes →
+          <Link href={L("/precios")} className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap">
+            {tp.seePlansArrow}
           </Link>
         </div>
       )}
