@@ -1,5 +1,5 @@
 export type CategoryId = "escritura" | "pdf" | "empleo" | "documentos";
-export type PlanId = "free" | "categoria" | "pro" | "anual" | "empresa";
+export type PlanId = "free" | "semanal" | "categoria" | "pro" | "anual" | "empresa";
 
 export interface Tool {
   id: string; label: string; description: string; icon: string;
@@ -12,7 +12,7 @@ export interface Category {
 }
 
 export interface Plan {
-  id: PlanId; label: string; price: number | null; period: "mes" | "año" | null;
+  id: PlanId; label: string; price: number | null; period: "semana" | "mes" | "año" | null;
   priceId?: string; features: string[];
   limits: { dailyUses: number | "unlimited"; categories: CategoryId[] | "all"; ads: boolean; history: boolean; priority: boolean; pdfUpload: boolean };
   cta: string; highlighted: boolean; badge?: string; frozen?: boolean;
@@ -65,6 +65,22 @@ export const PLANS: Plan[] = [
     ],
     limits: { dailyUses: 5, categories: "all", ads: true, history: false, priority: false, pdfUpload: false },
     cta: "Empezar gratis",
+    highlighted: false,
+  },
+  {
+    id: "semanal",
+    label: "Pro Semanal",
+    price: 2.99, period: "semana",
+    priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_WEEKLY || "",
+    badge: "Prueba sin compromiso",
+    features: [
+      "Acceso ilimitado a TODO",
+      "Subir PDF en cualquier herramienta ✨",
+      "Sin anuncios en toda la plataforma",
+      "Cancela cuando quieras",
+    ],
+    limits: { dailyUses: "unlimited", categories: "all", ads: false, history: true, priority: false, pdfUpload: true },
+    cta: "Probar 7 días — 2,99€/semana",
     highlighted: false,
   },
   {

@@ -95,6 +95,8 @@ export type SessionUser = {
   isPro: boolean;
   planId: string | null; // slug del plan, p.ej. "pro" | "categoria" | "anual"
   hasPassword: boolean;
+  renewsAt: string | null;
+  canceledAt: string | null; // si tiene valor, la suscripción está programada para no renovarse
 };
 
 export async function getUserFromRequest(req: Request): Promise<SessionUser | null> {
@@ -127,5 +129,7 @@ export async function getUserFromRequest(req: Request): Promise<SessionUser | nu
     isPro: !!activeSub,
     planId: activeSub?.plan.slug ?? null,
     hasPassword: !!user.passwordHash,
+    renewsAt: activeSub?.renewsAt ? activeSub.renewsAt.toISOString() : null,
+    canceledAt: activeSub?.canceledAt ? activeSub.canceledAt.toISOString() : null,
   };
 }

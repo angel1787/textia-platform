@@ -11,5 +11,7 @@ export async function GET(req: NextRequest) {
     name: user.name,
     planId: user.planId,
     hasPassword: user.hasPassword,
+    renewsAt: user.renewsAt,
+    canceledAt: user.canceledAt,
   });
 }
