@@ -172,7 +172,52 @@
       "seoTitle2": "¿Cómo funciona?",
       "seoP2": "El humanizador analiza patrones típicos de la IA (estructuras demasiado formales, vocabulario repetitivo, frases largas y simétricas) y los reescribe aplicando variaciones naturales del idioma: longitudes de frase mixtas, vocabulario más espontáneo y conectores naturales.",
       "seoTitle3": "Límites del plan gratuito",
-      "seoP3Template": "El plan gratuito permite hasta 5 humanizaciones diarias, con textos de entre {min} y {max} palabras cada una. Para uso ilimitado, consulta nuestros planes Pro."
+      "seoP3Template": "El plan gratuito permite hasta 5 humanizaciones diarias, con textos de entre {min} y {max} palabras cada una. Para uso ilimitado, consulta nuestros planes Pro.",
+      "content": {
+        "heading": "Humanizador de texto IA en español",
+        "intro": "Nuestro humanizador transforma automáticamente cualquier texto generado por modelos como ChatGPT, Gemini o Claude en un texto que suena natural y humano. Analiza patrones típicos de la IA —estructuras demasiado formales, vocabulario repetitivo, frases largas y simétricas— y los reescribe aplicando variaciones propias del español hablado y escrito por personas.",
+        "howItWorks": [
+          "Pega el texto generado por IA que quieres humanizar.",
+          "Elige el tono que mejor encaje: natural, profesional, académico o casual.",
+          "El sistema reescribe el texto variando la longitud de las frases y el vocabulario, reduciendo los patrones típicos de la IA."
+        ],
+        "useCases": [
+          {
+            "title": "Trabajos y ensayos académicos",
+            "description": "Reduce los patrones detectables por herramientas antiplagio/anti-IA cuando usas un borrador de IA como punto de partida."
+          },
+          {
+            "title": "Contenido de blog y web",
+            "description": "Da un tono más cercano a artículos generados con IA antes de publicarlos."
+          },
+          {
+            "title": "Redes sociales",
+            "description": "Convierte respuestas de IA en publicaciones que suenan como escritas por una persona real."
+          },
+          {
+            "title": "Emails y mensajes",
+            "description": "Humaniza borradores generados con IA para que mantengan tu voz personal."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿El humanizador garantiza pasar cualquier detector de IA?",
+            "answer": "Reduce significativamente los patrones típicos de texto generado por IA, pero ningún humanizador puede garantizar al 100% superar todos los detectores existentes, ya que estos también evolucionan constantemente."
+          },
+          {
+            "question": "¿Cambia el significado de mi texto?",
+            "answer": "No. El objetivo es reescribir la forma, no el contenido: la información y las ideas originales se mantienen intactas."
+          },
+          {
+            "question": "¿Cuántas veces puedo usarlo gratis?",
+            "answer": "El plan gratuito permite 5 usos diarios con hasta 5.000 caracteres por texto. Para uso ilimitado están los planes Pro."
+          },
+          {
+            "question": "¿En qué se diferencia de un simple parafraseador?",
+            "answer": "El parafraseador se centra en reescribir manteniendo el significado; el humanizador está optimizado específicamente para eliminar los patrones de escritura característicos de los modelos de IA."
+          }
+        ]
+      }
     },
     "parafraseador": {
       "metaTitle": "Parafraseador Online Gratis — Reescribe Cualquier Texto",
@@ -187,6 +232,51 @@
         "simple": "Simple",
         "creativo": "Creativo",
         "corto": "Más breve"
+      },
+      "content": {
+        "heading": "Parafraseador de textos con IA",
+        "intro": "El parafraseador reescribe cualquier texto conservando su significado original pero cambiando la redacción, el vocabulario y la estructura de las frases. Es útil cuando necesitas decir lo mismo de otra forma: para evitar repeticiones, adaptar el tono a un contexto distinto o simplemente mejorar la fluidez de un texto.",
+        "howItWorks": [
+          "Escribe o pega el texto que quieres reescribir.",
+          "Elige el estilo de salida: formal, simple, creativo o más breve.",
+          "Recibe una versión reescrita manteniendo el mensaje original."
+        ],
+        "useCases": [
+          {
+            "title": "Evitar la autoplagio",
+            "description": "Reescribe ideas de trabajos anteriores para adaptarlas a un nuevo contexto sin repetir literalmente el texto."
+          },
+          {
+            "title": "Adaptar el tono",
+            "description": "Convierte un texto informal en formal (o viceversa) según a quién vaya dirigido."
+          },
+          {
+            "title": "Mejorar la claridad",
+            "description": "Simplifica frases largas o complejas para que sean más fáciles de entender."
+          },
+          {
+            "title": "Variar contenido para redes",
+            "description": "Genera varias versiones de un mismo mensaje para distintas publicaciones."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿El parafraseador es lo mismo que un traductor?",
+            "answer": "No, el parafraseador reescribe texto en el mismo idioma cambiando la redacción, no traduce entre idiomas distintos."
+          },
+          {
+            "question": "¿Puedo elegir cuánto cambia el texto?",
+            "answer": "Sí, mediante los cuatro modos disponibles: formal, simple, creativo (cambios más notables) y breve (versión resumida)."
+          },
+          {
+            "question": "¿Sirve para trabajos académicos?",
+            "answer": "Puede ayudarte a mejorar la redacción, pero recuerda siempre citar tus fuentes originales y revisar las normas de tu institución sobre el uso de herramientas de IA."
+          },
+          {
+            "question": "¿Hay límite de caracteres?",
+            "answer": "El plan gratuito permite 5 usos diarios. Para textos más largos o uso ilimitado, consulta los planes Pro."
+          }
+        ]
       }
     },
     "resumidor": {
@@ -200,6 +290,51 @@
       "lengthOptions": {
         "corto": "Breve (3-4 líneas)",
         "largo": "Detallado (párrafo)"
+      },
+      "content": {
+        "heading": "Resumidor de textos con inteligencia artificial",
+        "intro": "El resumidor de TextIA extrae las ideas principales de cualquier texto —artículos, apuntes, informes o documentos largos— y genera un resumen claro en segundos. Identifica los conceptos clave y descarta la información redundante, conservando el sentido original.",
+        "howItWorks": [
+          "Pega el texto que quieres resumir (hasta 10.000 caracteres).",
+          "Elige si prefieres un resumen breve de 3-4 líneas o uno más detallado en formato párrafo.",
+          "Obtén el resumen al instante, listo para copiar."
+        ],
+        "useCases": [
+          {
+            "title": "Estudiar para exámenes",
+            "description": "Convierte apuntes largos o capítulos de un libro en un resumen fácil de repasar."
+          },
+          {
+            "title": "Leer artículos más rápido",
+            "description": "Obtén la idea principal de una noticia o artículo largo antes de decidir si leerlo completo."
+          },
+          {
+            "title": "Resumir informes de trabajo",
+            "description": "Extrae los puntos clave de informes extensos para compartir con tu equipo."
+          },
+          {
+            "title": "Preparar presentaciones",
+            "description": "Sintetiza documentación extensa en los puntos que realmente necesitas exponer."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Qué tipo de textos puedo resumir?",
+            "answer": "Cualquier texto en español: artículos, informes, apuntes, transcripciones o documentos, siempre que no superen los 10.000 caracteres por uso."
+          },
+          {
+            "question": "¿El resumen es fiel al texto original?",
+            "answer": "Sí, el sistema conserva las ideas y datos principales del texto; no añade información que no esté en el original."
+          },
+          {
+            "question": "¿Puedo subir un PDF directamente?",
+            "answer": "En el plan gratuito debes pegar el texto. Los planes Pro permiten subir documentos PDF directamente."
+          },
+          {
+            "question": "¿Cuántos resúmenes puedo hacer gratis al día?",
+            "answer": "5 usos diarios gratuitos. Para uso ilimitado, consulta nuestros planes Pro."
+          }
+        ]
       }
     },
     "corrector": {
@@ -208,7 +343,52 @@
       "heroTitle": "Corrector de Texto",
       "heroDescription": "Corrige ortografía, gramática y estilo automáticamente",
       "placeholder": "Pega aquí el texto que quieres corregir…",
-      "buttonLabel": "Corregir texto"
+      "buttonLabel": "Corregir texto",
+      "content": {
+        "heading": "Corrector de texto con inteligencia artificial en español",
+        "intro": "El corrector de texto de TextIA analiza tu redacción y detecta errores de ortografía, concordancia gramatical, puntuación y estilo. A diferencia de un corrector ortográfico básico, entiende el contexto de la frase, por lo que también sugiere mejoras de claridad y fluidez sin cambiar el significado de lo que has escrito.",
+        "howItWorks": [
+          "Pega o escribe el texto que quieres revisar en el cuadro de la herramienta.",
+          "El sistema analiza ortografía, gramática, puntuación y coherencia del texto de forma automática.",
+          "Recibes el texto corregido, listo para copiar y usar donde lo necesites."
+        ],
+        "useCases": [
+          {
+            "title": "Trabajos académicos y TFG",
+            "description": "Revisa ensayos, trabajos de fin de grado y artículos antes de entregarlos, eliminando erratas y errores de concordancia."
+          },
+          {
+            "title": "Emails y comunicación profesional",
+            "description": "Asegúrate de que tus correos y documentos de trabajo transmiten una imagen cuidada y sin faltas."
+          },
+          {
+            "title": "Contenido para redes sociales y blogs",
+            "description": "Corrige publicaciones y artículos antes de publicarlos para mantener un tono profesional y coherente."
+          },
+          {
+            "title": "Textos en español para no nativos",
+            "description": "Útil para quienes escriben en español como segunda lengua y quieren asegurarse de que la gramática es correcta."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿El corrector de texto de TextIA es gratuito?",
+            "answer": "Sí, puedes corregir texto de forma gratuita con un límite diario de usos. Si necesitas uso ilimitado, TextIA Pro elimina ese límite."
+          },
+          {
+            "question": "¿Qué tipo de errores detecta?",
+            "answer": "Detecta errores ortográficos, de concordancia de género y número, puntuación, tildes y también sugiere mejoras de estilo y claridad cuando una frase resulta confusa o repetitiva."
+          },
+          {
+            "question": "¿Mis textos se guardan o se comparten?",
+            "answer": "No. El texto se procesa únicamente para generar la corrección y no se utiliza con otros fines. Puedes consultar más detalles en nuestra política de privacidad."
+          },
+          {
+            "question": "¿Funciona con textos largos?",
+            "answer": "Sí, aunque para textos muy extensos recomendamos dividirlos en secciones para obtener correcciones más precisas."
+          }
+        ]
+      }
     },
     "detector": {
       "metaTitle": "Detector de IA Gratis — Detecta si un Texto lo Escribió una IA",
@@ -217,7 +397,52 @@
       "heroDescription": "Analiza si un texto fue generado por inteligencia artificial",
       "placeholder": "Pega aquí el texto que quieres analizar para detectar si es de IA…",
       "buttonLabel": "Analizar texto",
-      "outputLabel": "Análisis"
+      "outputLabel": "Análisis",
+      "content": {
+        "heading": "Detector de texto generado por IA",
+        "intro": "El detector de IA de TextIA analiza un texto y estima la probabilidad de que haya sido escrito por un modelo de inteligencia artificial como ChatGPT o Gemini. Se fija en patrones lingüísticos característicos: uniformidad en la longitud de las frases, vocabulario predecible y estructuras repetitivas propias de los modelos de lenguaje.",
+        "howItWorks": [
+          "Pega el texto que quieres analizar.",
+          "El sistema evalúa los patrones lingüísticos del texto.",
+          "Recibes una puntuación orientativa sobre la probabilidad de que sea contenido generado por IA."
+        ],
+        "useCases": [
+          {
+            "title": "Profesores y educadores",
+            "description": "Obtén una primera señal orientativa sobre trabajos entregados por el alumnado."
+          },
+          {
+            "title": "Editores de contenido",
+            "description": "Revisa si un texto entregado por un colaborador fue redactado con ayuda de IA sin editar."
+          },
+          {
+            "title": "Verificar tu propio texto",
+            "description": "Comprueba si un texto que has humanizado sigue mostrando patrones detectables."
+          },
+          {
+            "title": "Moderación de contenido",
+            "description": "Filtra contribuciones sospechosas en foros, blogs colaborativos o revisiones de pares."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Es 100% fiable el detector?",
+            "answer": "No. Ningún detector de IA, de ningún proveedor, garantiza una precisión del 100%. El resultado es una estimación orientativa, no una prueba definitiva, y debe usarse como un indicio más, no como única evidencia."
+          },
+          {
+            "question": "¿Puede dar falsos positivos con texto humano?",
+            "answer": "Sí, es posible, especialmente con textos muy estructurados o formales escritos por personas. Por eso recomendamos no tomar el resultado como definitivo."
+          },
+          {
+            "question": "¿Detecta también texto en inglés?",
+            "answer": "La herramienta está optimizada para español, aunque puede analizar otros idiomas con menor precisión."
+          },
+          {
+            "question": "¿Cuántos análisis puedo hacer gratis?",
+            "answer": "5 análisis diarios gratuitos. Los planes Pro ofrecen uso ilimitado."
+          }
+        ]
+      }
     },
     "comprimir-pdf": {
       "metaTitle": "Comprimir PDF Gratis — Reduce el Tamaño de tu PDF",
@@ -225,7 +450,52 @@
       "heroTitle": "Comprimir PDF",
       "heroDescription": "Reduce el tamaño de tu PDF sin perder calidad",
       "acceptLabel": "PDF · máx. 50 MB",
-      "buttonLabel": "Comprimir PDF"
+      "buttonLabel": "Comprimir PDF",
+      "content": {
+        "heading": "Comprimir PDF sin perder calidad",
+        "intro": "Reduce el peso de tus archivos PDF optimizando las imágenes y la estructura interna del documento, manteniendo la legibilidad del texto y una calidad visual adecuada. Muy útil cuando necesitas cumplir un límite de tamaño para enviar por email o subir a una plataforma.",
+        "howItWorks": [
+          "Sube el PDF que quieres comprimir (hasta 50 MB).",
+          "El sistema optimiza imágenes y estructura interna del documento.",
+          "Descarga el PDF comprimido, listo para compartir."
+        ],
+        "useCases": [
+          {
+            "title": "Enviar por email",
+            "description": "Reduce el tamaño de un PDF para no superar los límites de adjuntos de tu proveedor de correo."
+          },
+          {
+            "title": "Subir a portales que limitan el tamaño",
+            "description": "Cumple los límites de peso al subir documentación a plataformas de trámites o solicitudes."
+          },
+          {
+            "title": "Archivar documentos escaneados",
+            "description": "Reduce el peso de escaneos con muchas imágenes para ahorrar espacio de almacenamiento."
+          },
+          {
+            "title": "Compartir presentaciones",
+            "description": "Comprime PDFs pesados generados a partir de presentaciones con muchas imágenes."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Se pierde calidad visible al comprimir?",
+            "answer": "El sistema busca el mejor equilibrio entre tamaño y calidad; en documentos con muchas imágenes de alta resolución puede notarse una ligera reducción de nitidez en las imágenes, no en el texto."
+          },
+          {
+            "question": "¿Cuánto se reduce el tamaño del archivo?",
+            "answer": "Depende del contenido: los PDFs con muchas imágenes suelen comprimirse más que los PDFs de solo texto."
+          },
+          {
+            "question": "¿Qué tamaño máximo admite?",
+            "answer": "Hasta 50 MB por archivo en el plan gratuito."
+          },
+          {
+            "question": "¿Es gratis?",
+            "answer": "Sí, con un límite de 5 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "dividir-pdf": {
       "metaTitle": "Dividir PDF Gratis — Separa Páginas de tu PDF Online",
@@ -233,7 +503,52 @@
       "heroTitle": "Dividir PDF",
       "heroDescription": "Separa un PDF en páginas individuales o rangos específicos",
       "acceptLabel": "PDF · máx. 30 MB",
-      "buttonLabel": "Dividir PDF"
+      "buttonLabel": "Dividir PDF",
+      "content": {
+        "heading": "Dividir un PDF en páginas o rangos",
+        "intro": "Separa un documento PDF en páginas individuales o en los rangos de páginas que necesites, sin perder calidad. Ideal cuando solo necesitas compartir una parte concreta de un documento largo.",
+        "howItWorks": [
+          "Sube el PDF que quieres dividir (hasta 30 MB).",
+          "Indica las páginas o el rango que quieres extraer.",
+          "Descarga el nuevo PDF con solo esas páginas."
+        ],
+        "useCases": [
+          {
+            "title": "Extraer una sección de un informe",
+            "description": "Comparte solo el capítulo o anexo que le interesa a otra persona, sin enviar el documento completo."
+          },
+          {
+            "title": "Separar un PDF escaneado por documentos",
+            "description": "Divide un escaneo múltiple en documentos individuales."
+          },
+          {
+            "title": "Reducir el tamaño para enviar por email",
+            "description": "Extrae solo las páginas necesarias cuando el archivo completo es demasiado pesado."
+          },
+          {
+            "title": "Organizar archivos administrativos",
+            "description": "Separa facturas o contratos que fueron escaneados juntos en un único PDF."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Puedo elegir páginas no consecutivas?",
+            "answer": "Sí, puedes especificar tanto rangos continuos (por ejemplo, páginas 2 a 5) como páginas sueltas."
+          },
+          {
+            "question": "¿El PDF original se modifica?",
+            "answer": "No, se genera un nuevo archivo; el PDF que subes no se ve alterado."
+          },
+          {
+            "question": "¿Qué tamaño máximo admite?",
+            "answer": "Hasta 30 MB por archivo en el plan gratuito."
+          },
+          {
+            "question": "¿Cuántas veces puedo usarlo al día?",
+            "answer": "5 usos diarios gratis; los planes Pro eliminan ese límite."
+          }
+        ]
+      }
     },
     "jpg-a-pdf": {
       "metaTitle": "JPG a PDF Gratis — Convierte Imágenes a PDF",
@@ -241,7 +556,52 @@
       "heroTitle": "JPG a PDF",
       "heroDescription": "Convierte imágenes JPG o PNG a un documento PDF",
       "acceptLabel": "JPG, PNG · puedes seleccionar varias",
-      "buttonLabel": "Convertir a PDF"
+      "buttonLabel": "Convertir a PDF",
+      "content": {
+        "heading": "Convertir imágenes JPG o PNG a PDF",
+        "intro": "Convierte una o varias imágenes (JPG, PNG o WebP) en un único documento PDF, en el orden que elijas. Útil para digitalizar documentos fotografiados con el móvil o para agrupar varias imágenes en un archivo fácil de compartir.",
+        "howItWorks": [
+          "Selecciona una o varias imágenes JPG, PNG o WebP.",
+          "El sistema las combina en un documento PDF respetando el orden.",
+          "Descarga el PDF final con todas las imágenes incluidas."
+        ],
+        "useCases": [
+          {
+            "title": "Digitalizar documentos fotografiados",
+            "description": "Convierte fotos de un DNI, contrato o factura tomadas con el móvil en un PDF listo para enviar."
+          },
+          {
+            "title": "Crear un dossier visual",
+            "description": "Agrupa varias imágenes de un proyecto o portfolio en un único PDF."
+          },
+          {
+            "title": "Enviar comprobantes",
+            "description": "Convierte capturas de pantalla de pagos o reservas a formato PDF."
+          },
+          {
+            "title": "Preparar entregas académicas",
+            "description": "Combina fotos de ejercicios resueltos a mano en un solo PDF para entregar."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Puedo combinar varias imágenes en un solo PDF?",
+            "answer": "Sí, puedes seleccionar varias imágenes a la vez y se combinarán en un único documento, una imagen por página."
+          },
+          {
+            "question": "¿Qué formatos de imagen admite?",
+            "answer": "JPG, JPEG, PNG y WebP."
+          },
+          {
+            "question": "¿Se ajusta automáticamente el tamaño de página?",
+            "answer": "Sí, cada imagen se adapta al formato de página del PDF manteniendo su proporción original."
+          },
+          {
+            "question": "¿Cuántas conversiones puedo hacer gratis?",
+            "answer": "5 al día en el plan gratuito."
+          }
+        ]
+      }
     },
     "pdf-a-word": {
       "metaTitle": "PDF a Word Gratis — Convierte PDF a Word Online",
@@ -249,7 +609,52 @@
       "heroTitle": "PDF a Word",
       "heroDescription": "Convierte tu PDF a un documento Word editable",
       "acceptLabel": "PDF · máx. 20 MB",
-      "buttonLabel": "Convertir a Word"
+      "buttonLabel": "Convertir a Word",
+      "content": {
+        "heading": "Convertir PDF a Word online",
+        "intro": "Este conversor transforma archivos PDF en documentos Word (.docx) totalmente editables, conservando en la medida de lo posible el formato original: párrafos, listas y estructura del texto. Útil cuando necesitas modificar un PDF que no puedes editar directamente.",
+        "howItWorks": [
+          "Sube tu archivo PDF (hasta 20 MB).",
+          "El sistema extrae el texto y la estructura del documento.",
+          "Descarga el resultado como archivo .docx editable en Word, Google Docs o LibreOffice."
+        ],
+        "useCases": [
+          {
+            "title": "Editar contratos o formularios",
+            "description": "Convierte un PDF recibido para poder modificar su contenido en Word."
+          },
+          {
+            "title": "Reutilizar contenido de informes",
+            "description": "Extrae texto de informes en PDF para reutilizarlo en nuevos documentos."
+          },
+          {
+            "title": "Corregir documentos escaneados",
+            "description": "Convierte PDFs con texto seleccionable a un formato editable para corregir errores."
+          },
+          {
+            "title": "Adaptar plantillas",
+            "description": "Convierte una plantilla en PDF a Word para personalizarla con tus propios datos."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Se mantiene el formato original?",
+            "answer": "El sistema intenta conservar párrafos, listas y estructura general, aunque PDFs muy complejos (con muchas columnas o elementos gráficos) pueden requerir ajustes manuales tras la conversión."
+          },
+          {
+            "question": "¿Funciona con PDFs escaneados (imágenes)?",
+            "answer": "Funciona mejor con PDFs que contienen texto seleccionable. Los PDFs escaneados como imagen pueden dar resultados limitados."
+          },
+          {
+            "question": "¿Es seguro subir mis documentos?",
+            "answer": "Los archivos se procesan únicamente para realizar la conversión solicitada. Consulta nuestra política de privacidad para más detalles."
+          },
+          {
+            "question": "¿Cuál es el tamaño máximo permitido?",
+            "answer": "20 MB por archivo en el plan gratuito."
+          }
+        ]
+      }
     },
     "rotar-pdf": {
       "metaTitle": "Rotar PDF Gratis — Gira las Páginas de tu PDF Online",
@@ -257,7 +662,52 @@
       "heroTitle": "Rotar PDF",
       "heroDescription": "Gira las páginas de tu PDF 90°, 180° o 270°",
       "acceptLabel": "PDF · máx. 30 MB",
-      "buttonLabel": "Rotar PDF"
+      "buttonLabel": "Rotar PDF",
+      "content": {
+        "heading": "Rotar páginas de un PDF online",
+        "intro": "Corrige la orientación de un PDF girando sus páginas 90°, 180° o 270°. Muy común en documentos escaneados que quedaron guardados en horizontal cuando deberían verse en vertical, o al revés.",
+        "howItWorks": [
+          "Sube el PDF cuyas páginas quieres rotar (hasta 30 MB).",
+          "Elige el ángulo de rotación: 90°, 180° o 270°.",
+          "Descarga el PDF con la orientación corregida."
+        ],
+        "useCases": [
+          {
+            "title": "Corregir escaneos mal orientados",
+            "description": "Arregla documentos escaneados que quedaron girados por error del escáner o del móvil."
+          },
+          {
+            "title": "Unificar orientación en un documento",
+            "description": "Asegúrate de que todas las páginas de un PDF mixto se lean en la misma dirección."
+          },
+          {
+            "title": "Preparar documentos para imprimir",
+            "description": "Ajusta la orientación antes de enviar un documento a imprenta."
+          },
+          {
+            "title": "Corregir fotos de documentos",
+            "description": "Gira páginas generadas a partir de fotos tomadas en la orientación incorrecta."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Puedo rotar solo algunas páginas?",
+            "answer": "La rotación se aplica al documento según la configuración elegida; para necesidades más específicas de páginas individuales, contacta con soporte."
+          },
+          {
+            "question": "¿Se pierde calidad al rotar el PDF?",
+            "answer": "No, la rotación no afecta a la calidad del contenido del documento."
+          },
+          {
+            "question": "¿Qué ángulos de rotación admite?",
+            "answer": "90°, 180° y 270°, en el sentido de las agujas del reloj."
+          },
+          {
+            "question": "¿Es gratis rotar un PDF?",
+            "answer": "Sí, con un límite de 5 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "unir-pdf": {
       "metaTitle": "Unir PDF Gratis — Combina Varios PDF en Uno",
@@ -265,7 +715,52 @@
       "heroTitle": "Unir PDF",
       "heroDescription": "Combina varios archivos PDF en uno solo",
       "acceptLabel": "PDF · selecciona varios",
-      "buttonLabel": "Unir PDFs"
+      "buttonLabel": "Unir PDFs",
+      "content": {
+        "heading": "Unir varios PDF en un solo archivo",
+        "intro": "Combina dos o más archivos PDF en un único documento, respetando el orden en el que los subas. Útil cuando tienes varios documentos relacionados (facturas, escaneos, capítulos) y necesitas enviarlos o archivarlos como un solo archivo.",
+        "howItWorks": [
+          "Selecciona los archivos PDF que quieres combinar (puedes elegir varios a la vez).",
+          "El sistema los une respetando el orden de selección.",
+          "Descarga el PDF final combinado."
+        ],
+        "useCases": [
+          {
+            "title": "Combinar documentación para trámites",
+            "description": "Une DNI, justificantes y formularios escaneados en un solo PDF para enviar en una solicitud."
+          },
+          {
+            "title": "Unir capítulos de un documento",
+            "description": "Combina varios PDFs de un mismo informe o libro en un único archivo."
+          },
+          {
+            "title": "Preparar dossiers",
+            "description": "Junta propuestas, presupuestos y anexos en un solo documento para enviar a un cliente."
+          },
+          {
+            "title": "Archivar facturas",
+            "description": "Combina varias facturas mensuales en un único PDF para su archivo."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿En qué orden se unen los archivos?",
+            "answer": "En el orden en que los selecciones o subas; puedes reorganizarlos antes de confirmar la unión."
+          },
+          {
+            "question": "¿Cuántos PDFs puedo unir a la vez?",
+            "answer": "Puedes seleccionar varios archivos en una misma operación, dentro del límite de tamaño total permitido en tu plan."
+          },
+          {
+            "question": "¿Se pierde calidad al unir los PDFs?",
+            "answer": "No, el contenido de cada PDF se conserva tal cual sin recomprimir ni perder calidad."
+          },
+          {
+            "question": "¿Es gratis unir PDFs?",
+            "answer": "Sí, con un límite de 5 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "word-a-pdf": {
       "metaTitle": "Word a PDF Gratis — Convierte Word a PDF Online",
@@ -273,7 +768,52 @@
       "heroTitle": "Word a PDF",
       "heroDescription": "Convierte documentos Word (.docx) a PDF manteniendo el formato",
       "acceptLabel": ".docx, .doc · máx. 20 MB",
-      "buttonLabel": "Convertir a PDF"
+      "buttonLabel": "Convertir a PDF",
+      "content": {
+        "heading": "Convertir Word a PDF online",
+        "intro": "Convierte documentos de Word (.doc o .docx) a formato PDF conservando el diseño, las fuentes y el formato original. El PDF resultante es ideal para compartir documentos que no deben poder editarse, o para asegurarte de que se vean igual en cualquier dispositivo.",
+        "howItWorks": [
+          "Sube tu documento Word (.docx o .doc, hasta 20 MB).",
+          "El sistema genera el PDF conservando el diseño original.",
+          "Descarga el PDF listo para enviar o imprimir."
+        ],
+        "useCases": [
+          {
+            "title": "Enviar CV o cartas de presentación",
+            "description": "Convierte tu currículum de Word a PDF para que se vea igual en cualquier ordenador."
+          },
+          {
+            "title": "Entregar trabajos académicos",
+            "description": "Muchas plataformas exigen entregar documentos en PDF en lugar de Word."
+          },
+          {
+            "title": "Compartir contratos",
+            "description": "Convierte propuestas o contratos a PDF para evitar que se modifiquen accidentalmente."
+          },
+          {
+            "title": "Archivar documentos",
+            "description": "El PDF es un formato más estable a largo plazo para guardar documentos importantes."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Se conservan las imágenes y tablas del Word?",
+            "answer": "Sí, el conversor mantiene imágenes, tablas y formato de texto del documento original."
+          },
+          {
+            "question": "¿Funciona con documentos .doc antiguos?",
+            "answer": "Sí, admite tanto el formato moderno .docx como el formato clásico .doc."
+          },
+          {
+            "question": "¿Hay marca de agua en el PDF resultante?",
+            "answer": "No, el PDF generado no incluye ninguna marca de agua."
+          },
+          {
+            "question": "¿Cuántas conversiones puedo hacer gratis?",
+            "answer": "5 conversiones diarias en el plan gratuito. Los planes Pro ofrecen uso ilimitado."
+          }
+        ]
+      }
     },
     "analizar-contrato": {
       "metaTitle": "Analizar Contrato con IA Gratis — Entiende Cualquier Contrato",
@@ -282,7 +822,52 @@
       "heroDescription": "Entiende cualquier contrato en lenguaje sencillo, sin tecnicismos",
       "placeholder": "Pega aquí el texto del contrato que quieres analizar…",
       "buttonLabel": "Analizar contrato",
-      "outputLabel": "Análisis"
+      "outputLabel": "Análisis",
+      "content": {
+        "heading": "Analiza cualquier contrato con IA",
+        "intro": "Pega el texto de un contrato y recibe un resumen claro de sus puntos clave: qué obligaciones asumes, qué derechos tienes y qué cláusulas merecen atención especial. Está pensado para ayudarte a entender documentos legales redactados en lenguaje técnico, no para sustituir el consejo de un abogado.",
+        "howItWorks": [
+          "Pega el texto del contrato (hasta 8.000 caracteres).",
+          "Selecciona el tipo de contrato para un análisis más preciso.",
+          "Recibe un resumen en lenguaje claro con los puntos más relevantes."
+        ],
+        "useCases": [
+          {
+            "title": "Antes de firmar un alquiler",
+            "description": "Entiende las condiciones de fianza, duración y penalizaciones antes de firmar."
+          },
+          {
+            "title": "Revisar un contrato laboral",
+            "description": "Comprende cláusulas sobre periodo de prueba, jornada o no competencia."
+          },
+          {
+            "title": "Contratos con freelancers o proveedores",
+            "description": "Revisa condiciones de pago, plazos y responsabilidades antes de aceptar."
+          },
+          {
+            "title": "Compraventa de bienes",
+            "description": "Identifica garantías, plazos de entrega y condiciones de devolución."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Esto sustituye a un abogado?",
+            "answer": "No. Es una herramienta de apoyo para entender el lenguaje del contrato; para decisiones legales importantes, consulta siempre con un profesional del derecho."
+          },
+          {
+            "question": "¿Es seguro pegar un contrato con mis datos?",
+            "answer": "El texto se procesa únicamente para generar el análisis solicitado. Consulta nuestra política de privacidad para más información."
+          },
+          {
+            "question": "¿Detecta cláusulas abusivas?",
+            "answer": "Señala cláusulas que suelen requerir atención, pero la valoración legal definitiva de si una cláusula es abusiva corresponde a un profesional o a los tribunales."
+          },
+          {
+            "question": "¿Cuántos análisis puedo hacer gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "analizar-hipoteca": {
       "metaTitle": "Analizar Hipoteca con IA Gratis — Entiende tu Préstamo Hipotecario",
@@ -291,7 +876,52 @@
       "heroDescription": "Entiende tu préstamo hipotecario sin tecnicismos",
       "placeholder": "Pega aquí el texto de las condiciones de tu hipoteca…",
       "buttonLabel": "Analizar hipoteca",
-      "outputLabel": "Análisis"
+      "outputLabel": "Análisis",
+      "content": {
+        "heading": "Entiende tu hipoteca con inteligencia artificial",
+        "intro": "Las escrituras hipotecarias suelen incluir términos técnicos como TAE, TIN, cláusula suelo o comisión de apertura, que no siempre resultan fáciles de entender. Esta herramienta explica en lenguaje claro qué significan las condiciones de tu hipoteca y qué aspectos conviene revisar con atención.",
+        "howItWorks": [
+          "Pega el texto de tu hipoteca completa o de la sección que te interese.",
+          "Elige si quieres analizar el documento completo o una cláusula concreta.",
+          "Recibe una explicación clara de las condiciones y posibles puntos de atención."
+        ],
+        "useCases": [
+          {
+            "title": "Antes de firmar la hipoteca",
+            "description": "Comprende las condiciones finales antes de la firma en notaría."
+          },
+          {
+            "title": "Comparar ofertas de distintos bancos",
+            "description": "Entiende mejor las diferencias entre condiciones de varias entidades."
+          },
+          {
+            "title": "Revisar una hipoteca ya firmada",
+            "description": "Aclara dudas sobre condiciones que no entendiste bien en su momento."
+          },
+          {
+            "title": "Detectar cláusulas para consultar con un experto",
+            "description": "Identifica qué puntos merece la pena llevar a un abogado especializado en derecho hipotecario."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Sustituye la revisión de un notario o abogado?",
+            "answer": "No. La revisión notarial y, si lo consideras necesario, el asesoramiento de un abogado especializado siguen siendo imprescindibles antes de firmar una hipoteca."
+          },
+          {
+            "question": "¿Explica el TAE y el TIN?",
+            "answer": "Sí, la herramienta explica en lenguaje sencillo los términos financieros más habituales que aparecen en una escritura hipotecaria."
+          },
+          {
+            "question": "¿Detecta cláusulas suelo u otras cláusulas polémicas?",
+            "answer": "Señala cláusulas de este tipo si aparecen en el texto analizado, pero su validez legal debe confirmarla siempre un profesional."
+          },
+          {
+            "question": "¿Cuántos análisis puedo hacer gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "analizar-clausula": {
       "metaTitle": "Analizar Cláusula Legal con IA Gratis",
@@ -300,7 +930,52 @@
       "heroDescription": "Analiza una cláusula concreta de un contrato o documento",
       "placeholder": "Pega aquí la cláusula que quieres analizar…",
       "buttonLabel": "Analizar cláusula",
-      "outputLabel": "Análisis"
+      "outputLabel": "Análisis",
+      "content": {
+        "heading": "Analiza una cláusula contractual concreta",
+        "intro": "A diferencia de un análisis de contrato completo, esta herramienta se centra en una única cláusula: te explica qué significa exactamente, qué obligación o derecho genera, y qué aspectos conviene tener en cuenta antes de aceptarla.",
+        "howItWorks": [
+          "Pega el texto de la cláusula que te preocupa o no entiendes.",
+          "Selecciona el tipo de cláusula para un análisis más preciso.",
+          "Recibe una explicación clara de sus implicaciones."
+        ],
+        "useCases": [
+          {
+            "title": "Cláusulas de no competencia",
+            "description": "Entiende durante cuánto tiempo y en qué condiciones limitan tu actividad tras dejar un empleo."
+          },
+          {
+            "title": "Cláusulas de confidencialidad",
+            "description": "Comprende qué información estás obligado a no compartir y durante cuánto tiempo."
+          },
+          {
+            "title": "Penalizaciones por incumplimiento",
+            "description": "Descubre qué consecuencias económicas puede tener no cumplir un plazo o condición."
+          },
+          {
+            "title": "Cláusulas laborales específicas",
+            "description": "Analiza condiciones sobre horario, movilidad geográfica o exclusividad."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿En qué se diferencia del analizador de contratos completo?",
+            "answer": "Esta herramienta está pensada para revisar una sola cláusula en detalle, mientras que el analizador de contratos revisa el documento completo."
+          },
+          {
+            "question": "¿Me dice si la cláusula es legal?",
+            "answer": "Ofrece una explicación de su significado e implicaciones habituales, pero la validez legal definitiva de una cláusula debe valorarla un profesional del derecho."
+          },
+          {
+            "question": "¿Puedo analizar varias cláusulas seguidas?",
+            "answer": "Sí, puedes repetir el análisis con cada cláusula que quieras revisar, dentro del límite diario de tu plan."
+          },
+          {
+            "question": "¿Cuántos análisis puedo hacer gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "simplificar-legal": {
       "metaTitle": "Simplificador de Textos Legales Gratis — Traduce el Lenguaje Jurídico",
@@ -309,7 +984,52 @@
       "heroDescription": "Traduce cualquier texto legal a lenguaje sencillo y comprensible",
       "placeholder": "Pega aquí el texto legal que quieres simplificar…",
       "buttonLabel": "Simplificar texto",
-      "outputLabel": "Versión simplificada"
+      "outputLabel": "Versión simplificada",
+      "content": {
+        "heading": "Simplifica textos legales a lenguaje claro",
+        "intro": "Traduce el lenguaje jurídico complejo de cualquier documento legal a un español sencillo y comprensible, sin perder el significado ni los matices importantes. Útil para pólizas de seguro, condiciones generales, contratos y cualquier texto redactado en jerga legal difícil de entender.",
+        "howItWorks": [
+          "Pega el texto legal que quieres entender.",
+          "Selecciona el tipo de documento para ajustar el análisis.",
+          "Recibe una explicación en lenguaje sencillo de lo que dice el texto."
+        ],
+        "useCases": [
+          {
+            "title": "Pólizas de seguro",
+            "description": "Entiende qué cubre realmente tu seguro y qué exclusiones tiene."
+          },
+          {
+            "title": "Condiciones generales de servicios",
+            "description": "Comprende a qué te comprometes al aceptar los términos de una app o servicio."
+          },
+          {
+            "title": "Documentos administrativos",
+            "description": "Descifra el lenguaje burocrático de notificaciones o resoluciones oficiales."
+          },
+          {
+            "title": "Estudiantes de derecho",
+            "description": "Como apoyo para entender más rápido textos legales complejos durante el estudio."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Reemplaza el asesoramiento legal profesional?",
+            "answer": "No, es una herramienta de comprensión de textos, no un sustituto del consejo de un abogado para decisiones importantes."
+          },
+          {
+            "question": "¿Qué tipos de documentos puedo simplificar?",
+            "answer": "Contratos, pólizas, condiciones generales, cláusulas específicas o cualquier texto legal en español."
+          },
+          {
+            "question": "¿Se mantiene el significado original?",
+            "answer": "Sí, el objetivo es explicar el mismo contenido con palabras más sencillas, sin cambiar lo que el documento realmente dice."
+          },
+          {
+            "question": "¿Cuántos usos tengo gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "perfil-linkedin": {
       "metaTitle": "Optimizador de LinkedIn — Mejora tu Perfil con IA",
@@ -326,6 +1046,51 @@
         "marketing": "Marketing",
         "ventas": "Ventas / Comercial",
         "directivo": "Directivo / Management"
+      },
+      "content": {
+        "heading": "Optimiza tu perfil de LinkedIn con IA",
+        "intro": "Un perfil de LinkedIn bien redactado marca la diferencia frente a los reclutadores. Esta herramienta analiza el texto de tu titular, resumen y experiencia, y te propone una versión optimizada: más clara, con mejores palabras clave para tu sector y un tono que transmite seguridad profesional.",
+        "howItWorks": [
+          "Pega el texto actual de tu perfil (titular, resumen o experiencias).",
+          "Elige el enfoque que mejor encaje con tu sector: tecnología, marketing, ventas o dirección.",
+          "Recibe una versión optimizada lista para copiar en tu perfil de LinkedIn."
+        ],
+        "useCases": [
+          {
+            "title": "Buscar nuevo empleo",
+            "description": "Mejora tu titular y resumen para aparecer en más búsquedas de reclutadores."
+          },
+          {
+            "title": "Cambio de sector",
+            "description": "Reformula tu experiencia destacando las habilidades relevantes para el nuevo sector al que quieres orientarte."
+          },
+          {
+            "title": "Freelance y autónomos",
+            "description": "Redacta un perfil que comunique claramente los servicios que ofreces."
+          },
+          {
+            "title": "Networking profesional",
+            "description": "Un perfil claro y bien escrito genera más confianza al conectar con nuevos contactos."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Puedo optimizar solo el titular?",
+            "answer": "Sí, puedes pegar únicamente el titular o cualquier sección concreta de tu perfil."
+          },
+          {
+            "question": "¿La IA inventa experiencia que no tengo?",
+            "answer": "No, la herramienta reformula la información que tú proporcionas; no debes usarla para añadir datos falsos a tu perfil."
+          },
+          {
+            "question": "¿Sirve para perfiles en otros idiomas?",
+            "answer": "Está optimizada para perfiles en español."
+          },
+          {
+            "question": "¿Cuántos usos tengo gratis?",
+            "answer": "3 usos diarios en el plan gratuito para herramientas de empleo."
+          }
+        ]
       }
     },
     "generador-cv": {
@@ -373,7 +1138,52 @@
       "copied": "¡Copiado!",
       "copy": "Copiar",
       "emptyState": "Rellena el formulario y pulsa",
-      "emptyStateButton": "\"Generar CV con IA\""
+      "emptyStateButton": "\"Generar CV con IA\"",
+      "content": {
+        "heading": "Generador de currículum con inteligencia artificial",
+        "intro": "Completa un formulario sencillo con tus datos, experiencia y formación, y la IA redacta un currículum profesional y bien estructurado, listo para copiar y adaptar a cualquier plantilla. Ideal si necesitas actualizar tu CV rápido o si no sabes cómo redactar tu experiencia de forma atractiva.",
+        "howItWorks": [
+          "Rellena tus datos personales, perfil profesional, experiencia y formación.",
+          "Pulsa \\\"Generar CV con IA\\\".",
+          "Copia el resultado y pégalo en tu plantilla de CV favorita, o úsalo tal cual."
+        ],
+        "useCases": [
+          {
+            "title": "Primer empleo",
+            "description": "Estructura tu experiencia académica y prácticas de forma profesional aunque tengas poca experiencia laboral."
+          },
+          {
+            "title": "Actualizar un CV desactualizado",
+            "description": "Reescribe tu experiencia reciente sin partir de cero."
+          },
+          {
+            "title": "Adaptar el CV a una oferta concreta",
+            "description": "Genera versiones distintas de tu CV destacando lo más relevante para cada puesto."
+          },
+          {
+            "title": "Mejorar la redacción",
+            "description": "Convierte notas sueltas sobre tus tareas en descripciones claras y orientadas a resultados."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿Qué datos son obligatorios?",
+            "answer": "Nombre completo y email son obligatorios; el resto de campos son opcionales pero cuantos más completes, mejor será el resultado."
+          },
+          {
+            "question": "¿Puedo editar el CV generado?",
+            "answer": "Sí, el resultado se muestra en un cuadro de texto editable y puedes copiarlo para ajustarlo donde quieras."
+          },
+          {
+            "question": "¿Incluye diseño visual?",
+            "answer": "El generador redacta el contenido del CV; para darle formato visual puedes pegarlo en nuestras plantillas o en tu editor de texto favorito."
+          },
+          {
+            "question": "¿Cuántos CVs puedo generar gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     },
     "carta-presentacion": {
       "metaTitle": "Carta de Presentación con IA Gratis — Genera tu Carta Profesional",
@@ -403,7 +1213,52 @@
       "copied": "¡Copiado!",
       "copy": "Copiar",
       "emptyState": "Rellena el formulario y pulsa",
-      "emptyStateButton": "\"Generar carta con IA\""
+      "emptyStateButton": "\"Generar carta con IA\"",
+      "content": {
+        "heading": "Carta de presentación generada con IA",
+        "intro": "Redacta una carta de presentación personalizada a partir de los datos del puesto al que aplicas, tu experiencia y tus motivaciones. El resultado es una carta profesional, sin frases genéricas, adaptada a la empresa y al puesto concreto que indiques.",
+        "howItWorks": [
+          "Indica el puesto, la empresa y tu experiencia relevante.",
+          "Explica brevemente por qué te interesa esa empresa en concreto.",
+          "Genera la carta y cópiala para adjuntarla a tu candidatura."
+        ],
+        "useCases": [
+          {
+            "title": "Candidaturas espontáneas",
+            "description": "Redacta una carta convincente incluso cuando no respondes a una oferta publicada."
+          },
+          {
+            "title": "Cambio de sector",
+            "description": "Explica de forma clara por qué tu experiencia previa aporta valor en un sector nuevo."
+          },
+          {
+            "title": "Ofertas muy competidas",
+            "description": "Destaca lo que te diferencia frente a otros candidatos para un mismo puesto."
+          },
+          {
+            "title": "Ahorrar tiempo en candidaturas múltiples",
+            "description": "Genera cartas personalizadas rápidamente para varias ofertas distintas."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "¿La carta es genérica o personalizada?",
+            "answer": "Se genera a partir de los datos concretos que introduces sobre el puesto, la empresa y tu experiencia, por lo que no es una plantilla genérica."
+          },
+          {
+            "question": "¿Debo revisarla antes de enviarla?",
+            "answer": "Sí, te recomendamos siempre leerla y ajustar detalles personales antes de enviarla a la empresa."
+          },
+          {
+            "question": "¿Qué campos son obligatorios?",
+            "answer": "Tu nombre y el puesto al que aplicas; el resto de campos son opcionales pero mejoran el resultado."
+          },
+          {
+            "question": "¿Cuántas cartas puedo generar gratis?",
+            "answer": "3 usos diarios en el plan gratuito."
+          }
+        ]
+      }
     }
   },
   "filePdfProcessor": {

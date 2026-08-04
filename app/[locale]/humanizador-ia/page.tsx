@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
 import TextProcessor from "@/components/tools/TextProcessor";
+import ToolContent from "@/components/tools/ToolContent";
 import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { MIN_WORDS, MAX_WORDS } from "@/lib/validation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
@@ -46,15 +46,15 @@ export default async function HumanizadorPage({ params }: { params: Promise<{ lo
         ]}
       />
 
-      {/* SEO content */}
-      <article className="mt-10 prose prose-sm prose-slate dark:prose-invert max-w-none">
-        <h2>{p.seoTitle1}</h2>
-        <p>{p.seoP1}</p>
-        <h3>{p.seoTitle2}</h3>
-        <p>{p.seoP2}</p>
-        <h3>{p.seoTitle3}</h3>
-        <p>{p.seoP3Template.replace("{min}", String(MIN_WORDS)).replace("{max}", String(MAX_WORDS))}</p>
-      </article>
+      {p.content && (
+        <ToolContent
+          heading={p.content.heading}
+          intro={p.content.intro}
+          howItWorks={p.content.howItWorks}
+          useCases={p.content.useCases}
+          faqs={p.content.faqs}
+        />
+      )}
     </ToolLayout>
   );
 }

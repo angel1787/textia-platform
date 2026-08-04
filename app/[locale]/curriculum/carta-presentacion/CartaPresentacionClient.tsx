@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ToolLayout from "@/components/tools/ToolLayout";
+import ToolContent from "@/components/tools/ToolContent";
 import { Copy, Check, Loader2, AlertCircle } from "lucide-react";
 import LimitModal from "@/components/ui/LimitModal";
 import { AppLocale } from "@/lib/i18n/config";
@@ -124,6 +125,16 @@ export default function CartaPresentacionClient({ locale, dict }: Props) {
           )}
         </div>
       </div>
+
+      {p.content && (
+        <ToolContent
+          heading={p.content.heading}
+          intro={p.content.intro}
+          howItWorks={p.content.howItWorks}
+          useCases={p.content.useCases}
+          faqs={p.content.faqs}
+        />
+      )}
     </ToolLayout>
   );
 }

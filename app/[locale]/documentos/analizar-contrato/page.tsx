@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ToolLayout from "@/components/tools/ToolLayout";
+import ToolContent from "@/components/tools/ToolContent";
 import TextProcessor from "@/components/tools/TextProcessor";
 import { AppLocale, isValidLocale, DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -34,6 +35,16 @@ export default async function AnalizarContratoPage({ params }: { params: Promise
         locale={locale}
         dict={dict}
       />
+
+      {p.content && (
+        <ToolContent
+          heading={p.content.heading}
+          intro={p.content.intro}
+          howItWorks={p.content.howItWorks}
+          useCases={p.content.useCases}
+          faqs={p.content.faqs}
+        />
+      )}
     </ToolLayout>
   );
 }
