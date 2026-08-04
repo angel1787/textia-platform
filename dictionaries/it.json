@@ -9,7 +9,8 @@
     "signup": "Registrati",
     "account": "Il mio account",
     "partners": "Partner",
-    "upgradeToPro": "Diventa Pro"
+    "upgradeToPro": "Diventa Pro",
+    "fromPrice": "da 5,99€/mese"
   },
   "footer": {
     "rights": "Tutti i diritti riservati.",
@@ -413,5 +414,18 @@
     "success": "File elaborato correttamente! Clicca su \"Scarica il risultato\".",
     "processError": "Errore durante l'elaborazione del file.",
     "connectionError": "Errore di connessione. Riprova."
+  },
+  "limitModal": {
+    "title": "Limite giornaliero raggiunto",
+    "description": "Hai utilizzato i 5 usi gratuiti di {tool} per oggi. Passa a Pro per un uso illimitato senza attese.",
+    "benefits": [
+      "Uso illimitato di tutti gli strumenti",
+      "Nessuna pubblicità su tutta la piattaforma",
+      "Velocità di elaborazione prioritaria",
+      "Cronologia completa dei tuoi lavori"
+    ],
+    "cta": "Vedi i piani — da 2,99€/settimana",
+    "resetNote": "Il limite si azzera ogni giorno a mezzanotte",
+    "close": "Chiudi"
   }
 }

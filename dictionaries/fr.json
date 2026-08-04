@@ -9,7 +9,8 @@
     "signup": "S'inscrire",
     "account": "Mon compte",
     "partners": "Partenaires",
-    "upgradeToPro": "Passer Pro"
+    "upgradeToPro": "Passer Pro",
+    "fromPrice": "dès 5,99€/mois"
   },
   "footer": {
     "rights": "Tous droits réservés.",
@@ -413,5 +414,18 @@
     "success": "Fichier traité avec succès ! Cliquez sur \"Télécharger le résultat\".",
     "processError": "Erreur lors du traitement du fichier.",
     "connectionError": "Erreur de connexion. Réessayez."
+  },
+  "limitModal": {
+    "title": "Limite quotidienne atteinte",
+    "description": "Vous avez utilisé vos 5 utilisations gratuites de {tool} aujourd'hui. Passez à Pro pour une utilisation illimitée, sans attente.",
+    "benefits": [
+      "Utilisation illimitée de tous les outils",
+      "Aucune publicité sur toute la plateforme",
+      "Vitesse de traitement prioritaire",
+      "Historique complet de vos travaux"
+    ],
+    "cta": "Voir les forfaits — dès 2,99€/semaine",
+    "resetNote": "La limite est réinitialisée chaque jour à minuit",
+    "close": "Fermer"
   }
 }

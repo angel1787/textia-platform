@@ -9,7 +9,8 @@
     "signup": "注册",
     "account": "我的账户",
     "partners": "合作伙伴",
-    "upgradeToPro": "升级专业版"
+    "upgradeToPro": "升级专业版",
+    "fromPrice": "每月5.99€起"
   },
   "footer": {
     "rights": "版权所有。",
@@ -107,7 +108,8 @@
         "a": "安全。所有付款均通过 Stripe 处理，我们绝不存储您的卡片信息。"
       }
     ],
-    "finalCta": "免费试用，无需注册"
+    "finalCta": "免费试用，无需注册",
+    "currencyNote": "费用以欧元（€）结算。显示的当地货币金额为大致换算值。"
   },
   "toolLayout": {
     "home": "首页",
@@ -413,5 +415,18 @@
     "success": "文件处理成功！点击“下载结果”。",
     "processError": "处理文件时出错。",
     "connectionError": "连接错误，请重试。"
+  },
+  "limitModal": {
+    "title": "已达每日限额",
+    "description": "你今天已用完 {tool} 的5次免费使用次数。升级到专业版即可无限使用，无需等待。",
+    "benefits": [
+      "无限使用所有工具",
+      "整个平台无广告",
+      "优先处理速度",
+      "完整的工作历史记录"
+    ],
+    "cta": "查看方案 — 每周2.99€起",
+    "resetNote": "限额每天午夜重置",
+    "close": "关闭"
   }
 }

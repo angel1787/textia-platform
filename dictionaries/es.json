@@ -9,7 +9,8 @@
     "signup": "Registrarse",
     "account": "Mi cuenta",
     "partners": "Partners",
-    "upgradeToPro": "Hazte Pro"
+    "upgradeToPro": "Hazte Pro",
+    "fromPrice": "desde 5,99€/mes"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -107,7 +108,8 @@
         "a": "Sí. Todos los pagos se procesan a través de Stripe. Nunca almacenamos datos de tu tarjeta."
       }
     ],
-    "finalCta": "Probar gratis sin registro"
+    "finalCta": "Probar gratis sin registro",
+    "currencyNote": "Los precios se cobran en euros (€)."
   },
   "toolLayout": {
     "home": "Inicio",
@@ -413,5 +415,18 @@
     "success": "¡Archivo procesado correctamente! Haz clic en \"Descargar resultado\".",
     "processError": "Error al procesar el archivo.",
     "connectionError": "Error de conexión. Inténtalo de nuevo."
+  },
+  "limitModal": {
+    "title": "Límite diario alcanzado",
+    "description": "Has usado los 5 usos gratuitos de {tool} de hoy. Actualiza a Pro para uso ilimitado sin esperas.",
+    "benefits": [
+      "Uso ilimitado en todas las herramientas",
+      "Sin anuncios en toda la plataforma",
+      "Velocidad prioritaria de procesamiento",
+      "Historial completo de tus trabajos"
+    ],
+    "cta": "Ver planes — desde 2,99€/semana",
+    "resetNote": "El límite se reinicia cada día a medianoche",
+    "close": "Cerrar"
   }
 }

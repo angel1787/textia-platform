@@ -109,7 +109,7 @@ export default function FilePdfProcessor({
 
   return (
     <>
-      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId={toolId} />
+      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId={toolId} locale={locale} dict={dict as any} />
 
       {/* Header */}
       <div className="mb-6">

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Zap, ArrowRight, Crown, Check, Star, Users } from "lucide-react";
 import { TOOLS, CATEGORIES, PLANS, SITE } from "@/lib/config";
 import { localizeTools, localizeCategories } from "@/lib/i18n/toolsCategories";
+import { localizePlans } from "@/lib/i18n/plans";
+import { approxLocalPrice } from "@/lib/i18n/currency";
 import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -28,6 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const locale: AppLocale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const dict = await getDictionary(locale);
   const L = (path: string) => localizedPath(locale, path);
+  const localizedHomePlans = localizePlans(PLANS, locale);
 
   const localizedToolsList = localizeTools(TOOLS, locale);
   const toolsByCategory = localizeCategories(CATEGORIES, locale).map(cat => ({
@@ -159,32 +162,38 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="text-surface-500 dark:text-surface-400 max-w-md mx-auto">{dict.pricing.subtitle}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
-            {PLANS.map(plan => (
-              <div key={plan.id} className={`card p-5 flex flex-col relative ${plan.highlighted ? "border-brand-500 dark:border-brand-500 shadow-xl shadow-brand-500/10 ring-1 ring-brand-500" : ""}`}>
-                {plan.highlighted && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold whitespace-nowrap shadow-sm">
-                    ⭐ {dict.pricing.mostPopular}
+            {localizedHomePlans.filter(pl => pl.id !== "empresa").map(plan => {
+              const approx = approxLocalPrice(plan.price, locale);
+              return (
+                <div key={plan.id} className={`card p-5 flex flex-col relative ${plan.highlighted ? "border-brand-500 dark:border-brand-500 shadow-xl shadow-brand-500/10 ring-1 ring-brand-500" : ""}`}>
+                  {plan.highlighted && (
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold whitespace-nowrap shadow-sm">
+                      ⭐ {dict.pricing.mostPopular}
+                    </div>
+                  )}
+                  <h3 className="font-bold text-surface-900 dark:text-white mb-2">{plan.label}</h3>
+                  <div className="mb-5">
+                    <div className="flex items-baseline gap-1">
+                      {plan.price === 0
+                        ? <span className="font-display text-3xl font-black text-surface-900 dark:text-white">{dict.pricing.free}</span>
+                        : <><span className="font-display text-3xl font-black text-surface-900 dark:text-white">{plan.price}€</span><span className="text-xs text-surface-400">/{plan.period}</span></>
+                      }
+                    </div>
+                    {approx && <div className="text-[11px] text-surface-400 dark:text-surface-500 mt-0.5">{approx}</div>}
                   </div>
-                )}
-                <h3 className="font-bold text-surface-900 dark:text-white mb-2">{plan.label}</h3>
-                <div className="flex items-baseline gap-1 mb-5">
-                  {plan.price === 0
-                    ? <span className="font-display text-3xl font-black text-surface-900 dark:text-white">{dict.pricing.free}</span>
-                    : <><span className="font-display text-3xl font-black text-surface-900 dark:text-white">{plan.price}€</span><span className="text-xs text-surface-400">/{plan.period}</span></>
-                  }
+                  <ul className="space-y-2 mb-6 flex-1">
+                    {plan.features.slice(0, 3).map(f => (
+                      <li key={f} className="flex items-start gap-1.5 text-xs text-surface-600 dark:text-surface-400">
+                        <Check size={12} className="text-emerald-500 mt-0.5 flex-shrink-0" />{f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={L("/precios")} className={plan.highlighted ? "btn-primary w-full justify-center text-sm py-2.5" : "btn-outline w-full justify-center text-sm py-2.5"}>
+                    {plan.cta}
+                  </Link>
                 </div>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {plan.features.slice(0, 3).map(f => (
-                    <li key={f} className="flex items-start gap-1.5 text-xs text-surface-600 dark:text-surface-400">
-                      <Check size={12} className="text-emerald-500 mt-0.5 flex-shrink-0" />{f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={L("/precios")} className={plan.highlighted ? "btn-primary w-full justify-center text-sm py-2.5" : "btn-outline w-full justify-center text-sm py-2.5"}>
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

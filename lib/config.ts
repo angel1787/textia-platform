@@ -71,7 +71,7 @@ export const PLANS: Plan[] = [
     id: "semanal",
     label: "Pro Semanal",
     price: 2.99, period: "semana",
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_WEEKLY || "",
+    priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_TOTAL_SEMANAL || "",
     badge: "Prueba sin compromiso",
     features: [
       "Acceso ilimitado a TODO",

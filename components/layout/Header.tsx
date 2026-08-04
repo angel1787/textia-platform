@@ -23,7 +23,7 @@ interface HeaderProps {
   locale?: AppLocale;
   dict?: {
     nav?: {
-      tools?: string; pricing?: string; blog?: string; aboutUs?: string; account?: string; upgradeToPro?: string;
+      tools?: string; pricing?: string; blog?: string; aboutUs?: string; account?: string; upgradeToPro?: string; fromPrice?: string;
     };
   };
 }
@@ -47,6 +47,7 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
     aboutUs: dict?.nav?.aboutUs ?? "Nosotros",
     account: dict?.nav?.account ?? "Mi cuenta",
     upgradeToPro: dict?.nav?.upgradeToPro ?? "Hazte Pro",
+    fromPrice: dict?.nav?.fromPrice ?? "desde 5,99€/mes",
   };
 
   useEffect(() => {
@@ -299,7 +300,7 @@ export default function Header({ locale = DEFAULT_LOCALE, dict }: HeaderProps) {
               onClick={() => setMenuOpen(false)}
             >
               <Crown size={15} />
-              {navLabels.upgradeToPro} — {locale === "es" ? "desde 5,99€/mes" : "from €5.99/mo"}
+              {navLabels.upgradeToPro} — {navLabels.fromPrice}
             </Link>
           </div>
         </div>

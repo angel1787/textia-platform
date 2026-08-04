@@ -15,6 +15,7 @@ type Me = {
 };
 
 const PLAN_LABELS: Record<string, string> = {
+  semanal: "Plan Pro Semanal",
   categoria: "Plan Categoría",
   pro: "Plan Pro",
   anual: "Plan Pro Anual",

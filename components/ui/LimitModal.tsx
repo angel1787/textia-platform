@@ -3,15 +3,44 @@
 import Link from "next/link";
 import { X, Zap, Crown, Check } from "lucide-react";
 import { TOOLS } from "@/lib/config";
+import { AppLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
+
+interface LimitModalDict {
+  title?: string;
+  description?: string; // usa {tool} como placeholder
+  benefits?: string[];
+  cta?: string;
+  resetNote?: string;
+  close?: string;
+}
 
 interface LimitModalProps {
   open: boolean;
   onClose: () => void;
   toolId: string;
+  locale?: AppLocale;
+  dict?: { limitModal?: LimitModalDict };
 }
 
-export default function LimitModal({ open, onClose, toolId }: LimitModalProps) {
+export default function LimitModal({ open, onClose, toolId, locale = DEFAULT_LOCALE, dict }: LimitModalProps) {
   const tool = TOOLS.find((t) => t.id === toolId);
+  const L = (path: string) => localizedPath(locale, path);
+  const t = dict?.limitModal ?? {};
+
+  const m = {
+    title: t.title ?? "Límite diario alcanzado",
+    description: (t.description ?? "Has usado los 5 usos gratuitos de {tool} de hoy. Actualiza a Pro para uso ilimitado sin esperas.")
+      .replace("{tool}", tool?.label ?? ""),
+    benefits: t.benefits ?? [
+      "Uso ilimitado en todas las herramientas",
+      "Sin anuncios en toda la plataforma",
+      "Velocidad prioritaria de procesamiento",
+      "Historial completo de tus trabajos",
+    ],
+    cta: t.cta ?? "Ver planes — desde 2,99€/semana",
+    resetNote: t.resetNote ?? "El límite se reinicia cada día a medianoche",
+    close: t.close ?? "Cerrar",
+  };
 
   if (!open) return null;
 
@@ -25,7 +54,7 @@ export default function LimitModal({ open, onClose, toolId }: LimitModalProps) {
         <button
           onClick={onClose}
           className="absolute top-4 right-4 btn-ghost p-1.5"
-          aria-label="Cerrar"
+          aria-label={m.close}
         >
           <X size={18} />
         </button>
@@ -38,22 +67,16 @@ export default function LimitModal({ open, onClose, toolId }: LimitModalProps) {
         {/* Content */}
         <div className="text-center mb-5">
           <h2 className="font-display text-xl font-black text-surface-900 dark:text-white mb-2">
-            Límite diario alcanzado
+            {m.title}
           </h2>
           <p className="text-sm text-surface-500 dark:text-surface-400">
-            Has usado los 5 usos gratuitos de <strong className="text-surface-700 dark:text-surface-300">{tool?.label}</strong> de hoy.
-            Actualiza a Pro para uso ilimitado sin esperas.
+            {m.description}
           </p>
         </div>
 
         {/* Benefits */}
         <ul className="space-y-2 mb-5">
-          {[
-            "Uso ilimitado en todas las herramientas",
-            "Sin anuncios en toda la plataforma",
-            "Velocidad prioritaria de procesamiento",
-            "Historial completo de tus trabajos",
-          ].map((benefit) => (
+          {m.benefits.map((benefit) => (
             <li key={benefit} className="flex items-center gap-2 text-sm text-surface-700 dark:text-surface-300">
               <Check size={14} className="text-emerald-500 flex-shrink-0" />
               {benefit}
@@ -63,16 +86,16 @@ export default function LimitModal({ open, onClose, toolId }: LimitModalProps) {
 
         {/* CTA */}
         <Link
-          href="/precios"
+          href={L("/precios")}
           className="btn-primary w-full justify-center text-base py-3"
           onClick={onClose}
         >
           <Crown size={18} />
-          Ver planes — desde 8€/mes
+          {m.cta}
         </Link>
 
         <p className="text-center text-xs text-surface-400 mt-3">
-          El límite se reinicia cada día a medianoche
+          {m.resetNote}
         </p>
       </div>
     </div>

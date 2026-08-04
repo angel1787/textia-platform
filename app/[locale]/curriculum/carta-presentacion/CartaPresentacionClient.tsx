@@ -48,7 +48,7 @@ export default function CartaPresentacionClient({ locale, dict }: Props) {
 
   return (
     <ToolLayout toolId="carta-presentacion" locale={locale} dict={dict}>
-      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId="carta-presentacion" />
+      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId="carta-presentacion" locale={locale} dict={dict} />
 
       <div className="mb-6">
         <div className="flex items-center gap-3">

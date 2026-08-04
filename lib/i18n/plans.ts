@@ -26,6 +26,25 @@ export const PLAN_TRANSLATIONS: Record<string, PlanTMap> = {
     zh: { label: "免费", features: ["使用所有工具", "每个工具每天5次", "无需注册", "几秒钟内出结果"], cta: "免费开始" },
     ja: { label: "無料", features: ["すべてのツールにアクセス可能", "ツールごとに1日5回利用可能", "登録不要", "数秒で結果が得られます"], cta: "無料で始める" },
   },
+  // Bug: este plan ("semanal", 2,99€/semana) no tenía NINGUNA entrada aquí, así
+  // que nunca se traducía a los otros 9 idiomas (siempre salía en español) y
+  // además su priceId leía una variable de entorno con el nombre equivocado
+  // (NEXT_PUBLIC_STRIPE_PRICE_WEEKLY en vez de la real,
+  // NEXT_PUBLIC_STRIPE_PRICE_PRO_TOTAL_SEMANAL), lo que rompía el botón de pago
+  // (ver fix en lib/config.ts) y tampoco existía en prisma/seed.ts, así que el
+  // webhook de Stripe no habría podido activar la suscripción en la BD
+  // (ver fix en prisma/seed.ts).
+  semanal: {
+    en: { label: "Weekly Pro", badge: "Try risk-free", features: ["Unlimited access to EVERYTHING", "Upload PDF in any tool ✨", "No ads anywhere on the platform", "Cancel anytime"], cta: "Try 7 days — €2.99/week" },
+    fr: { label: "Pro Hebdomadaire", badge: "Essai sans engagement", features: ["Accès illimité à TOUT", "Téléversez un PDF dans n'importe quel outil ✨", "Aucune publicité sur toute la plateforme", "Annulez quand vous voulez"], cta: "Essayer 7 jours — 2,99€/semaine" },
+    de: { label: "Pro Wöchentlich", badge: "Unverbindlich testen", features: ["Unbegrenzter Zugriff auf ALLES", "PDF in jedem Tool hochladen ✨", "Keine Werbung auf der gesamten Plattform", "Jederzeit kündbar"], cta: "7 Tage testen — 2,99 €/Woche" },
+    it: { label: "Pro Settimanale", badge: "Prova senza impegno", features: ["Accesso illimitato a TUTTO", "Carica PDF in qualsiasi strumento ✨", "Nessuna pubblicità su tutta la piattaforma", "Annulla quando vuoi"], cta: "Prova 7 giorni — 2,99€/settimana" },
+    pt: { label: "Pro Semanal", badge: "Experimenta sem compromisso", features: ["Acesso ilimitado a TUDO", "Carregue PDF em qualquer ferramenta ✨", "Sem anúncios em toda a plataforma", "Cancela quando quiseres"], cta: "Experimenta 7 dias — 2,99€/semana" },
+    tr: { label: "Haftalık Pro", badge: "Taahhütsüz dene", features: ["HER ŞEYE sınırsız erişim", "Herhangi bir araçta PDF yükleyin ✨", "Platformun tamamında reklam yok", "İstediğin zaman iptal et"], cta: "7 gün dene — haftalık 2,99€" },
+    ko: { label: "주간 Pro", badge: "부담 없이 체험", features: ["모든 기능 무제한 이용", "모든 도구에서 PDF 업로드 ✨", "전체 플랫폼 광고 없음", "언제든지 취소 가능"], cta: "7일 체험 — 주 2.99€" },
+    zh: { label: "每周专业版", badge: "无风险试用", features: ["无限使用所有功能", "在任何工具中上传 PDF ✨", "整个平台无广告", "随时可取消"], cta: "试用7天 — 每周2.99€" },
+    ja: { label: "週間Pro", badge: "気軽にお試し", features: ["すべてに無制限アクセス", "どのツールでもPDFアップロード可能 ✨", "プラットフォーム全体で広告なし", "いつでもキャンセル可能"], cta: "7日間お試し — 週額2.99€" },
+  },
   categoria: {
     en: { label: "Category Pro", badge: "Most flexible", features: ["Choose 1 full category", "Unlimited uses in that category", "Upload PDF in text tools ✨", "No ads in your category", "Full history"], cta: "Choose category — €5.99/mo" },
     fr: { label: "Catégorie Pro", badge: "Le plus flexible", features: ["Choisissez 1 catégorie complète", "Utilisations illimitées dans cette catégorie", "Téléversez un PDF dans les outils texte ✨", "Sans publicité dans votre catégorie", "Historique complet"], cta: "Choisir la catégorie — 5,99€/mois" },
@@ -72,11 +91,33 @@ export const PLAN_TRANSLATIONS: Record<string, PlanTMap> = {
   },
 };
 
+// ── Periodo de facturación ("semana" / "mes" / "año") ──
+// Bug histórico: plan.period nunca se traducía y siempre salía en español
+// en las tarjetas de precio, aunque el resto de la página sí cambiara de idioma.
+const PERIOD_TRANSLATIONS: Record<Exclude<AppLocale, "es">, Record<"semana" | "mes" | "año", string>> = {
+  en: { semana: "week", mes: "mo", "año": "yr" },
+  fr: { semana: "semaine", mes: "mois", "año": "an" },
+  de: { semana: "Woche", mes: "Monat", "año": "Jahr" },
+  it: { semana: "settimana", mes: "mese", "año": "anno" },
+  pt: { semana: "semana", mes: "mês", "año": "ano" },
+  tr: { semana: "hafta", mes: "ay", "año": "yıl" },
+  ko: { semana: "주", mes: "월", "año": "년" },
+  zh: { semana: "周", mes: "月", "año": "年" },
+  ja: { semana: "週", mes: "月", "año": "年" },
+};
+
+export function localizePeriod(period: Plan["period"], locale: AppLocale): string {
+  if (!period) return "";
+  if (locale === "es") return period;
+  return PERIOD_TRANSLATIONS[locale as Exclude<AppLocale, "es">]?.[period] ?? period;
+}
+
 export function localizePlan(plan: Plan, locale: AppLocale): Plan {
   if (locale === "es") return plan;
   const t = PLAN_TRANSLATIONS[plan.id]?.[locale as Exclude<AppLocale, "es">];
-  if (!t) return plan;
-  return { ...plan, label: t.label, badge: t.badge ?? plan.badge, features: t.features, cta: t.cta };
+  const translatedPeriod = localizePeriod(plan.period, locale) as Plan["period"];
+  if (!t) return { ...plan, period: translatedPeriod };
+  return { ...plan, label: t.label, badge: t.badge ?? plan.badge, features: t.features, cta: t.cta, period: translatedPeriod };
 }
 
 export function localizePlans(plans: Plan[], locale: AppLocale): Plan[] {

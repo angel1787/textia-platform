@@ -5,6 +5,7 @@ import { PLANS, CATEGORIES } from "@/lib/config";
 import { localizePlans } from "@/lib/i18n/plans";
 import { localizeCategories } from "@/lib/i18n/toolsCategories";
 import { localizeFeatureRows } from "@/lib/i18n/plans";
+import { approxLocalPrice } from "@/lib/i18n/currency";
 import { AppLocale, isValidLocale, DEFAULT_LOCALE, localizedPath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
@@ -80,14 +81,22 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
               <h2 className="font-display text-lg font-bold text-surface-900 dark:text-white mb-1">{plan.label}</h2>
 
-              <div className="flex items-baseline gap-1 mb-5">
-                {plan.price === 0
-                  ? <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{dict.pricing.free}</span>
-                  : <>
-                      <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{plan.price}€</span>
-                      <span className="text-sm text-surface-400">/{plan.period}</span>
-                    </>
-                }
+              <div className="mb-5">
+                <div className="flex items-baseline gap-1">
+                  {plan.price === 0
+                    ? <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{dict.pricing.free}</span>
+                    : <>
+                        <span className="font-display text-4xl font-black text-surface-900 dark:text-white">{plan.price}€</span>
+                        <span className="text-sm text-surface-400">/{plan.period}</span>
+                      </>
+                  }
+                </div>
+                {(() => {
+                  const approx = approxLocalPrice(plan.price, locale);
+                  return approx ? (
+                    <div className="text-xs text-surface-400 dark:text-surface-500 mt-0.5">{approx}</div>
+                  ) : null;
+                })()}
               </div>
 
               <ul className="space-y-2.5 mb-6 flex-1">
@@ -99,7 +108,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               </ul>
 
               <Link
-                href={plan.id === "free" ? L("/humanizador-ia") : `/api/stripe/checkout?plan=${plan.id}`}
+                href={plan.id === "free" ? L("/humanizador-ia") : `/api/stripe/checkout?plan=${plan.id}&locale=${locale}`}
                 className={plan.highlighted ? "btn-primary w-full justify-center py-3" : plan.id === "free" ? "btn-secondary w-full justify-center py-3" : "btn-outline w-full justify-center py-3"}
               >
                 {plan.id !== "free" && <Crown size={15} />}
@@ -108,6 +117,12 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             </div>
           ))}
         </div>
+
+        {p.currencyNote && approxLocalPrice(1, locale) !== null && (
+          <p className="text-center text-xs text-surface-400 dark:text-surface-500 -mt-3 mb-8">
+            {p.currencyNote}
+          </p>
+        )}
 
         {/* Categoría plan explanation */}
         <div className="card p-5 mb-10 border-dashed border-surface-300 dark:border-surface-700 bg-surface-50 dark:bg-surface-900/50">

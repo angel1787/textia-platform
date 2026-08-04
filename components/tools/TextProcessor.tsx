@@ -143,7 +143,7 @@ export default function TextProcessor({
 
   return (
     <>
-      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId={toolId} />
+      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId={toolId} locale={locale} dict={dict as any} />
 
       {/* PDF Upgrade Modal */}
       {showPdfUpgrade && (

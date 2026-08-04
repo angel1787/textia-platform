@@ -9,7 +9,8 @@
     "signup": "Sign up",
     "account": "My account",
     "partners": "Partners",
-    "upgradeToPro": "Go Pro"
+    "upgradeToPro": "Go Pro",
+    "fromPrice": "from €5.99/mo"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -107,7 +108,8 @@
         "a": "Yes. All payments are processed through Stripe. We never store your card details."
       }
     ],
-    "finalCta": "Try for free, no sign-up"
+    "finalCta": "Try for free, no sign-up",
+    "currencyNote": "Prices are charged in euros (€). Local currency shown is an approximate conversion."
   },
   "toolLayout": {
     "home": "Home",
@@ -413,5 +415,18 @@
     "success": "File processed successfully! Click \"Download result\".",
     "processError": "Error processing the file.",
     "connectionError": "Connection error. Please try again."
+  },
+  "limitModal": {
+    "title": "Daily limit reached",
+    "description": "You've used your 5 free uses of {tool} for today. Upgrade to Pro for unlimited use with no waiting.",
+    "benefits": [
+      "Unlimited use of every tool",
+      "No ads anywhere on the platform",
+      "Priority processing speed",
+      "Full history of your work"
+    ],
+    "cta": "See plans — from €2.99/week",
+    "resetNote": "The limit resets every day at midnight",
+    "close": "Close"
   }
 }

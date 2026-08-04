@@ -19,6 +19,19 @@ async function main() {
       },
     }),
     db.plan.upsert({
+      where: { slug: "semanal" },
+      update: {},
+      create: {
+        slug: "semanal", label: "Pro Semanal", price: 2.99, period: "semana",
+        stripePriceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_TOTAL_SEMANAL || null,
+        features: JSON.stringify([
+          "Acceso ilimitado a TODO", "Subir PDF en cualquier herramienta",
+          "Sin anuncios en toda la plataforma", "Cancela cuando quieras",
+        ]),
+        dailyUses: null, categories: "all", ads: false, priority: false, order: 1,
+      },
+    }),
+    db.plan.upsert({
       where: { slug: "categoria" },
       update: {},
       create: {

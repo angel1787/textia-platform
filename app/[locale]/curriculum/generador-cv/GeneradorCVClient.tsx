@@ -87,7 +87,7 @@ export default function GeneradorCVClient({ locale, dict }: Props) {
 
   return (
     <ToolLayout toolId="generador-cv" locale={locale} dict={dict}>
-      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId="generador-cv" />
+      <LimitModal open={showLimit} onClose={() => setShowLimit(false)} toolId="generador-cv" locale={locale} dict={dict} />
 
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-2">

@@ -9,7 +9,8 @@
     "signup": "Kayıt ol",
     "account": "Hesabım",
     "partners": "Partnerler",
-    "upgradeToPro": "Pro Ol"
+    "upgradeToPro": "Pro Ol",
+    "fromPrice": "aylık 5,99€'dan"
   },
   "footer": {
     "rights": "Tüm hakları saklıdır.",
@@ -107,7 +108,8 @@
         "a": "Evet. Tüm ödemeler Stripe üzerinden işlenir. Kart bilgilerinizi asla saklamayız."
       }
     ],
-    "finalCta": "Kayıt olmadan ücretsiz deneyin"
+    "finalCta": "Kayıt olmadan ücretsiz deneyin",
+    "currencyNote": "Ödemeler euro (€) cinsinden tahsil edilir. Gösterilen yerel para birimi yaklaşık bir dönüşümdür."
   },
   "toolLayout": {
     "home": "Ana Sayfa",
@@ -413,5 +415,18 @@
     "success": "Dosya başarıyla işlendi! \"Sonucu indir\"e tıklayın.",
     "processError": "Dosya işlenirken hata oluştu.",
     "connectionError": "Bağlantı hatası. Tekrar deneyin."
+  },
+  "limitModal": {
+    "title": "Günlük limit doldu",
+    "description": "Bugün için {tool} aracındaki 5 ücretsiz kullanım hakkını kullandın. Beklemeden sınırsız kullanım için Pro'ya geç.",
+    "benefits": [
+      "Tüm araçlarda sınırsız kullanım",
+      "Platformun tamamında reklam yok",
+      "Öncelikli işlem hızı",
+      "Çalışmalarının tam geçmişi"
+    ],
+    "cta": "Planları gör — haftalık 2,99€'dan başlayan fiyatlarla",
+    "resetNote": "Limit her gün gece yarısı sıfırlanır",
+    "close": "Kapat"
   }
 }

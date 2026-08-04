@@ -9,7 +9,8 @@
     "signup": "Registrieren",
     "account": "Mein Konto",
     "partners": "Partner",
-    "upgradeToPro": "Pro werden"
+    "upgradeToPro": "Pro werden",
+    "fromPrice": "ab 5,99 €/Monat"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
@@ -413,5 +414,18 @@
     "success": "Datei erfolgreich verarbeitet! Klicken Sie auf \"Ergebnis herunterladen\".",
     "processError": "Fehler bei der Verarbeitung der Datei.",
     "connectionError": "Verbindungsfehler. Bitte versuchen Sie es erneut."
+  },
+  "limitModal": {
+    "title": "Tageslimit erreicht",
+    "description": "Sie haben Ihre 5 kostenlosen Nutzungen von {tool} für heute aufgebraucht. Wechseln Sie zu Pro für unbegrenzte Nutzung ohne Wartezeit.",
+    "benefits": [
+      "Unbegrenzte Nutzung aller Tools",
+      "Keine Werbung auf der gesamten Plattform",
+      "Priorisierte Verarbeitungsgeschwindigkeit",
+      "Vollständiger Verlauf Ihrer Arbeiten"
+    ],
+    "cta": "Pläne ansehen — ab 2,99 €/Woche",
+    "resetNote": "Das Limit wird jeden Tag um Mitternacht zurückgesetzt",
+    "close": "Schließen"
   }
 }
