@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/config";
 import AdsenseLoader from "@/components/ads/AdsenseLoader";
+import AdsterraLoader from "@/components/ads/AdsterraLoader";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col antialiased">
         {children}
         <AdsenseLoader />
+        <AdsterraLoader />
         <Analytics />
         <SpeedInsights />
       </body>
