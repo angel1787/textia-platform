@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/lib/config";
 import AdsenseLoader from "@/components/ads/AdsenseLoader";
 import AdsterraLoader from "@/components/ads/AdsterraLoader";
+import ProUpgradeBanner from "@/components/ui/ProUpgradeBanner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -83,6 +84,7 @@ export default function RootLayout({
         {children}
         <AdsenseLoader />
         <AdsterraLoader />
+        <ProUpgradeBanner />
         <Analytics />
         <SpeedInsights />
       </body>
