@@ -4,7 +4,6 @@ import "./globals.css";
 import { SITE } from "@/lib/config";
 import AdsenseLoader from "@/components/ads/AdsenseLoader";
 import AdsterraLoader from "@/components/ads/AdsterraLoader";
-import MonetagLoader from "@/components/ads/MonetagLoader";
 import ProUpgradeBanner from "@/components/ui/ProUpgradeBanner";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -79,13 +78,17 @@ export default function RootLayout({
             `,
           }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(s){s.dataset.zone='11622205',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
+          }}
+        />
       </head>
 
       <body className="min-h-screen flex flex-col antialiased">
         {children}
         <AdsenseLoader />
         <AdsterraLoader />
-        <MonetagLoader />
         <ProUpgradeBanner />
         <Analytics />
         <SpeedInsights />
