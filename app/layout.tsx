@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/config";
@@ -80,7 +80,14 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(s){s.dataset.zone='11622205',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
+            __html: `
+              fetch('/api/auth/me').then(function(r){ return r.json(); }).then(function(d){
+                if (d && d.isPro) return; // usuarios Pro no cargan el anuncio
+                (function(s){s.dataset.zone='11622205',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+              }).catch(function(){
+                (function(s){s.dataset.zone='11622205',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+              });
+            `,
           }}
         />
       </head>
