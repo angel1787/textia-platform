@@ -17,7 +17,10 @@ export async function POST(req: NextRequest) {
 
     for (const file of files) {
       const bytes = await file.arrayBuffer();
-      const pdf = await PDFDocument.load(bytes);
+      const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+      if (pdf.isEncrypted) {
+        return NextResponse.json({ error: `"${file.name}" está protegido con contraseña. Desbloquéalo antes de unirlo.` }, { status: 400 });
+      }
       const pages = await merged.copyPages(pdf, pdf.getPageIndices());
       pages.forEach((p) => merged.addPage(p));
     }
