@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PDFDocument } from "pdf-lib";
+import sharp from "sharp";
 import { checkRateLimit, getIp } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
@@ -22,6 +23,9 @@ export async function POST(req: NextRequest) {
       let img;
       if (mime === "image/png") {
         img = await pdfDoc.embedPng(uint8);
+      } else if (mime === "image/webp") {
+        const png = await sharp(uint8).png().toBuffer();
+        img = await pdfDoc.embedPng(new Uint8Array(png));
       } else {
         img = await pdfDoc.embedJpg(uint8);
       }
