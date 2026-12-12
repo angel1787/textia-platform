@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const pdf = await PDFDocument.load(bytes);
     pdf.getPages().forEach((page) => {
-      page.setRotation(degrees(angle));
+      page.setRotation(degrees((page.getRotation().angle + angle) % 360));
     });
 
     const pdfBytes = await pdf.save();
