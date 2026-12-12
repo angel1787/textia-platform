@@ -13,7 +13,10 @@ export async function POST(req: NextRequest) {
 
   try {
     const bytes = await file.arrayBuffer();
-    const srcPdf = await PDFDocument.load(bytes);
+    const srcPdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    if (srcPdf.isEncrypted) {
+      return NextResponse.json({ error: "Este PDF está protegido con contraseña. Desbloquéalo antes de dividirlo." }, { status: 400 });
+    }
     const pageCount = srcPdf.getPageCount();
 
     // For simplicity: extract all pages into a new PDF (each as individual page)
