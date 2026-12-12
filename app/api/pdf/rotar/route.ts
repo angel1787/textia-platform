@@ -15,7 +15,10 @@ export async function POST(req: NextRequest) {
 
   try {
     const bytes = await file.arrayBuffer();
-    const pdf = await PDFDocument.load(bytes);
+    const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    if (pdf.isEncrypted) {
+      return NextResponse.json({ error: "Este PDF está protegido con contraseña. Desbloquéalo antes de rotarlo." }, { status: 400 });
+    }
     pdf.getPages().forEach((page) => {
       page.setRotation(degrees((page.getRotation().angle + angle) % 360));
     });
