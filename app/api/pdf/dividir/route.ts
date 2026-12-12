@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
 import { checkRateLimit, getIp } from "@/lib/rateLimit";
 
@@ -19,17 +20,19 @@ export async function POST(req: NextRequest) {
     }
     const pageCount = srcPdf.getPageCount();
 
-    // For simplicity: extract all pages into a new PDF (each as individual page)
-    // In a full implementation you'd handle range parameters from the request body
-    const outputPdf = await PDFDocument.create();
-    const pages = await outputPdf.copyPages(srcPdf, srcPdf.getPageIndices());
-    pages.forEach((p) => outputPdf.addPage(p));
+    const zip = new JSZip();
+    for (let i = 0; i < pageCount; i++) {
+      const pagePdf = await PDFDocument.create();
+      const [page] = await pagePdf.copyPages(srcPdf, [i]);
+      pagePdf.addPage(page);
+      zip.file(`pagina-${String(i + 1).padStart(String(pageCount).length, "0")}.pdf`, await pagePdf.save());
+    }
 
-    const pdfBytes = await outputPdf.save();
-    return new NextResponse(pdfBytes as BodyInit, {
+    const zipBytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
+    return new NextResponse(zipBytes as BodyInit, {
       headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="paginas-1-${pageCount}.pdf"`,
+        "Content-Type": "application/zip",
+        "Content-Disposition": `attachment; filename="paginas.zip"`,
         "X-Page-Count": String(pageCount),
       },
     });

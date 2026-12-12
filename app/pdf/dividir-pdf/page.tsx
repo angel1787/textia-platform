@@ -20,8 +20,8 @@ export default function DividirPdfPage() {
         acceptLabel="PDF · máx. 30 MB"
         buttonLabel="Dividir PDF"
         apiEndpoint="/api/pdf/dividir"
-        outputFilename="paginas.pdf"
-        outputMime="application/pdf"
+        outputFilename="paginas.zip"
+        outputMime="application/zip"
       />
 
       <ToolContent

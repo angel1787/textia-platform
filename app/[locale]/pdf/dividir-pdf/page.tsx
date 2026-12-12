@@ -30,8 +30,8 @@ export default async function DividirPdfPage({ params }: { params: Promise<{ loc
         acceptLabel={p.acceptLabel}
         buttonLabel={p.buttonLabel}
         apiEndpoint="/api/pdf/dividir"
-        outputFilename="paginas.pdf"
-        outputMime="application/pdf"
+        outputFilename="paginas.zip"
+        outputMime="application/zip"
         locale={locale}
         dict={dict}
         
