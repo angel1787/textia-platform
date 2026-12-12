@@ -11,6 +11,9 @@ export async function POST(req: NextRequest) {
   const formData = await req.formData();
   const file = formData.get("file") as File;
   if (!file) return NextResponse.json({ error: "No se recibió ningún archivo" }, { status: 400 });
+  if (!file.name.toLowerCase().endsWith(".docx")) {
+    return NextResponse.json({ error: "Solo se admiten archivos .docx. Guarda el documento como .docx e inténtalo de nuevo." }, { status: 400 });
+  }
 
   try {
     const arrayBuffer = await file.arrayBuffer();
@@ -18,6 +21,7 @@ export async function POST(req: NextRequest) {
 
     // Extract text from docx
     const { value: text } = await mammoth.extractRawText({ buffer });
+    const safeText = toWinAnsi(text);
 
     // Create PDF from text
     const pdfDoc = await PDFDocument.create();
@@ -31,7 +35,7 @@ export async function POST(req: NextRequest) {
 
     // Word wrap text
     const lines: string[] = [];
-    for (const paragraph of text.split("\n")) {
+    for (const paragraph of safeText.split("\n")) {
       if (!paragraph.trim()) { lines.push(""); continue; }
       const words = paragraph.split(" ");
       let currentLine = "";
@@ -74,4 +78,23 @@ export async function POST(req: NextRequest) {
     console.error("word-a-pdf error:", err);
     return NextResponse.json({ error: "Error al convertir el archivo" }, { status: 500 });
   }
+}
+
+const WIN_ANSI_SUBSTITUTIONS: Record<string, string> = {
+  "\t": "    ",
+  "\r": "",
+  "‘": "'",
+  "’": "'",
+  "“": '"',
+  "”": '"',
+  "–": "-",
+  "—": "-",
+  "…": "...",
+  "€": "EUR",
+};
+
+function toWinAnsi(text: string): string {
+  return text
+    .replace(/[\t\r‘’“”–—…€]/g, (c) => WIN_ANSI_SUBSTITUTIONS[c])
+    .replace(/[^\n\x20-\x7E\u00A0-\u00FF]/g, "?");
 }
